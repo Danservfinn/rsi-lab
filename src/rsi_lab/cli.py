@@ -200,6 +200,9 @@ def cmd_eval(args) -> int:
     probs = load_manifest(args.suite)[: args.problems]
     t0 = time.time()
     counts, _ = evaluate_problems(backend, ex, probs, args.n, cfg.eval_max_new)
+    if args.save_counts:
+        Path(args.save_counts).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.save_counts).write_text(json.dumps({k: list(v) for k, v in counts.items()}, indent=1))
     ks = [k for k in (1, 2, 4, 8, 16, 32, 64) if k <= args.n]
     print(json.dumps({"suite": args.suite, "problems": len(probs), "n": args.n,
                       **{f"pass@{k}": round(mean_pass_at_k(counts, k), 4) for k in ks},
@@ -367,6 +370,7 @@ def main(argv=None) -> int:
     e.add_argument("--suite", default="cruxeval_routine")
     e.add_argument("--problems", type=int, default=16)
     e.add_argument("--n", type=int, default=4)
+    e.add_argument("--save-counts", default=None, help="write {problem: [correct, n]} JSON (input to `power`)")
     e.set_defaults(fn=cmd_eval)
     ps = sub.add_parser("prereg")
     ps.add_argument("action", choices=["seal"])
