@@ -1,0 +1,28 @@
+# Tiny end-to-end smoke run on Qwen3.5-0.8B-Base. Not part of any experiment.
+arm: smoke
+model_path: models/qwen3.5-0.8b-base-4bit
+rounds: 1
+steps_per_round: 1
+n_program_prompts: 2
+n_induction_prompts: 1
+proposer_group: 2
+k_refs: 2
+solver_attempts: 2
+replay_groups: 2
+max_new_proposer: 320
+max_new_solver: 192
+concurrency: 16
+microbatch_tokens: 3000
+routine_problems: 8
+routine_n: 2
+milestone_problems: 8
+milestone_n: 2
+probe_steps: 2
+probe_valid_tasks: 4
+probe_seeds: [11]
+probe_eval_n: 2
+secondary_cap: 4
+milestone_rounds: [0, -1]
+probe_rounds: [0, -1]
+probe_eval_problems: 4
+gate_ks: [1, 2]

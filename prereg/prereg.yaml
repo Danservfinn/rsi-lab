@@ -1,0 +1,92 @@
+# RSI Lab pre-registration (record style borrowed from DeepNeuron/open-recursion).
+# DRAFT: becomes binding when status is "sealed" and `rsi-lab prereg seal` records the protocol hash
+# (this file + config + prompts + eval manifests + sandbox executor hash) in the run ledger.
+# Any change after sealing requires a `deviation` ledger record with a reason, and is reported.
+
+id: RSI-LAB-001
+status: draft
+title: Does Absolute-Zero-style self-play on Python execution make a small base model better beyond sharpening?
+
+hypotheses:
+  - id: H1
+    statement: >
+      Self-play on self-proposed, sandbox-verified Python tasks (deduction, abduction, induction) raises
+      pass@16 on held-out CRUXEval (milestone set) above the base model by round 4, AND by more than an
+      otherwise identical control arm whose rewards are shuffled (correctness decoupled from answers).
+    primary_metric: milestone CRUXEval pass@16 (n=64 samples per problem, unbiased estimator)
+  - id: H2
+    statement: >
+      Teaching power increases across rounds: a fresh Qwen3.5-0.8B-Base student trained with a fixed budget
+      on tasks from the round-r proposer gains more on held-out CRUXEval (probe set) as r increases.
+    tested_only_if: H1 supported (fixed-sequence testing)
+
+arms:
+  main: {reward_mode: verified, config: configs/v0.yaml}
+  control-shuffled: {reward_mode: shuffled, config: configs/v0.yaml with arm/reward_mode overridden, rounds: same as main}
+  base: {description: Qwen3.5-4B-Base with no training; evaluated at round 0 twice (A/A noise check) and at the end}
+
+primary_analysis:
+  test: >
+    Intersection-union test on the last accepted checkpoint at round 4 (a stopped arm carries its last
+    accepted checkpoint forward). Two one-sided paired bootstraps over problems (10,000 resamples, alpha 0.05
+    each, no alpha split): main - base and main - control, on per-problem pass@16.
+  outcomes:
+    supported: both one-sided 95% lower bounds > 0
+    falsified: either one-sided 95% upper bound < SESOI (2 percentage points)
+    inconclusive: otherwise
+  h2_test: one-sided least-squares slope of teaching power over rounds 0, 2, 4, final; bootstrap over problems x 3 student seeds
+  secondary: [CRUXEval-P (perturbed, contamination-robust), HumanEval+ (158 of 164; 6 non-literal tests excluded), reasoning-gym algorithmic (exact match)]
+  secondary_correction: Holm across secondary metrics
+  caveat: one training seed per arm, so intervals reflect evaluation noise only, not training-seed variance
+
+falsification:
+  - H1 falsified if (main - base) or (main - control) pass@16 upper bound < 2 pp at round 4
+  - "gains not sustained: two consecutive gate rejections before round 4 stop the arm"
+  - H2 falsified if the slope's one-sided upper bound <= 0
+
+gate:
+  set: CRUXEval routine set (disjoint from the H1 milestone set)
+  rule: >
+    Reject the new checkpoint if pass@1 or pass@8 declines versus the last accepted checkpoint or versus
+    round 0 (one-sided paired bootstrap, Holm-adjusted across the 4 tests, alpha 0.05). On rejection,
+    roll back adapters, optimizer state and the task buffer (rebuilt from the ledger). Two consecutive
+    rejections stop the arm.
+
+sizes:
+  rounds: 6
+  steps_per_round: 10       # bench 2026-12-10: ~12 min/step on the 4B -> ~2 h training per round
+  routine: {problems: 128, n: 8}
+  milestone: {problems: 256, n: TBD, rounds: [0, 4, final]}   # n=64 costs ~3.9 h per eval on the 4B; set with `rsi-lab power` on round-0 counts
+  probe: {student: Qwen3.5-0.8B-Base, seeds: [11, 22, 33], valid_tasks: 128, steps: 30, eval_problems: 256}
+
+decoding:
+  temperature: 1.0
+  top_p: 1.0
+  top_k: 0
+  min_p: 0.0
+  max_new_tokens: {proposer: 640, solver: 384, eval: 384}
+
+rules:
+  - The interpreter is the only grader. Model text is never eval'd or interpolated into code; the parent compares canonical values.
+  - "Canonical comparison is type-strict: True != 1, list != tuple; -0.0 and 0.0 are distinct values."
+  - An abnormal exit of a sandbox job (crash, timeout, memory) while the probe program still passes scores -1 (solver wrong, proposal invalid); it is never excluded.
+  - Tasks are valid only if 5 sandbox processes with secret random hash seeds agree on the proposed input and on secret per-step probe inputs.
+  - Abduction is graded twice under different hash seeds; disagreement invalidates the task.
+  - Proposed tasks colliding with any eval problem (AST hash, MinHash >= 0.7, or reused input/output pair) are dropped from the update, not penalized.
+  - "Seed tasks and worked examples in src/rsi_lab/rsi/prompts.py are format examples, not training labels (8 seed tasks)."
+  - Replay groups are always re-rolled with the current policy.
+  - "Proposer outputs are prefilled with the answer opening (PROGRAM_PREFILL / INDUCTION_PREFILL in prompts.py): without it the 4B base produced 0/32 valid proposals."
+
+deviation_policy: >
+  After sealing, any change to this file, the config, prompts, eval manifests or the sandbox executor
+  requires a `deviation` ledger record with the reason and the new protocol hash before the next run or
+  eval starts. Every deviation is listed in the final report.
+
+reporting: >
+  Every round of every arm gets a results/<run>/<arm>/round-NN.yaml record, including rejected rounds,
+  stopped arms and infrastructure failures. Negative and inconclusive results are reported as such.
+
+provenance:
+  author: claude-code (claude-opus-5-5), for Danny
+  date: "2026-12-10"
+  design_sources: docs/research-notes.md

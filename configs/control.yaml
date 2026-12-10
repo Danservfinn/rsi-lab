@@ -1,0 +1,58 @@
+# Control arm: identical to v0.yaml except rewards are shuffled (correctness decoupled from answers).
+arm: control-shuffled
+reward_mode: shuffled
+seed: 1234
+model_path: models/qwen3.5-4b-base-4bit
+
+rounds: 6
+steps_per_round: 10            # bench 2026-12-10: ~12 min/step on the 4B
+
+n_program_prompts: 8
+n_induction_prompts: 4
+proposer_group: 4
+k_refs: 2
+solver_attempts: 4
+replay_groups: 4
+
+max_new_proposer: 640
+max_new_solver: 384
+max_prompt_proposer: 450
+max_prompt_solver: 250
+
+lam: 0.1
+alpha: 0.2
+diversity_beta: 0.5
+
+per_call_cpu_validate: 0.25
+per_call_cpu_grade: 1.0
+sandbox_workers: 6
+footprint_mb: 512
+
+lr: 2.0e-5
+lora_rank: 8
+lora_scale: 4.0
+grad_clip: 1.0
+microbatch_tokens: 3000        # bench 2026-12-10: 134 tok/s, 11.7 GB peak (6000: slower, 21 GB)
+loss_norm_tokens: 640
+w_proposer: 1.0
+w_solver: 1.0
+
+concurrency: 32                # bench 2026-12-10: 266 tok/s decode; 16-64 within 10%
+temperature: 1.0
+
+routine_problems: 128
+routine_n: 8
+milestone_problems: 256
+milestone_n: 64                # bench + power simulation
+milestone_rounds: [0, 4, -1]
+gate_ks: [1, 8]
+gate_alpha: 0.05
+eval_max_new: 384
+
+probe_rounds: [0, 2, 4, -1]
+probe_model_path: models/qwen3.5-0.8b-base-4bit
+probe_valid_tasks: 128
+probe_steps: 30
+probe_seeds: [11, 22, 33]
+probe_eval_problems: 256
+probe_eval_n: 8

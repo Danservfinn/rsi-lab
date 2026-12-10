@@ -1,0 +1,1538 @@
+[
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "33",
+   "question": "Count how many prime numbers there are between 9077 and 9385 (inclusive) ?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_primes/0",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "62",
+   "question": "Count how many prime numbers there are between 7921 and 8523 (inclusive) ?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_primes/1",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "288",
+   "question": "Count how many prime numbers there are between 4426 and 6917 (inclusive) ?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_primes/2",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "331",
+   "question": "Count how many prime numbers there are between 4649 and 7553 (inclusive) ?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_primes/3",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "603",
+   "question": "Count how many prime numbers there are between 1508 and 6500 (inclusive) ?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_primes/4",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "111",
+   "question": "Count how many prime numbers there are between 5840 and 6825 (inclusive) ?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_primes/5",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "854",
+   "question": "Count how many prime numbers there are between 1249 and 8448 (inclusive) ?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_primes/6",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "653",
+   "question": "Count how many prime numbers there are between 1363 and 6766 (inclusive) ?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_primes/7",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "9",
+   "question": "Count how many prime numbers there are between 6313 and 6372 (inclusive) ?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_primes/8",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "21",
+   "question": "Count how many prime numbers there are between 9664 and 9840 (inclusive) ?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_primes/9",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "0",
+   "question": "Count how many prime numbers there are between 9955 and 9960 (inclusive) ?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_primes/10",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "158",
+   "question": "Count how many prime numbers there are between 769 and 1928 (inclusive) ?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_primes/11",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "211",
+   "question": "Count how many prime numbers there are between 8093 and 9972 (inclusive) ?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_primes/12",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "61",
+   "question": "Count how many prime numbers there are between 9001 and 9520 (inclusive) ?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_primes/13",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "915",
+   "question": "Count how many prime numbers there are between 1877 and 9743 (inclusive) ?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_primes/14",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "340",
+   "question": "Count how many prime numbers there are between 6452 and 9520 (inclusive) ?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_primes/15",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "2",
+   "question": "Find the Greatest Common Divisor (GCD) of these numbers: 496, 482. Give only the GCD as your final answer."
+  },
+  "output_repr": "",
+  "pid": "rgym/gcd/0",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "1",
+   "question": "Find the Greatest Common Divisor (GCD) of these numbers: 641, 422. Give only the GCD as your final answer."
+  },
+  "output_repr": "",
+  "pid": "rgym/gcd/1",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "8",
+   "question": "Find the Greatest Common Divisor (GCD) of these numbers: 1000, 312. Give only the GCD as your final answer."
+  },
+  "output_repr": "",
+  "pid": "rgym/gcd/2",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "1",
+   "question": "Find the Greatest Common Divisor (GCD) of these numbers: 894, 901. Give only the GCD as your final answer."
+  },
+  "output_repr": "",
+  "pid": "rgym/gcd/3",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "3",
+   "question": "Find the Greatest Common Divisor (GCD) of these numbers: 903, 39. Give only the GCD as your final answer."
+  },
+  "output_repr": "",
+  "pid": "rgym/gcd/4",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "2",
+   "question": "Find the Greatest Common Divisor (GCD) of these numbers: 526, 538. Give only the GCD as your final answer."
+  },
+  "output_repr": "",
+  "pid": "rgym/gcd/5",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "30",
+   "question": "Find the Greatest Common Divisor (GCD) of these numbers: 450, 210. Give only the GCD as your final answer."
+  },
+  "output_repr": "",
+  "pid": "rgym/gcd/6",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "2",
+   "question": "Find the Greatest Common Divisor (GCD) of these numbers: 578, 338. Give only the GCD as your final answer."
+  },
+  "output_repr": "",
+  "pid": "rgym/gcd/7",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "15",
+   "question": "Find the Greatest Common Divisor (GCD) of these numbers: 15, 870. Give only the GCD as your final answer."
+  },
+  "output_repr": "",
+  "pid": "rgym/gcd/8",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "21",
+   "question": "Find the Greatest Common Divisor (GCD) of these numbers: 882, 609. Give only the GCD as your final answer."
+  },
+  "output_repr": "",
+  "pid": "rgym/gcd/9",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "3",
+   "question": "Find the Greatest Common Divisor (GCD) of these numbers: 549, 978. Give only the GCD as your final answer."
+  },
+  "output_repr": "",
+  "pid": "rgym/gcd/10",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "23",
+   "question": "Find the Greatest Common Divisor (GCD) of these numbers: 575, 69. Give only the GCD as your final answer."
+  },
+  "output_repr": "",
+  "pid": "rgym/gcd/11",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "5",
+   "question": "Find the Greatest Common Divisor (GCD) of these numbers: 940, 195. Give only the GCD as your final answer."
+  },
+  "output_repr": "",
+  "pid": "rgym/gcd/12",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "30",
+   "question": "Find the Greatest Common Divisor (GCD) of these numbers: 570, 750. Give only the GCD as your final answer."
+  },
+  "output_repr": "",
+  "pid": "rgym/gcd/13",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "1",
+   "question": "Find the Greatest Common Divisor (GCD) of these numbers: 32, 321. Give only the GCD as your final answer."
+  },
+  "output_repr": "",
+  "pid": "rgym/gcd/14",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "3",
+   "question": "Find the Greatest Common Divisor (GCD) of these numbers: 315, 174. Give only the GCD as your final answer."
+  },
+  "output_repr": "",
+  "pid": "rgym/gcd/15",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "1480",
+   "question": "Find the Least Common Multiple (LCM) of these numbers: 40, 37"
+  },
+  "output_repr": "",
+  "pid": "rgym/lcm/0",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "1786",
+   "question": "Find the Least Common Multiple (LCM) of these numbers: 38, 94"
+  },
+  "output_repr": "",
+  "pid": "rgym/lcm/1",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "2870",
+   "question": "Find the Least Common Multiple (LCM) of these numbers: 82, 70"
+  },
+  "output_repr": "",
+  "pid": "rgym/lcm/2",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "1900",
+   "question": "Find the Least Common Multiple (LCM) of these numbers: 76, 100"
+  },
+  "output_repr": "",
+  "pid": "rgym/lcm/3",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "440",
+   "question": "Find the Least Common Multiple (LCM) of these numbers: 40, 44"
+  },
+  "output_repr": "",
+  "pid": "rgym/lcm/4",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "2244",
+   "question": "Find the Least Common Multiple (LCM) of these numbers: 66, 68"
+  },
+  "output_repr": "",
+  "pid": "rgym/lcm/5",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "513",
+   "question": "Find the Least Common Multiple (LCM) of these numbers: 57, 27"
+  },
+  "output_repr": "",
+  "pid": "rgym/lcm/6",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "2208",
+   "question": "Find the Least Common Multiple (LCM) of these numbers: 23, 96"
+  },
+  "output_repr": "",
+  "pid": "rgym/lcm/7",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "74",
+   "question": "Find the Least Common Multiple (LCM) of these numbers: 2, 74"
+  },
+  "output_repr": "",
+  "pid": "rgym/lcm/8",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "1001",
+   "question": "Find the Least Common Multiple (LCM) of these numbers: 77, 91"
+  },
+  "output_repr": "",
+  "pid": "rgym/lcm/9",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "1800",
+   "question": "Find the Least Common Multiple (LCM) of these numbers: 50, 72"
+  },
+  "output_repr": "",
+  "pid": "rgym/lcm/10",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "72",
+   "question": "Find the Least Common Multiple (LCM) of these numbers: 72, 9"
+  },
+  "output_repr": "",
+  "pid": "rgym/lcm/11",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "4150",
+   "question": "Find the Least Common Multiple (LCM) of these numbers: 83, 50"
+  },
+  "output_repr": "",
+  "pid": "rgym/lcm/12",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "3384",
+   "question": "Find the Least Common Multiple (LCM) of these numbers: 72, 94"
+  },
+  "output_repr": "",
+  "pid": "rgym/lcm/13",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "164",
+   "question": "Find the Least Common Multiple (LCM) of these numbers: 4, 41"
+  },
+  "output_repr": "",
+  "pid": "rgym/lcm/14",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "96",
+   "question": "Find the Least Common Multiple (LCM) of these numbers: 96, 12"
+  },
+  "output_repr": "",
+  "pid": "rgym/lcm/15",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "3540",
+   "question": "Your task is to convert a number between two different bases.\n\nIf the target base is > 10, use lowercase letters a-z for digits above 9.\n\nNow, convert the base-10 number 852 to base-6\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/base_conversion/0",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "200100",
+   "question": "Your task is to convert a number between two different bases.\n\nIf the target base is > 10, use lowercase letters a-z for digits above 9.\n\nNow, convert the base-4 number 13233 to base-3\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/base_conversion/1",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "101020",
+   "question": "Your task is to convert a number between two different bases.\n\nIf the target base is > 10, use lowercase letters a-z for digits above 9.\n\nNow, convert the base-6 number 1140 to base-3\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/base_conversion/2",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "1202",
+   "question": "Your task is to convert a number between two different bases.\n\nIf the target base is > 10, use lowercase letters a-z for digits above 9.\n\nNow, convert the base-7 number 563 to base-6\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/base_conversion/3",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "163",
+   "question": "Your task is to convert a number between two different bases.\n\nIf the target base is > 10, use lowercase letters a-z for digits above 9.\n\nNow, convert the base-6 number 234 to base-7\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/base_conversion/4",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "444",
+   "question": "Your task is to convert a number between two different bases.\n\nIf the target base is > 10, use lowercase letters a-z for digits above 9.\n\nNow, convert the base-3 number 111111 to base-9\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/base_conversion/5",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "303",
+   "question": "Your task is to convert a number between two different bases.\n\nIf the target base is > 10, use lowercase letters a-z for digits above 9.\n\nNow, convert the base-9 number 86 to base-5\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/base_conversion/6",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "151",
+   "question": "Your task is to convert a number between two different bases.\n\nIf the target base is > 10, use lowercase letters a-z for digits above 9.\n\nNow, convert the base-11 number 78 to base-7\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/base_conversion/7",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "1b4",
+   "question": "Your task is to convert a number between two different bases.\n\nIf the target base is > 10, use lowercase letters a-z for digits above 9.\n\nNow, convert the binary number 110001010 to base-15\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/base_conversion/8",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "2a3",
+   "question": "Your task is to convert a number between two different bases.\n\nIf the target base is > 10, use lowercase letters a-z for digits above 9.\n\nNow, convert the base-7 number 1521 to base-15\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/base_conversion/9",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "622",
+   "question": "Your task is to convert a number between two different bases.\n\nIf the target base is > 10, use lowercase letters a-z for digits above 9.\n\nNow, convert the base-3 number 212001 to base-10\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/base_conversion/10",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "1210",
+   "question": "Your task is to convert a number between two different bases.\n\nIf the target base is > 10, use lowercase letters a-z for digits above 9.\n\nNow, convert the base-12 number 40 to base-3\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/base_conversion/11",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "4010",
+   "question": "Your task is to convert a number between two different bases.\n\nIf the target base is > 10, use lowercase letters a-z for digits above 9.\n\nNow, convert the hexadecimal number 1f9 to base-5\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/base_conversion/12",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "48b",
+   "question": "Your task is to convert a number between two different bases.\n\nIf the target base is > 10, use lowercase letters a-z for digits above 9.\n\nNow, convert the base-10 number 683 to base-12\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/base_conversion/13",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "7c",
+   "question": "Your task is to convert a number between two different bases.\n\nIf the target base is > 10, use lowercase letters a-z for digits above 9.\n\nNow, convert the base-8 number 165 to base-15\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/base_conversion/14",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "390",
+   "question": "Your task is to convert a number between two different bases.\n\nIf the target base is > 10, use lowercase letters a-z for digits above 9.\n\nNow, convert the base-8 number 1620 to hexadecimal\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/base_conversion/15",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "etaligirts",
+   "question": "Spell this word backward (example: sun -> nus): strigilate"
+  },
+  "output_repr": "",
+  "pid": "rgym/spell_backward/0",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "ekillabmyc",
+   "question": "Spell this word backward (example: sun -> nus): cymballike"
+  },
+  "output_repr": "",
+  "pid": "rgym/spell_backward/1",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "gnitivni",
+   "question": "Spell this word backward (example: sun -> nus): inviting"
+  },
+  "output_repr": "",
+  "pid": "rgym/spell_backward/2",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "aetremeN",
+   "question": "Spell this word backward (example: sun -> nus): Nemertea"
+  },
+  "output_repr": "",
+  "pid": "rgym/spell_backward/3",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "riapmi",
+   "question": "Spell this word backward (example: sun -> nus): impair"
+  },
+  "output_repr": "",
+  "pid": "rgym/spell_backward/4",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "msinodelc",
+   "question": "Spell this word backward (example: sun -> nus): cledonism"
+  },
+  "output_repr": "",
+  "pid": "rgym/spell_backward/5",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "larohc",
+   "question": "Spell this word backward (example: sun -> nus): choral"
+  },
+  "output_repr": "",
+  "pid": "rgym/spell_backward/6",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "aedymE",
+   "question": "Spell this word backward (example: sun -> nus): Emydea"
+  },
+  "output_repr": "",
+  "pid": "rgym/spell_backward/7",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "ysalpopyh",
+   "question": "Spell this word backward (example: sun -> nus): hypoplasy"
+  },
+  "output_repr": "",
+  "pid": "rgym/spell_backward/8",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "cinotoxua",
+   "question": "Spell this word backward (example: sun -> nus): auxotonic"
+  },
+  "output_repr": "",
+  "pid": "rgym/spell_backward/9",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "alsiaH",
+   "question": "Spell this word backward (example: sun -> nus): Haisla"
+  },
+  "output_repr": "",
+  "pid": "rgym/spell_backward/10",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "ugsuM",
+   "question": "Spell this word backward (example: sun -> nus): Musgu"
+  },
+  "output_repr": "",
+  "pid": "rgym/spell_backward/11",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "rotapritxe",
+   "question": "Spell this word backward (example: sun -> nus): extirpator"
+  },
+  "output_repr": "",
+  "pid": "rgym/spell_backward/12",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "tnemlangis",
+   "question": "Spell this word backward (example: sun -> nus): signalment"
+  },
+  "output_repr": "",
+  "pid": "rgym/spell_backward/13",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "eparcs",
+   "question": "Spell this word backward (example: sun -> nus): scrape"
+  },
+  "output_repr": "",
+  "pid": "rgym/spell_backward/14",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "munilupul",
+   "question": "Spell this word backward (example: sun -> nus): lupulinum"
+  },
+  "output_repr": "",
+  "pid": "rgym/spell_backward/15",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "3",
+   "question": "How many times does the letter \"u\" appear in the text: \"own person Reduced to the condition of a mummy Dr Faithburn was coffined\"?"
+  },
+  "output_repr": "",
+  "pid": "rgym/letter_counting/0",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "3",
+   "question": "How many times does the letter \"d\" appear in the text: \"Venus and Mars Are those from Mars of any interest Yes indeed\"?"
+  },
+  "output_repr": "",
+  "pid": "rgym/letter_counting/1",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "1",
+   "question": "How many times does the letter \"m\" appear in the text: \"Agreed Be here at ten o clock answered Mr\"?"
+  },
+  "output_repr": "",
+  "pid": "rgym/letter_counting/2",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "3",
+   "question": "How many times does the letter \"h\" appear in the text: \"day in the life of the editor of the\"?"
+  },
+  "output_repr": "",
+  "pid": "rgym/letter_counting/3",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "1",
+   "question": "How many times does the letter \"m\" appear in the text: \"Smith and with that the day\"?"
+  },
+  "output_repr": "",
+  "pid": "rgym/letter_counting/4",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "3",
+   "question": "How many times does the letter \"o\" appear in the text: \"turning to a new arrival I am not so well\"?"
+  },
+  "output_repr": "",
+  "pid": "rgym/letter_counting/5",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "8",
+   "question": "How many times does the letter \"i\" appear in the text: \"in its original Plain Vanilla ASCII\"?"
+  },
+  "output_repr": "",
+  "pid": "rgym/letter_counting/6",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "1",
+   "question": "How many times does the letter \"n\" appear in the text: \"a daily expenditure of upward of\"?"
+  },
+  "output_repr": "",
+  "pid": "rgym/letter_counting/7",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "2",
+   "question": "How many times does the letter \"m\" appear in the text: \"with marvels they are indifferent in presence of each new marvel\"?"
+  },
+  "output_repr": "",
+  "pid": "rgym/letter_counting/8",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "1",
+   "question": "How many times does the letter \"v\" appear in the text: \"that needs improvement remarked Mr Smith to Dr Wilkins as the scientific committee on\"?"
+  },
+  "output_repr": "",
+  "pid": "rgym/letter_counting/9",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "1",
+   "question": "How many times does the letter \"v\" appear in the text: \"their forefathers and know nothing of the innumerable diseases of olden times Nevertheless and\"?"
+  },
+  "output_repr": "",
+  "pid": "rgym/letter_counting/10",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "1",
+   "question": "How many times does the letter \"r\" appear in the text: \"at any of the innumerable\"?"
+  },
+  "output_repr": "",
+  "pid": "rgym/letter_counting/11",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "3",
+   "question": "How many times does the letter \"d\" appear in the text: \"accredited to the American government are awaiting him desirous of having a\"?"
+  },
+  "output_repr": "",
+  "pid": "rgym/letter_counting/12",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "3",
+   "question": "How many times does the letter \"c\" appear in the text: \"the Project Gutenberg Literary Archive Foundation and how your efforts and donations can help see\"?"
+  },
+  "output_repr": "",
+  "pid": "rgym/letter_counting/13",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "1",
+   "question": "How many times does the letter \"w\" appear in the text: \"works in the collection are in\"?"
+  },
+  "output_repr": "",
+  "pid": "rgym/letter_counting/14",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "1",
+   "question": "How many times does the letter \"k\" appear in the text: \"forefathers and know nothing of the innumerable diseases of olden times\"?"
+  },
+  "output_repr": "",
+  "pid": "rgym/letter_counting/15",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "better, experiments, heard, inventor, random, stepped, table",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: table, stepped, experiments, better, random, inventor, heard\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/word_sorting/0",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "reports, province, pretend, hour, himself, disclaimers, describe, betokened, appetite, absorbed",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: betokened, absorbed, himself, hour, pretend, province, appetite, disclaimers, reports, describe\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/word_sorting/1",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "Agreed, _hors, came, heads, ingenious, telephones, years",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: ingenious, heads, _hors, came, telephones, years, Agreed\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/word_sorting/2",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "way, statesmen, sooner, musingly, heat, ancient, Centropolis",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: musingly, heat, way, statesmen, sooner, ancient, Centropolis\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/word_sorting/3",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "George, Revenue, innovation, meanwhile",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: innovation, meanwhile, Revenue, George\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/word_sorting/4",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "annexation, associate, found, located, talking, unlink, waterfall, wife",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: annexation, talking, found, unlink, waterfall, located, wife, associate\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/word_sorting/5",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "well, three, round, deposited",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: round, deposited, well, three\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/word_sorting/6",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "pleased, locations, heretofore, Manhattan",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: locations, pleased, Manhattan, heretofore\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/word_sorting/7",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "staff, secure, here, gravitates, found, federal, bold, February, America",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: America, found, gravitates, February, here, secure, staff, bold, federal\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/word_sorting/8",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "year, weighty, understands, orbit, laid, derivative, complex, call",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: weighty, understands, laid, year, call, complex, derivative, orbit\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/word_sorting/9",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "with, perhaps, history, William",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: with, William, history, perhaps\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/word_sorting/10",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "Peer, Reckoner, secure",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: Reckoner, secure, Peer\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/word_sorting/11",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "village, variety, success, past, disk, copyright, chemical, bound, Wolcott, Very",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: copyright, Very, variety, disk, success, village, bound, past, Wolcott, chemical\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/word_sorting/12",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "civilization, always, absolute, abating",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: absolute, abating, always, civilization\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/word_sorting/13",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "globe, play, thing, usually",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: play, thing, usually, globe\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/word_sorting/14",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "modes, interest, financial, features, cold, cloudless, Use, Smith, 1100",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: Use, financial, cold, interest, cloudless, Smith, modes, features, 1100\n"
+  },
+  "output_repr": "",
+  "pid": "rgym/word_sorting/15",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "12",
+   "question": "How many 1 bits are there in the binary representation of the number 1786913852?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_bits/0",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "17",
+   "question": "How many 1 bits are there in the binary representation of the number 1038170283?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_bits/1",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "11",
+   "question": "How many 1 bits are there in the binary representation of the number 580062236?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_bits/2",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "15",
+   "question": "How many 1 bits are there in the binary representation of the number 609312442?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_bits/3",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "15",
+   "question": "How many 1 bits are there in the binary representation of the number 197630156?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_bits/4",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "15",
+   "question": "How many 1 bits are there in the binary representation of the number 765338771?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_bits/5",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "16",
+   "question": "How many 1 bits are there in the binary representation of the number 163643302?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_bits/6",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "11",
+   "question": "How many 1 bits are there in the binary representation of the number 178596106?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_bits/7",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "12",
+   "question": "How many 1 bits are there in the binary representation of the number 827410757?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_bits/8",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "16",
+   "question": "How many 1 bits are there in the binary representation of the number 1266558598?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_bits/9",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "15",
+   "question": "How many 1 bits are there in the binary representation of the number 1304797486?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_bits/10",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "10",
+   "question": "How many 1 bits are there in the binary representation of the number 100671739?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_bits/11",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "17",
+   "question": "How many 1 bits are there in the binary representation of the number 1060640234?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_bits/12",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "20",
+   "question": "How many 1 bits are there in the binary representation of the number 1433828299?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_bits/13",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "12",
+   "question": "How many 1 bits are there in the binary representation of the number 245906056?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_bits/14",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "15",
+   "question": "How many 1 bits are there in the binary representation of the number 1914222713?"
+  },
+  "output_repr": "",
+  "pid": "rgym/count_bits/15",
+  "program": ""
+ }
+]

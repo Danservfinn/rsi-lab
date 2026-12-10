@@ -1,0 +1,26 @@
+RSI Lab includes ideas and adapted code from the following projects.
+
+Adapted code
+- Octopus-SI-OS (MIT, github.com/miuuyy/Octopus-SI-OS): the approach of a deny-default
+  macOS Seatbelt profile for verifier processes (src/rsi_lab/sandbox/profile.py). Our profile is
+  narrower and was re-derived empirically.
+- mlx-lm-lora (Apache-2.0, github.com/Goekdeniz-Guelmez/mlx-lm-lora): the batched, prompt-cache-sharing
+  generation loop (adapted in src/rsi_lab/rsi/backend.py from generate_grpo) and the max-shifted
+  token log-prob selection; recurrent_patch, grad_checkpoint and prompt-cache helpers are used as
+  a dependency.
+- ShinkaEvolve (Apache-2.0, github.com/SakanaAI/ShinkaEvolve): the new-session + killpg process
+  kill pattern (src/rsi_lab/sandbox/executor.py).
+
+Design (reimplemented, no code copied)
+- Absolute Zero Reasoner (MIT, github.com/LeapLabTHU/Absolute-Zero-Reasoner): the three task modes,
+  validity checks and the learnability reward. AZR's execution templates were NOT used (they
+  interpolate model text into eval'd code and run without a sandbox).
+- R-Zero (no license): the within-batch diversity penalty idea.
+- Spurious Rewards (no license): the single-switch reward control idea.
+- LADDER, STP, SPIRAL, LILO, RSI-Anything, OpenRSI (CC BY-NC; ideas only), DeepNeuron/open-recursion:
+  see docs/research-notes.md.
+
+Data
+- prereg/manifests/ contains problem files derived from CRUXEval (MIT, Meta/cruxeval-org),
+  HumanEval+ / evalplus (Apache-2.0) and reasoning-gym (Apache-2.0), redistributed under those licenses.
+- Qwen3.5 Base weights (Apache-2.0) are downloaded at first use and not redistributed.

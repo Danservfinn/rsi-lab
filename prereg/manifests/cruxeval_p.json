@@ -1,0 +1,2027 @@
+[
+ {
+  "gold_canon": "[\"s\",\"bbdd?\"]",
+  "input_text": "'?;bbdd?'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'bbdd?'",
+  "pid": "cruxeval-P/sample_585",
+  "program": "def f(v0):\n    v1 = v0.count(v0[0])\n    v2 = list(v0)\n    for v3 in range(v1):\n        v2.remove(v2[0])\n    return ''.join(v2)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"cdf\"]",
+  "input_text": "'cdf', 'c'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'cdf'",
+  "pid": "cruxeval-P/sample_418",
+  "program": "def f(v0, v1):\n    v2 = v0.partition(v1)\n    v3, v4, v5 = (len(v2[0]), len(v2[1]), len(v2[2]))\n    if v3 >= 2 and v4 <= 2 and (v5 >= 2):\n        return v2[0][::-1] + v2[1] + v2[2][::-1] + '#'\n    return v2[0] + v2[1] + v2[2]\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"s\",\"< d level=0 >\"]]]",
+  "input_text": "'d'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "['< d level=0 >']",
+  "pid": "cruxeval-P/sample_667",
+  "program": "def f(v0):\n    v1 = []\n    for v2 in range(len(v0) // 3):\n        v1.append(f'< {v0[v2 * 3:v2 * 3 + 3]} level={v2} >')\n    v3 = v0[len(v0) // 3 * 3:]\n    v1.append(f'< {v3} level={len(v0) // 3} >')\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"cc\"]",
+  "input_text": "'cc', 'aabac', 'dbccdtc'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'cc'",
+  "pid": "cruxeval-P/sample_480",
+  "program": "def f(v0, v1, v2):\n    if v0 == '':\n        return v0\n    v3 = v0.split(v1)\n    for v4, v5 in enumerate(v3):\n        if v1 in v5:\n            v3[v4] = v5.replace(v1, v2, 1)\n    return v1.join(v3)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"   #ef]]    \"]",
+  "input_text": "'#ef]]', 12",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'   #ef]]    '",
+  "pid": "cruxeval-P/sample_474",
+  "program": "def f(v0, v1):\n    v2 = []\n    v3 = v0.split('\\n')\n    for v4 in v3:\n        v2.append(v4.center(v1))\n    return '\\n'.join(v2)\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"-1\"],[\"i\",\"5\"]]]",
+  "input_text": "[5, -1]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[-1, 5]",
+  "pid": "cruxeval-P/sample_592",
+  "program": "def f(v0):\n    v1 = []\n    for v2, v3 in enumerate(v0):\n        v1.append(v0[len(v0) - 1 - v2])\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"8\"],[\"i\",\"3\"],[\"i\",\"8\"],[\"i\",\"3\"]]]",
+  "input_text": "[8, 3], -3",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[8, 3, 8, 3]",
+  "pid": "cruxeval-P/sample_593",
+  "program": "def f(v0, v1):\n    v2 = len(v0) - 1\n    for v3 in range(-len(v0), 0):\n        v0.insert(v2, v0[v3])\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"x e d\"]",
+  "input_text": "'dex'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'x e d'",
+  "pid": "cruxeval-P/sample_620",
+  "program": "def f(v0):\n    return ' '.join(list(v0)[::-1])\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"nrosedtbsb.c\"]",
+  "input_text": "'nrosedtbsb.c'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'nrosedtbsb.c'",
+  "pid": "cruxeval-P/sample_514",
+  "program": "def f(v0):\n    for v1 in v0.split():\n        v0 = v0.replace('-{}'.format(v1), ' ').replace('{}-'.format(v1), ' ')\n    return v0.strip('-')\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"17\"]]]",
+  "input_text": "[17]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[17]",
+  "pid": "cruxeval-P/sample_184",
+  "program": "def f(v0):\n    v0.reverse()\n    if len(v0) < 2:\n        return v0\n    for v1 in range(0, len(v0), 2):\n        v0[v1], v0[v1 + 1] = (v0[v1 + 1], v0[v1])\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"20\"],[\"i\",\"-1\"],[\"i\",\"5\"],[\"i\",\"6\"],[\"i\",\"5\"],[\"s\",\"o\"],[\"s\",\"a\"],[\"s\",\"o\"],[\"s\",\"a\"],[\"s\",\"e\"],[\"s\",\"a\"],[\"s\",\"o\"]]]",
+  "input_text": "[20, -1, 5, 6, 5], 'oaoaeao'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[20, -1, 5, 6, 5, 'o', 'a', 'o', 'a', 'e', 'a', 'o']",
+  "pid": "cruxeval-P/sample_389",
+  "program": "def f(v0, v1):\n    if type(v1) is list:\n        for v2 in v1:\n            v0.extend(v2)\n    else:\n        v0.extend(v1)\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"14\"],[\"i\",\"16\"],[\"i\",\"9\"],[\"i\",\"19\"],[\"i\",\"10\"],[\"i\",\"13\"]]]",
+  "input_text": "[13, 10, 19, 9, 16, 14]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[14, 16, 9, 19, 10, 13]",
+  "pid": "cruxeval-P/sample_554",
+  "program": "def f(v0):\n    return list(reversed(v0))\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"s\",\" \"]]]",
+  "input_text": "['ee '], 'e'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[' ']",
+  "pid": "cruxeval-P/sample_777",
+  "program": "def f(v0, v1):\n    v1 = v1\n    for v2 in range(len(v0)):\n        if v1 in v0[v2]:\n            v0[v2] = v0[v2].replace(v1, '')\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"1\"],[\"i\",\"1\"],[\"i\",\"1\"],[\"i\",\"1\"]]]",
+  "input_text": "'RcBW'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[1, 1, 1, 1]",
+  "pid": "cruxeval-P/sample_53",
+  "program": "def f(v0):\n    v1 = {}\n    for v2 in v0:\n        v3 = {'a': 'b', 'b': 'c', 'c': 'd', 'd': 'e', 'e': 'f'}\n        v3 = v3.get(v2, v2)\n        v1[v3] = v1.get(v3, 0) + 1\n    return [v5 for v4, v5 in v1.items()]\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"abcbaamNHIB\"]",
+  "input_text": "'abcbaam'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'abcbaamNHIB'",
+  "pid": "cruxeval-P/sample_606",
+  "program": "def f(v0):\n    v1 = list(v0)\n    v1.append('NHIB')\n    return ''.join(v1)\n"
+ },
+ {
+  "gold_canon": "[\"l\",[]]",
+  "input_text": "[-2, 15, 9, 17, 18]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[]",
+  "pid": "cruxeval-P/sample_457",
+  "program": "def f(v0):\n    v1 = list(range(len(v0)))\n    for v2 in range(len(v0)):\n        v0.pop()\n        if len(v1) > 0:\n            v1.pop(0)\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"9\"],[\"i\",\"-1\"]]]",
+  "input_text": "[9, -1], 1",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[9, -1]",
+  "pid": "cruxeval-P/sample_367",
+  "program": "def f(v0, v1):\n    v2 = v0[:]\n    while v1 in v2:\n        v3 = v2.pop(v2.index(v1))\n        if v3 != v1:\n            v2.append(v3)\n    return v2\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"17\"],[\"i\",\"19\"]]]",
+  "input_text": "[16, 17, 19]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[17, 19]",
+  "pid": "cruxeval-P/sample_332",
+  "program": "def f(v0):\n    v1 = len(v0)\n    if v1 == 0:\n        v0 = [0] * int(v0.pop())\n    elif v1 % 2 == 0:\n        v0.clear()\n    else:\n        del v0[:v1 // 2]\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"dfab\"]",
+  "input_text": "'dfab', 4",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'dfab'",
+  "pid": "cruxeval-P/sample_447",
+  "program": "def f(v0, v1):\n    v2 = ''\n    v0 = v0.replace('\\t', ' ' * (v1 - 1))\n    for v3 in range(len(v0)):\n        if v0[v3] == ' ':\n            v2 += '|'\n        else:\n            v2 += v0[v3]\n    return v2\n"
+ },
+ {
+  "gold_canon": "[\"i\",\"0\"]",
+  "input_text": "[], 3",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "0",
+  "pid": "cruxeval-P/sample_274",
+  "program": "def f(v0, v1):\n    v2 = 0\n    for v3 in v0:\n        for v4 in v0:\n            v2 += v3 + v4 == v1\n    return v2\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"f\"]",
+  "input_text": "'f'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'f'",
+  "pid": "cruxeval-P/sample_128",
+  "program": "def f(v0):\n    v1 = ''\n    v2 = ''\n    for v3, v4 in enumerate(v0):\n        if v3 % 2 == 0:\n            v2 += v4\n        else:\n            v1 += v4\n    return v2 + v1.lower()\n"
+ },
+ {
+  "gold_canon": "[\"b\",false]",
+  "input_text": "''",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "False",
+  "pid": "cruxeval-P/sample_72",
+  "program": "def f(v0):\n    for v1 in v0:\n        if not v1.isnumeric():\n            return False\n    return bool(v0)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"\"]",
+  "input_text": "'', 13, 20",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "''",
+  "pid": "cruxeval-P/sample_220",
+  "program": "def f(v0, v1, v2):\n    v0 = '{}{}{}'.format(v0, v0[:v1], v0[v2:])\n    v3 = ''\n    for v4 in range(v2, len(v0) - v1):\n        v3 = v0[v4] + v3\n    return v3\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"-3\"],[\"i\",\"5\"]]]",
+  "input_text": "[5, -3]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[-3, 5]",
+  "pid": "cruxeval-P/sample_147",
+  "program": "def f(v0):\n    v1 = len(v0) // 2\n    return v0[v1:] + v0[0:v1]\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"\"]",
+  "input_text": "'', 'b'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "''",
+  "pid": "cruxeval-P/sample_548",
+  "program": "def f(v0, v1):\n    if v1 and v0 and v0.endswith(v1):\n        return v0.removesuffix(v1)\n    else:\n        return v0\n"
+ },
+ {
+  "gold_canon": "[\"d\",[]]",
+  "input_text": "{'err bmalm': 24, 'dfu  rufr': 23, 'boum': 16}, ['df', 'flammluimee', 'craupi', 'fbi', 'sbce mpbsai']",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "{}",
+  "pid": "cruxeval-P/sample_686",
+  "program": "def f(v0, v1):\n    v2 = {}\n    for v3 in v1:\n        if v0.get(v3) is not None:\n            v2[v3] = v0[v3]\n    return v2.copy()\n"
+ },
+ {
+  "gold_canon": "[\"l\",[]]",
+  "input_text": "[]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[]",
+  "pid": "cruxeval-P/sample_144",
+  "program": "def f(v0):\n    v1 = []\n    for v2 in v0:\n        v2.sort()\n        v1.append(v2)\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"00id ebd e\"]",
+  "input_text": "'001d ebd e'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'00id ebd e'",
+  "pid": "cruxeval-P/sample_280",
+  "program": "v0 = 0\n\ndef f(v1):\n    global g, field\n    v0 = v1.replace(' ', '')\n    v2 = v1.replace('0', ' ')\n    v1 = v1.replace('1', 'i')\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"clehxfhted\"]",
+  "input_text": "'clehxfhted', 'e'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'clehxfhted'",
+  "pid": "cruxeval-P/sample_788",
+  "program": "def f(v0, v1):\n    if v1.startswith('/'):\n        return v0 + v1[1:]\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"l\",[[\"i\",\"6\"]]]]]",
+  "input_text": "[[6]]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[[6]]",
+  "pid": "cruxeval-P/sample_549",
+  "program": "def f(v0):\n    v0.reverse()\n    v1 = []\n    for v2 in v0:\n        max(v2)\n        v2.sort(reverse=True)\n        v1.append(v2)\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"none\"]",
+  "input_text": "'ce'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'none'",
+  "pid": "cruxeval-P/sample_121",
+  "program": "def f(v0):\n    v1 = ''.join(filter(lambda v2: v2.isdecimal(), v0))\n    if v1 == '':\n        return 'none'\n    v3 = max([int(v4) for v4 in v1.split(',')])\n    return str(v3)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"6fba6fba5fba5fba\"]",
+  "input_text": "(986, 106, 625, 475), 'fba'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'6fba6fba5fba5fba'",
+  "pid": "cruxeval-P/sample_149",
+  "program": "def f(v0, v1):\n    v2 = ''\n    for v3 in v0:\n        v2 += dict.fromkeys(str(v3), v1 * len(str(v3))).popitem()[0] + v1\n    return v2\n"
+ },
+ {
+  "gold_canon": "[\"b\",false]",
+  "input_text": "'cjXecabdfjf'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "False",
+  "pid": "cruxeval-P/sample_782",
+  "program": "def f(v0):\n    for v1 in v0:\n        if v1.isupper():\n            return False\n    return True\n"
+ },
+ {
+  "gold_canon": "[\"d\",[]]",
+  "input_text": "{}",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "{}",
+  "pid": "cruxeval-P/sample_695",
+  "program": "def f(v0):\n    v1 = {}\n    for v2, v3 in v0.items():\n        v1.update({v2: []})\n        for v4, v5 in enumerate(v3):\n            v1[v2].append({})\n            for v6, v7 in v5.items():\n                v1[v2][v4][v6] = v7.copy()\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"-aX dwa\"]",
+  "input_text": "'-aX dwa', '4'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'-aX dwa'",
+  "pid": "cruxeval-P/sample_23",
+  "program": "def f(v0, v1):\n    if v1:\n        v0 = v0.rstrip(v1)\n    else:\n        v0 = v0.rstrip(' ')\n    if v0 == '':\n        return '-'\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"b\",false]",
+  "input_text": "''",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "False",
+  "pid": "cruxeval-P/sample_641",
+  "program": "def f(v0):\n    return True if v0.isdecimal() else False\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"EBNPPLNLE\"]",
+  "input_text": "'ebnpplnle'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'EBNPPLNLE'",
+  "pid": "cruxeval-P/sample_287",
+  "program": "def f(v0):\n    if v0.islower():\n        v0 = v0.upper()\n    else:\n        v0 = v0.lower()\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"b\",true]",
+  "input_text": "'aac48e'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "True",
+  "pid": "cruxeval-P/sample_225",
+  "program": "def f(v0):\n    if v0.islower():\n        return True\n    return False\n"
+ },
+ {
+  "gold_canon": "[\"i\",\"0\"]",
+  "input_text": "[-3, 13, -2], 3",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "0",
+  "pid": "cruxeval-P/sample_170",
+  "program": "def f(v0, v1):\n    return v0.count(v1)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"\"]",
+  "input_text": "'a', 'bccdacacaecf'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "''",
+  "pid": "cruxeval-P/sample_639",
+  "program": "def f(v0, v1):\n    v2 = ''\n    v3 = 0\n    while v0[v3] == v1[v3] and v3 < len(v1) and (v3 < len(v0)):\n        if v0[v3] == v1[v3]:\n            v2 += 'yes '\n        else:\n            v2 += 'no '\n        v3 += 1\n    return v2\n"
+ },
+ {
+  "gold_canon": "[\"b\",false]",
+  "input_text": "'f'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "False",
+  "pid": "cruxeval-P/sample_370",
+  "program": "def f(v0):\n    for v1 in v0:\n        if not v1.isspace():\n            return False\n    return True\n"
+ },
+ {
+  "gold_canon": "[\"b\",true]",
+  "input_text": "' osdd'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "True",
+  "pid": "cruxeval-P/sample_518",
+  "program": "def f(v0):\n    return not v0.isdecimal()\n"
+ },
+ {
+  "gold_canon": "[\"i\",\"0\"]",
+  "input_text": "[]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "0",
+  "pid": "cruxeval-P/sample_659",
+  "program": "def f(v0):\n    v1 = []\n    for v2 in v0:\n        if not v2.isupper():\n            v1.append(v2[:2] + v2[-3:])\n    return len(v1)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"AFEmEg\"]",
+  "input_text": "'GeMefa'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'AFEmEg'",
+  "pid": "cruxeval-P/sample_159",
+  "program": "def f(v0):\n    v1 = ''\n    for v2 in reversed(v0):\n        v1 += v2.swapcase()\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"i\",\"36\"]",
+  "input_text": "6",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "36",
+  "pid": "cruxeval-P/sample_506",
+  "program": "def f(v0):\n    v1 = ''\n    if v0 % 2 == 1:\n        v1 += 'sn'\n    else:\n        return v0 * v0\n    for v2 in range(1, v0 + 1):\n        if v2 % 2 == 0:\n            v1 += 'to'\n        else:\n            v1 += 'ts'\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"2\"],[\"i\",\"3\"],[\"i\",\"4\"],[\"i\",\"5\"],[\"i\",\"6\"],[\"i\",\"7\"],[\"i\",\"8\"],[\"i\",\"9\"],[\"i\",\"10\"]]]",
+  "input_text": "1",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[2, 3, 4, 5, 6, 7, 8, 9, 10]",
+  "pid": "cruxeval-P/sample_146",
+  "program": "def f(v0):\n    v1 = []\n    for v2 in range(1, 11):\n        if v2 != v0:\n            v1.append(v2)\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"i\",\"0\"]",
+  "input_text": "''",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "0",
+  "pid": "cruxeval-P/sample_323",
+  "program": "def f(v0):\n    return len(v0.splitlines())\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"cy\"]",
+  "input_text": "'cy', 'dz'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'cy'",
+  "pid": "cruxeval-P/sample_209",
+  "program": "def f(v0, v1):\n    return str.removeprefix(v0, v1)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"no\"]",
+  "input_text": "'ufsy'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'no'",
+  "pid": "cruxeval-P/sample_122",
+  "program": "def f(v0):\n    if v0[:4] != 'Nuva':\n        return 'no'\n    else:\n        return v0.rstrip()\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"t\",[[\"s\",\"ddcf\"],[\"i\",\"1\"]]],[\"t\",[[\"s\",\"faaa\"],[\"i\",\"11\"]]]]]",
+  "input_text": "{'faaa': 11, 'ddcf': 1}",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[('ddcf', 1), ('faaa', 11)]",
+  "pid": "cruxeval-P/sample_797",
+  "program": "def f(v0):\n    v1 = []\n    for v2 in sorted(v0):\n        v1.append((v2, v0[v2]))\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"l\",[]]",
+  "input_text": "[]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[]",
+  "pid": "cruxeval-P/sample_491",
+  "program": "def f(v0):\n    for v1 in range(-1, -len(v0) - 1, -1):\n        v0.extend([v0[v1], v0[v1]])\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"acsdecaba\"]",
+  "input_text": "'acsdec', 'abac'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'acsdecaba'",
+  "pid": "cruxeval-P/sample_309",
+  "program": "def f(v0, v1):\n    v0 += v1\n    while v0[-len(v1):] == v1:\n        v0 = v0[:-1]\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"N\"]",
+  "input_text": "'N'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'N'",
+  "pid": "cruxeval-P/sample_273",
+  "program": "def f(v0):\n    v1 = ''\n    v0 = v0[::-1]\n    for v2 in range(len(v0)):\n        v3 = v0[v2]\n        if v3 != '.' and v1.count('.') < 2:\n            v1 = v3 + v1\n        else:\n            break\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"23\"]",
+  "input_text": "'23'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'23'",
+  "pid": "cruxeval-P/sample_113",
+  "program": "def f(v0):\n    v1 = 0\n    v2 = []\n    for v3 in range(len(v0)):\n        v1 += 1\n        if v1 % 2 == 0:\n            v2.append(v0[v3].swapcase())\n        else:\n            v2.append(v0[v3])\n    return ''.join(v2)\n"
+ },
+ {
+  "gold_canon": "[\"t\",[[\"s\",\"\"],[\"s\",\"sics\"]]]",
+  "input_text": "'sics'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "('', 'sics')",
+  "pid": "cruxeval-P/sample_477",
+  "program": "def f(v0):\n    v1, v2, v3 = v0.rpartition('|')\n    if v3 == 'r':\n        v3 = v1.replace('u', 'p')\n    return (v1, v3)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"eiaof\"]",
+  "input_text": "'eiaof'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'eiaof'",
+  "pid": "cruxeval-P/sample_439",
+  "program": "def f(v0):\n    v1 = v0.partition(' ')[::2]\n    return ''.join(v1)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"1,2,3,4\"]",
+  "input_text": "[]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'1,2,3,4'",
+  "pid": "cruxeval-P/sample_79",
+  "program": "def f(v0):\n    v0 = list(v0)\n    v0.clear()\n    v0.append('1')\n    v0.append('2')\n    v0.append('3')\n    v0.append('4')\n    return ','.join(v0)\n"
+ },
+ {
+  "gold_canon": "[\"b\",false]",
+  "input_text": "173",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "False",
+  "pid": "cruxeval-P/sample_535",
+  "program": "def f(v0):\n    for v0 in str(v0):\n        if v0 not in '012' and v0 not in list(range(5, 10)):\n            return False\n    return True\n"
+ },
+ {
+  "gold_canon": "[\"i\",\"1\"]",
+  "input_text": "[], 1",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "1",
+  "pid": "cruxeval-P/sample_645",
+  "program": "def f(v0, v1):\n    if v0.count(0):\n        return 0\n    elif v0.count(v1) < 3:\n        return 1\n    else:\n        return v0.index(v1)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"fAABeBCC\"]",
+  "input_text": "'faabebcc'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'fAABeBCC'",
+  "pid": "cruxeval-P/sample_665",
+  "program": "def f(v0):\n    v1 = ''\n    for v2 in v0:\n        if v0.count(v2) % 2 == 0:\n            v1 += v2.upper()\n        else:\n            v1 += v2\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"i\",\"0\"]",
+  "input_text": "'db', 'ee'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "0",
+  "pid": "cruxeval-P/sample_403",
+  "program": "def f(v0, v1):\n    v2 = len(v1)\n    v3 = v0.find(v1)\n    v4 = 0\n    while v3 >= 0:\n        v0 = v0[v3 + v2:]\n        v3 = v0.find(v1)\n        v4 += 1\n    return v4\n"
+ },
+ {
+  "gold_canon": "[\"t\",[]]",
+  "input_text": "{}",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "()",
+  "pid": "cruxeval-P/sample_62",
+  "program": "def f(v0):\n    if len(list(v0.keys())) > len(list(v0.values())):\n        return tuple(v0.keys())\n    return tuple(v0.values())\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"        b        \"]",
+  "input_text": "'b', 17",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'        b        '",
+  "pid": "cruxeval-P/sample_749",
+  "program": "def f(v0, v1):\n    v2 = ''\n    v3 = v0.split('\\n')\n    for v4 in v3:\n        v2 += v4.center(v1)\n        v2 += '\\n'\n    v2 = v2[:-1]\n    return v2\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"\"]",
+  "input_text": "'uda'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "''",
+  "pid": "cruxeval-P/sample_728",
+  "program": "def f(v0):\n    v1 = []\n    for v2, v3 in enumerate(v0):\n        if v3 == v3.lower():\n            continue\n        if len(v0) - 1 - v2 < v0.rindex(v3.lower()):\n            v1.append(v3)\n    return ''.join(v1)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"Ef,E\"]",
+  "input_text": "'eF,e'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'Ef,E'",
+  "pid": "cruxeval-P/sample_795",
+  "program": "def f(v0):\n    return v0.title().replace('Io', 'io')\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"l\",[[\"s\",\"aSb\"]]],[\"l\",[[\"s\",\"\"],[\"s\",\"cefdfSr\"]]],[\"l\",[[\"s\",\"mrtib\"]]],[\"l\",[[\"s\",\"coHmedglog\"]]]]]",
+  "input_text": "['aSb', '\\ncefdfSr', 'mrtib', 'coHmedglog']",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[['aSb'], ['', 'cefdfSr'], ['mrtib'], ['coHmedglog']]",
+  "pid": "cruxeval-P/sample_257",
+  "program": "def f(v0):\n    v1 = []\n    for v2 in v0:\n        v1.append(v2.splitlines())\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"Rc\"]",
+  "input_text": "'Rc', 11",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'Rc'",
+  "pid": "cruxeval-P/sample_789",
+  "program": "def f(v0, v1):\n    if v1 < 0 or len(v0) <= v1:\n        return v0\n    v2 = v0[0:v1]\n    v3 = len(v2) - 1\n    while v3 >= 0:\n        if v2[v3] != v0[v3]:\n            break\n        v3 -= 1\n    return v0[0:v3 + 1]\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"9\"]]]",
+  "input_text": "[9]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[9]",
+  "pid": "cruxeval-P/sample_545",
+  "program": "def f(v0):\n    v1 = []\n    v2 = 0\n    while v2 < len(v0):\n        v1.append(v0.pop())\n        v2 += 2\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"dtxodmee sxf\"]",
+  "input_text": "'dtxodmee sxf', 'fdece'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'dtxodmee sxf'",
+  "pid": "cruxeval-P/sample_176",
+  "program": "def f(v0, v1):\n    v2 = v0[:v0.find(v1, 0) + 1]\n    v3 = v0[v0.find(v1, 0) + 1:]\n    return v2 + v3\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"oo\"]",
+  "input_text": "['oo']",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'oo'",
+  "pid": "cruxeval-P/sample_574",
+  "program": "def f(v0):\n    while v0:\n        v1 = v0.pop()\n        if v1 == v1.title():\n            return v1\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"i\",\"0\"]",
+  "input_text": "'eaaeed1a', '7'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "0",
+  "pid": "cruxeval-P/sample_45",
+  "program": "def f(v0, v1):\n    v2 = {}\n    for v3 in v0:\n        if v3 not in v2:\n            v2[v3] = 1\n        else:\n            v2[v3] += 1\n    return v2.get(v1, 0)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"b\"]",
+  "input_text": "'b', 'efae', 11",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'b'",
+  "pid": "cruxeval-P/sample_124",
+  "program": "def f(v0, v1, v2):\n    v3 = ''\n    while v2 > 0 and v0.count(v1) > 0:\n        v3 += v0.rsplit(v1, 1)[0] + v1\n        v0 = v0.rsplit(v1, 1)[1]\n        v2 -= 1\n    return v3 + v0\n"
+ },
+ {
+  "gold_canon": "[\"i\",\"0\"]",
+  "input_text": "[1]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "0",
+  "pid": "cruxeval-P/sample_371",
+  "program": "def f(v0):\n    for v1 in v0[:]:\n        if v1 % 2 != 0:\n            v0.remove(v1)\n    v2 = 0\n    for v3 in v0:\n        v2 += v3\n    return v2\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"\"]",
+  "input_text": "'dd'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "''",
+  "pid": "cruxeval-P/sample_49",
+  "program": "def f(v0):\n    if v0.isidentifier():\n        return ''.join((v1 for v1 in v0 if v1.isdigit()))\n    else:\n        return ''.join(v0)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"UDC\"]",
+  "input_text": "'udc'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'UDC'",
+  "pid": "cruxeval-P/sample_107",
+  "program": "def f(v0):\n    v1 = []\n    for v2 in range(len(v0)):\n        if not v0[v2].isascii():\n            return False\n        elif v0[v2].isalnum():\n            v1.append(v0[v2].upper())\n        else:\n            v1.append(v0[v2])\n    return ''.join(v1)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"djoboetcddcd\"]",
+  "input_text": "'dcteobojd', 'dcd'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'djoboetcddcd'",
+  "pid": "cruxeval-P/sample_200",
+  "program": "def f(v0, v1):\n    v2 = len(v0)\n    v3 = 0\n    while v2 > 0:\n        v1 = v0[v3] + v1\n        v2 -= 1\n        v3 += 1\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"\"]",
+  "input_text": "'a'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "''",
+  "pid": "cruxeval-P/sample_655",
+  "program": "def f(v0):\n    return v0.replace('a', '').replace('r', '')\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"wpasc\"]",
+  "input_text": "'WP asc', ''",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'wpasc'",
+  "pid": "cruxeval-P/sample_228",
+  "program": "def f(v0, v1):\n    return v1.join(v0.lower().split())\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"c\"]",
+  "input_text": "'cfac', -1",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'c'",
+  "pid": "cruxeval-P/sample_631",
+  "program": "def f(v0, v1):\n    v2 = v1 - len(v0)\n    v0 = v0.center(v1, '*')\n    return v0[:v2 // 2:-v2 // 2]\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"not oscillating\"]",
+  "input_text": "'obubru fs '",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'not oscillating'",
+  "pid": "cruxeval-P/sample_603",
+  "program": "def f(v0):\n    if all([v1.isdecimal() for v1 in v0.split('.')]):\n        return 'oscillating'\n    else:\n        return 'not oscillating'\n"
+ },
+ {
+  "gold_canon": "[\"d\",[[[\"s\",\"bfd\"],[\"s\",\"dce\"]]]]",
+  "input_text": "{'bfd': 'dce'}, [19, 2, 1]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "{'bfd': 'dce'}",
+  "pid": "cruxeval-P/sample_100",
+  "program": "def f(v0, v1):\n    v2 = v0.copy()\n    for v3 in v1:\n        if v3 in v2:\n            del v2[v3]\n    return v2\n"
+ },
+ {
+  "gold_canon": "[\"t\",[[\"i\",\"0\"],[\"i\",\"1\"]]]",
+  "input_text": "'a0ddabbdebcd'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "(0, 1)",
+  "pid": "cruxeval-P/sample_73",
+  "program": "def f(v0):\n    return (v0.count('1'), v0.count('0'))\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"dm.fcol\"]",
+  "input_text": "'dm.fcol'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'dm.fcol'",
+  "pid": "cruxeval-P/sample_296",
+  "program": "def f(v0):\n    return v0.removeprefix('http://www.')\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"b       \"]",
+  "input_text": "'b', 8",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'b       '",
+  "pid": "cruxeval-P/sample_267",
+  "program": "def f(v0, v1):\n    if v1 < 0:\n        return v0\n    return v0.ljust(len(v0) // 2 + v1)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"tnr\"]",
+  "input_text": "'TnRVawcLEqf'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'tnr'",
+  "pid": "cruxeval-P/sample_78",
+  "program": "def f(v0):\n    if v0 and v0.isupper():\n        v1 = str.maketrans(string.ascii_uppercase, string.ascii_lowercase)\n        return v0.translate(v1)\n    return v0.lower()[:3]\n"
+ },
+ {
+  "gold_canon": "[\"d\",[[[\"s\",\"\"],[\"i\",\"8\"]],[[\"s\",\"acd\"],[\"i\",\"11\"]],[[\"s\",\"bca\"],[\"i\",\"7\"]],[[\"s\",\"cba\"],[\"i\",\"8\"]]]]",
+  "input_text": "{'cba': 8, 'bca': 7, '': 8, 'acd': 11}, 3",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "{'cba': 8, 'bca': 7, '': 8, 'acd': 11}",
+  "pid": "cruxeval-P/sample_454",
+  "program": "def f(v0, v1):\n    v2 = {}\n    for v3 in range(v1):\n        v0 = v0.copy()\n        v2 = {**v0, **v2}\n    return v2\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"zadrubbdeb\"]",
+  "input_text": "'zadrubbdeb'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'zadrubbdeb'",
+  "pid": "cruxeval-P/sample_669",
+  "program": "def f(v0):\n    v1, v2, v3 = v0.rpartition('-')\n    if len(v3) == len(v1):\n        return 'imbalanced'\n    return v1 + v3.replace(v2, '')\n"
+ },
+ {
+  "gold_canon": "[\"i\",\"0\"]",
+  "input_text": "'gg'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "0",
+  "pid": "cruxeval-P/sample_326",
+  "program": "def f(v0):\n    v1 = 0\n    for v2 in v0:\n        if v2.isnumeric():\n            v1 += 1\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"17\"],[\"i\",\"11\"]]]",
+  "input_text": "[17, 11], 10, 12",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[17, 11]",
+  "pid": "cruxeval-P/sample_34",
+  "program": "def f(v0, v1, v2):\n    while v1 in v0:\n        v0.remove(v1)\n    while v2 in v0:\n        v0.remove(v2)\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"d\",[]]",
+  "input_text": "{}, {}",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "{}",
+  "pid": "cruxeval-P/sample_11",
+  "program": "def f(v0, v1):\n    for v2, v3 in v1.items():\n        if v2 not in v0:\n            v0[v2] = [v3]\n        else:\n            v0[v2].append(v3)\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"d\",[[[\"s\",\"fb\"],[\"i\",\"32\"]]]]",
+  "input_text": "{'fb': 32}",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "{'fb': 32}",
+  "pid": "cruxeval-P/sample_612",
+  "program": "def f(v0):\n    return dict(v0.items())\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"\"]",
+  "input_text": "'lbc'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "''",
+  "pid": "cruxeval-P/sample_393",
+  "program": "def f(v0):\n    v1 = v0[::-1]\n    v2 = ''\n    for v3 in range(len(v1) - 3, 0, -3):\n        v2 += '---'.join(v1[v3:v3 + 3]) + '---'\n    return v2[:-3]\n"
+ },
+ {
+  "gold_canon": "[\"d\",[[[\"i\",\"13\"],[\"s\",\"dfbdb\"]],[[\"i\",\"16\"],[\"s\",\"a\"]],[[\"i\",\"2\"],[\"s\",\"acaac\"]],[[\"i\",\"5\"],[\"s\",\"dd\"]]]]",
+  "input_text": "{13: 'dfbdb', 5: 'dd', 16: 'a', 2: 'acaac'}",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "{13: 'dfbdb', 5: 'dd', 16: 'a', 2: 'acaac'}",
+  "pid": "cruxeval-P/sample_636",
+  "program": "def f(v0):\n    v1 = {}\n    while len(v0) > 0:\n        v1 = {**v1, **v0}\n        del v0[max(v0.keys())]\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"b\",false]",
+  "input_text": "'23e0c2-1bb'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "False",
+  "pid": "cruxeval-P/sample_747",
+  "program": "def f(v0):\n    if v0 == '42.42':\n        return True\n    for v1 in range(3, len(v0) - 3):\n        if v0[v1] == '.' and v0[v1 - 3:].isdigit() and v0[:v1].isdigit():\n            return True\n    return False\n"
+ },
+ {
+  "gold_canon": "[\"l\",[]]",
+  "input_text": "12",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[]",
+  "pid": "cruxeval-P/sample_470",
+  "program": "def f(v0):\n    v1 = {'A': 1, 'B': 2, 'C': 3, 'D': 4, 'E': 5}\n    v2 = []\n    for v3, v4 in v1.items():\n        if v4 % v0 == 0:\n            v2.append(v3)\n    return v2\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"f\"]",
+  "input_text": "'f', {}",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'f'",
+  "pid": "cruxeval-P/sample_189",
+  "program": "def f(v0, v1):\n    for v2 in v1:\n        v0.format_map(v1)\n        if len(re.findall('{\\\\w}', v0)) == 0:\n            break\n        v1[v2][1] = v1[v2][1][::-1]\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"728\"]",
+  "input_text": "728",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'728'",
+  "pid": "cruxeval-P/sample_134",
+  "program": "def f(v0):\n    v1 = 0\n    v2 = ''\n    v3 = list(map(int, str(v0)))\n    for v4 in v3:\n        if v4 == 0:\n            v1 += 1\n        else:\n            break\n    for v5 in range(v1):\n        v2 += str(1) + '0' + str(4)\n    v2 += str(v0)\n    return v2\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"True\"]",
+  "input_text": "'dab'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'True'",
+  "pid": "cruxeval-P/sample_312",
+  "program": "def f(v0):\n    if v0.isalnum():\n        return 'True'\n    return 'False'\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"yckefaebf\"]",
+  "input_text": "'yckefaebf'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'yckefaebf'",
+  "pid": "cruxeval-P/sample_142",
+  "program": "def f(v0):\n    if v0.islower():\n        return v0\n    else:\n        return v0[::-1]\n"
+ },
+ {
+  "gold_canon": "[\"d\",[]]",
+  "input_text": "[]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "{}",
+  "pid": "cruxeval-P/sample_308",
+  "program": "def f(v0):\n    v1 = {}\n    for v2 in v0:\n        if v2 not in v1:\n            v1[v2] = v0.count(v2)\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"i\",\"5\"]",
+  "input_text": "'dpbjddaddei', 'cxdx'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "5",
+  "pid": "cruxeval-P/sample_563",
+  "program": "def f(v0, v1):\n    v2 = []\n    for v3 in range(len(v1)):\n        v2.append(v0.count(v1[v3]))\n    return sum(v2)\n"
+ },
+ {
+  "gold_canon": "[\"i\",\"0\"]",
+  "input_text": "'be', 'fdb'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "0",
+  "pid": "cruxeval-P/sample_285",
+  "program": "def f(v0, v1):\n    \"\"\"Counting vowels in Pirates' Curse\"\"\"\n    return v0.count(v1)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"efcbabya\"]",
+  "input_text": "'efcbabya', 'abdbh'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'efcbabya'",
+  "pid": "cruxeval-P/sample_66",
+  "program": "def f(v0, v1):\n    v2 = len(v1)\n    if v0.startswith(v1):\n        return v0[(v2 - 1) // 2:(v2 + 1) // 2 * -1:-1]\n    else:\n        return v0\n"
+ },
+ {
+  "gold_canon": "[\"d\",[[[\"s\",\"suoedosuc\"],[\"i\",\"3\"]]]]",
+  "input_text": "{}, {'suoedosuc': 3}",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "{'suoedosuc': 3}",
+  "pid": "cruxeval-P/sample_321",
+  "program": "def f(v0, v1):\n    v2 = v1.copy()\n    for v3 in v0:\n        if v3 in v2:\n            v2[v3] += v0[v3]\n        else:\n            v2[v3] = v0[v3]\n    return v2\n"
+ },
+ {
+  "gold_canon": "[\"b\",false]",
+  "input_text": "'on'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "False",
+  "pid": "cruxeval-P/sample_191",
+  "program": "def f(v0):\n    if v0.isupper():\n        return True\n    else:\n        return False\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"tuple\"]",
+  "input_text": "''",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'tuple'",
+  "pid": "cruxeval-P/sample_369",
+  "program": "def f(v0):\n    if v0.isdigit():\n        return 'int'\n    elif v0.replace('.', '', 1).isdigit():\n        return 'float'\n    elif v0.count(' ') == len(v0) - 1:\n        return 'str'\n    elif len(v0) == 1:\n        return 'char'\n    else:\n        return 'tuple'\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"t\",[[\"s\",\"\"],[\"i\",\"16\"]]],[\"t\",[[\"s\",\"cfbb\"],[\"i\",\"0\"]]]]]",
+  "input_text": "{'': 16, 'cfbb': 0}",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[('', 16), ('cfbb', 0)]",
+  "pid": "cruxeval-P/sample_182",
+  "program": "def f(v0):\n    return sorted(v0.items(), key=lambda v1: v1[0])\n"
+ },
+ {
+  "gold_canon": "[\"d\",[[[\"i\",\"1\"],[\"b\",false]],[[\"i\",\"2\"],[\"i\",\"0\"]]]]",
+  "input_text": "{}",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "{1: False, 2: 0}",
+  "pid": "cruxeval-P/sample_519",
+  "program": "def f(v0):\n    v0['luck'] = 42\n    v0.clear()\n    return {1: False, 2: 0}\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"string\"]",
+  "input_text": "''",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'string'",
+  "pid": "cruxeval-P/sample_756",
+  "program": "def f(v0):\n    if v0.isalnum() and all((v1.isdigit() for v1 in v0)):\n        return 'integer'\n    return 'string'\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"86\"],[\"i\",\"121\"],[\"i\",\"121\"]]]",
+  "input_text": "[86, 121]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[86, 121, 121]",
+  "pid": "cruxeval-P/sample_589",
+  "program": "def f(v0):\n    v0.append(v0[-1])\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"14\"],[\"i\",\"-3\"],[\"i\",\"8\"],[\"i\",\"11\"],[\"i\",\"3\"]]]",
+  "input_text": "[14, -3, 8, 11, 3]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[14, -3, 8, 11, 3]",
+  "pid": "cruxeval-P/sample_306",
+  "program": "def f(v0):\n    v1 = []\n    for v2 in v0:\n        if isinstance(v2, str) and v2.isnumeric() or isinstance(v2, int):\n            v1.append(v2)\n    v1 = list(map(int, v1))\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"13\"],[\"i\",\"4\"]]]",
+  "input_text": "[13, 4]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[13, 4]",
+  "pid": "cruxeval-P/sample_172",
+  "program": "def f(v0):\n    for v1 in range(len(v0)):\n        if v0[v1] < 0:\n            v0.pop(v1)\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"20\"],[\"i\",\"13\"]]]",
+  "input_text": "[20], [13, 6]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[20, 13]",
+  "pid": "cruxeval-P/sample_202",
+  "program": "def f(v0, v1):\n    v0.extend(v1)\n    [v2 for v2 in v0 if v2 % 2 == 0]\n    return [v2 for v2 in v0 if v2 >= 10]\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"fgS\"]",
+  "input_text": "'fgSc'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'fgS'",
+  "pid": "cruxeval-P/sample_517",
+  "program": "def f(v0):\n    for v1 in range(len(v0) - 1, 0, -1):\n        if not v0[v1].isupper():\n            return v0[0:v1]\n    return ''\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"hh\"]",
+  "input_text": "'hdeae', 'hh'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'hh'",
+  "pid": "cruxeval-P/sample_88",
+  "program": "def f(v0, v1):\n    if v1.endswith(v0):\n        v1 = v1[:len(v0) * -1]\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"ceho\"]",
+  "input_text": "'ceho', 'e'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'ceho'",
+  "pid": "cruxeval-P/sample_534",
+  "program": "def f(v0, v1):\n    v2 = max(v0.index(v1) - len(v0) // 3, 0)\n    v3 = ''\n    for v4, v5 in enumerate(v0[v2:]):\n        if v5 == '+':\n            v3 += v1\n        else:\n            v3 += v0[v2 + v4]\n    return v3\n"
+ },
+ {
+  "gold_canon": "[\"s\",\", u, e, e, \"]",
+  "input_text": "'uee'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "', u, e, e, '",
+  "pid": "cruxeval-P/sample_622",
+  "program": "def f(v0):\n    v1, v2, v3 = v0.rpartition('.')\n    v4 = v2.join([v3, v1])\n    v5, v2, v5 = v4.rpartition('.')\n    return v4.replace(v2, ', ')\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"d\"]",
+  "input_text": "'d', 'af'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'d'",
+  "pid": "cruxeval-P/sample_650",
+  "program": "def f(v0, v1):\n    while v0.startswith(v1):\n        v0 = v0[len(v1):len(v0)]\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"d\",[]]",
+  "input_text": "{19: -1}",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "{}",
+  "pid": "cruxeval-P/sample_753",
+  "program": "def f(v0):\n    v1 = list(v0.values())\n    v2 = {}\n    for v3 in range(100):\n        if v3 in v1:\n            v2[v3] = v1.count(v3)\n    return v2\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"cccyc\"]",
+  "input_text": "'cccyc'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'cccyc'",
+  "pid": "cruxeval-P/sample_315",
+  "program": "def f(v0):\n    return v0.casefold().replace('l', ',')\n"
+ },
+ {
+  "gold_canon": "[\"d\",[[[\"i\",\"18\"],[\"i\",\"49\"]]]]",
+  "input_text": "{18: 7}",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "{18: 49}",
+  "pid": "cruxeval-P/sample_486",
+  "program": "def f(v0):\n    v1 = v0.copy()\n    for v2, v3 in v0.items():\n        v1[v2] = v3 * v3\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"no\"]",
+  "input_text": "'b@b@ba@', 'd@ef'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'no'",
+  "pid": "cruxeval-P/sample_530",
+  "program": "def f(v0, v1):\n    v2 = v0\n    if v1 in v0:\n        v2 = v0.lstrip(v1)\n        if len(v2) == 0:\n            v2 = v2 + '!?'\n    else:\n        return 'no'\n    return v2\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"6\"]",
+  "input_text": "'6', '6ced'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'6'",
+  "pid": "cruxeval-P/sample_488",
+  "program": "def f(v0, v1):\n    v2 = v0.count(v1)\n    v3 = list(v0)\n    if v2 > 0:\n        v4 = v3.index(v1) + 1\n        v3[:v4:v4 + 1] = [v5 for v5 in v3[v4:v4 + v2:1]]\n    return ''.join(v3)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"\"]",
+  "input_text": "'ffbba', 17",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "''",
+  "pid": "cruxeval-P/sample_598",
+  "program": "def f(v0, v1):\n    v2 = len(v0)\n    return v0[v2 * (v1 % 4):v2]\n"
+ },
+ {
+  "gold_canon": "[\"b\",false]",
+  "input_text": "'Hlfdfebo', 'odlfa'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "False",
+  "pid": "cruxeval-P/sample_604",
+  "program": "def f(v0, v1):\n    return v0.startswith(v1)\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"9\"],[\"i\",\"5\"],[\"i\",\"2\"],[\"i\",\"-3\"],[\"i\",\"11\"],[\"i\",\"18\"]]]",
+  "input_text": "[18, 11, -3, 2, 5, 9]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[9, 5, 2, -3, 11, 18]",
+  "pid": "cruxeval-P/sample_775",
+  "program": "def f(v0):\n    v1 = len(v0)\n    for v2 in range(0, v1 // 2):\n        v0[v2], v0[v1 - v2 - 1] = (v0[v1 - v2 - 1], v0[v2])\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"\"]",
+  "input_text": "''",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "''",
+  "pid": "cruxeval-P/sample_340",
+  "program": "def f(v0):\n    v1 = v0.find('A')\n    if v1 >= 0:\n        return v0[:v1] + v0[v0.find('a') + 1:]\n    else:\n        return ''.join(sorted(v0))\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"\"]",
+  "input_text": "'72'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "''",
+  "pid": "cruxeval-P/sample_52",
+  "program": "def f(v0):\n    v1 = []\n    for v2 in range(len(v0)):\n        if not v0[v2].isdecimal():\n            v1.append(v0[v2])\n    return ''.join(v1)\n"
+ },
+ {
+  "gold_canon": "[\"i\",\"20\"]",
+  "input_text": "'9f25bdff43'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "20",
+  "pid": "cruxeval-P/sample_70",
+  "program": "def f(v0):\n    v1 = 0\n    for v2 in v0.split(' '):\n        v1 += len(v2.zfill(len(v2) * 2))\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"d\",[[[\"i\",\"1\"],[\"n\"]],[[\"i\",\"14\"],[\"n\"]],[[\"i\",\"16\"],[\"n\"]],[[\"i\",\"20\"],[\"n\"]]]]",
+  "input_text": "(20,), (1,), (14, 16)",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "{20: None, 1: None, 14: None, 16: None}",
+  "pid": "cruxeval-P/sample_1",
+  "program": "def f(v0, v1, v2):\n    v3 = {}\n    for v4 in (v0, v1, v2):\n        v3.update(dict.fromkeys(v4))\n    return v3\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"e\"]",
+  "input_text": "'e'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'e'",
+  "pid": "cruxeval-P/sample_2",
+  "program": "def f(v0):\n    v1 = list(v0)\n    for v2 in '+':\n        if v2 in v1:\n            v1.remove(v2)\n    return ''.join(v1)\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"9\"],[\"i\",\"30\"]]]",
+  "input_text": "[30, 9]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[9, 30]",
+  "pid": "cruxeval-P/sample_185",
+  "program": "def f(v0):\n    v1 = len(v0)\n    for v2 in range(1, v1 // 2 + 1):\n        v3 = v2 - 1\n        v4 = v1 - v2\n        while v3 < v4:\n            v0[v3], v0[v4] = (v0[v4], v0[v3])\n            v3 += 1\n            v4 -= 1\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"i\",\"4\"]",
+  "input_text": "'xya', ''",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "4",
+  "pid": "cruxeval-P/sample_282",
+  "program": "def f(v0, v1):\n    v2 = 1\n    v3 = 0\n    while v2 > 0:\n        v2 = v0.find(v1, v2)\n        v3 += 1\n        v2 += 1\n    return v3\n"
+ },
+ {
+  "gold_canon": "[\"b\",false]",
+  "input_text": "''",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "False",
+  "pid": "cruxeval-P/sample_329",
+  "program": "def f(v0):\n    for v1 in range(len(v0)):\n        if v0[v1] == v0[v1].upper() and v0[v1 - 1].islower():\n            return True\n    return False\n"
+ },
+ {
+  "gold_canon": "[\"i\",\"-1\"]",
+  "input_text": "[-3], 6",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "-1",
+  "pid": "cruxeval-P/sample_39",
+  "program": "def f(v0, v1):\n    if v1 in v0:\n        return v0.index(v1)\n    return -1\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"qaba\"]",
+  "input_text": "'qaba', 'bfd', 6",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'qaba'",
+  "pid": "cruxeval-P/sample_468",
+  "program": "def f(v0, v1, v2):\n    v3 = v4 = v1\n    for v5 in range(v2):\n        if v4:\n            v0, v4 = (v0.replace(v4, '', 1), None)\n            v3 = v4 = v1\n    return v3.join(v0.split(v1))\n"
+ },
+ {
+  "gold_canon": "[\"i\",\"-1\"]",
+  "input_text": "'gycbigicj', 'ddjj', 16",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "-1",
+  "pid": "cruxeval-P/sample_614",
+  "program": "def f(v0, v1, v2):\n    v3 = 0\n    while True:\n        v4 = v0.rfind(v1)\n        if v4 == -1:\n            break\n        elif v3 == v2:\n            return v4\n        else:\n            v3 += 1\n            v0 = v0[:v4]\n    return -1\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"defaab\"]",
+  "input_text": "'efaab', 'd'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'defaab'",
+  "pid": "cruxeval-P/sample_768",
+  "program": "def f(v0, v1):\n    if v0.startswith(v1):\n        return v0\n    return v1 + f(v0, v1[-2::-1])\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"ib\"]",
+  "input_text": "'ib', ''",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'ib'",
+  "pid": "cruxeval-P/sample_798",
+  "program": "def f(v0, v1):\n    if not v0.startswith(v1):\n        return v0\n    return v0.removeprefix(v1)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"n0ddfaffa\"]",
+  "input_text": "'0dd', ['n', 'faffa']",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'n0ddfaffa'",
+  "pid": "cruxeval-P/sample_334",
+  "program": "def f(v0, v1):\n    return v0.join(v1)\n"
+ },
+ {
+  "gold_canon": "[\"b\",false]",
+  "input_text": "'\\u3000d\\ta '",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "False",
+  "pid": "cruxeval-P/sample_541",
+  "program": "def f(v0):\n    return ''.join(list(v0)).isspace()\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"no\"]",
+  "input_text": "[17, 1, 16, 15, 5], [0, 13]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'no'",
+  "pid": "cruxeval-P/sample_139",
+  "program": "def f(v0, v1):\n    if len(v0) < 10 or len(v1) < 10:\n        return 'no'\n    for v2 in range(5):\n        if v0[v2] != v1[v2]:\n            return 'no'\n    v0.extend(v1)\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"3\"]",
+  "input_text": "'3'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'3'",
+  "pid": "cruxeval-P/sample_584",
+  "program": "def f(v0):\n    return v0.format(*('0' * 20,))\n"
+ },
+ {
+  "gold_canon": "[\"t\",[[\"s\",\"oa\"],[\"s\",\"\"],[\"s\",\"n\"]]]",
+  "input_text": "'oan', 'bec'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "('oa', '', 'n')",
+  "pid": "cruxeval-P/sample_697",
+  "program": "def f(v0, v1):\n    v2 = v0.find(v1)\n    v3 = v0[:v2]\n    v4 = v0[v2:v2 + len(v1)]\n    v5 = v0[v2 + len(v1):]\n    return (v3, v4, v5)\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"1\"]]]",
+  "input_text": "['aabb', 'a', 'bca', 'abfd', 'aaa']",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[1]",
+  "pid": "cruxeval-P/sample_50",
+  "program": "def f(v0):\n    v0.clear()\n    v0 += [1] * (len(v0) + 1)\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"ebmSsadd\"]",
+  "input_text": "'te\"bmSsa\"dd'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'ebmSsadd'",
+  "pid": "cruxeval-P/sample_424",
+  "program": "def f(v0):\n    v0 = v0.replace('\"', '')\n    v1 = list(v0)\n    v2 = 0\n    v3 = 1\n    while v2 < len(v1) and v1[v2] in '.:,':\n        if v1[v2] == '.':\n            v3 = ls[v2] + 1\n        v2 += 1\n    return v0[v2 + v3:]\n"
+ },
+ {
+  "gold_canon": "[\"i\",\"5\"]",
+  "input_text": "'bdf f'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "5",
+  "pid": "cruxeval-P/sample_569",
+  "program": "def f(v0):\n    v1 = {}\n    for v2 in v0:\n        if v2 in v1:\n            v1[v2] += 1\n        else:\n            v1[v2] = 1\n    return sum(v1.values())\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"0\"],[\"i\",\"1\"],[\"i\",\"3\"],[\"i\",\"5\"],[\"i\",\"13\"]]]",
+  "input_text": "[13, 5, 0, 1, 3]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[0, 1, 3, 5, 13]",
+  "pid": "cruxeval-P/sample_721",
+  "program": "def f(v0):\n    v1 = len(v0)\n    for v2 in range(2, v1):\n        v0.sort()\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"xcbbdjd jeb\"]",
+  "input_text": "'xcbbdjd jeb', 14",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'xcbbdjd jeb'",
+  "pid": "cruxeval-P/sample_155",
+  "program": "def f(v0, v1):\n    v2 = 0\n    v3 = ''\n    for v4 in v0:\n        if v2 == v1:\n            v3 += '\\n'\n            v2 = 0\n        v2 += 1\n        v3 += v4\n    return v3\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"zdazjfznj\"]",
+  "input_text": "'zdazjfznj'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'zdazjfznj'",
+  "pid": "cruxeval-P/sample_302",
+  "program": "def f(v0):\n    return v0.replace('needles', 'haystacks')\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"2\"],[\"i\",\"8\"],[\"i\",\"16\"]]]",
+  "input_text": "[2, 8]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[2, 8, 16]",
+  "pid": "cruxeval-P/sample_428",
+  "program": "def f(v0):\n    for v1 in range(len(v0)):\n        if not v1 % 2:\n            v0.append(v0[v1] * v0[v1 + 1])\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"\"]",
+  "input_text": "'b', 'd'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "''",
+  "pid": "cruxeval-P/sample_419",
+  "program": "def f(v0, v1):\n    if not v1 in v0:\n        return ''\n    return v0.rpartition(v1)[0]\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"d.fdcdaatd!o\"]",
+  "input_text": "'d.fdcdaatd!o'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'d.fdcdaatd!o'",
+  "pid": "cruxeval-P/sample_400",
+  "program": "def f(v0):\n    v1 = map(str.isascii, v0.split())\n    if True in v1:\n        return ', '.join((v2 for v2 in v0.split() if v2.isascii()))\n    return ''\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"weafsfbfam\"]",
+  "input_text": "'weafsfbfam', 'cd'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'weafsfbfam'",
+  "pid": "cruxeval-P/sample_335",
+  "program": "def f(v0, v1):\n    v2 = list(v0)\n    if v1 in v2:\n        v3 = v2.index(v1)\n        v2.remove(v1)\n        v2.insert(v3, '?')\n        v2.remove('?')\n    return ''.join(v2)\n"
+ },
+ {
+  "gold_canon": "[\"l\",[]]",
+  "input_text": "[]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[]",
+  "pid": "cruxeval-P/sample_359",
+  "program": "def f(v0):\n    for v1 in range(len(v0)):\n        v0[v1] = v0[v1].center(len(v0[-1]))\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"i\",\"8\"]",
+  "input_text": "7",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "8",
+  "pid": "cruxeval-P/sample_660",
+  "program": "def f(v0):\n    v1 = [1]\n    v2 = v1\n    for v3 in range(v0):\n        v2 = [1] + [v4 + v5 for v4, v5 in zip(v2, v2[1:])]\n        v1.append(v2[-1])\n    return sum(v1)\n"
+ },
+ {
+  "gold_canon": "[\"d\",[[[\"s\",\"2\"],[\"i\",\"194\"]],[[\"s\",\"abd\"],[\"i\",\"194\"]],[[\"s\",\"dfbb\"],[\"i\",\"194\"]],[[\"s\",\"e322a\"],[\"i\",\"194\"]],[[\"s\",\"e33aa\"],[\"i\",\"194\"]]]]",
+  "input_text": "['', 'e322a', 'e33aa', 'dfbb', 'abd', '2'], 194",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "{'2': 194, 'abd': 194, 'dfbb': 194, 'e33aa': 194, 'e322a': 194}",
+  "pid": "cruxeval-P/sample_224",
+  "program": "def f(v0, v1):\n    v0.reverse()\n    v0.pop()\n    v2 = []\n    while len(v0) > 0:\n        v3 = {}\n        v3[v0.pop()] = v1\n        v2.append(v3)\n    v4 = {}\n    while len(v2) > 0:\n        v4.update(v2.pop())\n    return v4\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"\"]",
+  "input_text": "'', 19",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "''",
+  "pid": "cruxeval-P/sample_456",
+  "program": "def f(v0, v1):\n    return v0.expandtabs(v1)\n"
+ },
+ {
+  "gold_canon": "[\"l\",[]]",
+  "input_text": "[]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[]",
+  "pid": "cruxeval-P/sample_627",
+  "program": "def f(v0):\n    return list(dict(v0).values())\n"
+ },
+ {
+  "gold_canon": "[\"s\",\" \"]",
+  "input_text": "' '",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "' '",
+  "pid": "cruxeval-P/sample_684",
+  "program": "def f(v0):\n    v1 = str.maketrans('\"\\'><', '9833')\n    return v0.translate(v1)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"nJ3xz\"]",
+  "input_text": "'3cnJ3xz', 'ae'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'nJ3xz'",
+  "pid": "cruxeval-P/sample_355",
+  "program": "def f(v0, v1):\n    return v0[len(v1):]\n"
+ },
+ {
+  "gold_canon": "[\"l\",[]]",
+  "input_text": "{91: -2, 69: 16, 106: -2}",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[]",
+  "pid": "cruxeval-P/sample_288",
+  "program": "def f(v0):\n    v1 = sorted(list(v0.items()), key=lambda v2: len(str(str(v2[0]) + str(v2[1]))))\n    return [(v3, v4) for v3, v4 in v1 if v3 < v4]\n    return ret\n"
+ },
+ {
+  "gold_canon": "[\"i\",\"-1\"]",
+  "input_text": "['dc1', 'b', 'ffab'], 'fcb*'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "-1",
+  "pid": "cruxeval-P/sample_588",
+  "program": "def f(v0, v1):\n    if v1 in v0:\n        return v0.index(v1)\n    return -1\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"\"]",
+  "input_text": "'bcawfo', 'Ta8f8f'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "''",
+  "pid": "cruxeval-P/sample_566",
+  "program": "def f(v0, v1):\n    v2 = ''\n    try:\n        v2 = v0.encode(v1)\n        if v2.endswith(b'\\n'):\n            v2 = v2[:-1]\n        v2 = v2.decode('UTF-8')\n        return v2\n    except:\n        return v2\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"12\"],[\"i\",\"12\"],[\"i\",\"19\"]]]",
+  "input_text": "[12, 0, 19]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[12, 12, 19]",
+  "pid": "cruxeval-P/sample_300",
+  "program": "def f(v0):\n    v1 = 1\n    for v2 in range(v1, len(v0) - 1, 2):\n        v0[v2] = max(v0[v2], v0[v1 - 1])\n        v1 += 1\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"faamaafffmacay\"]",
+  "input_text": "['faamaa', 'fmacay'], 'ff'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'faamaafffmacay'",
+  "pid": "cruxeval-P/sample_46",
+  "program": "def f(v0, v1):\n    return v1.join(v0)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"bfct\"]",
+  "input_text": "'bfct', 'dtfced'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'bfct'",
+  "pid": "cruxeval-P/sample_691",
+  "program": "def f(v0, v1):\n    if v1 and v1[-1] in v0:\n        return f(v0.rstrip(v1[-1]), v1[:-1])\n    else:\n        return v0\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"ze\"]",
+  "input_text": "'ze'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'ze'",
+  "pid": "cruxeval-P/sample_307",
+  "program": "def f(v0):\n    v1 = list(v0)\n    for v2 in range(1, len(v1) - 1):\n        v1.insert(v2 + 1, '|')\n    return ''.join(v1)\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"16\"],[\"i\",\"16\"],[\"i\",\"16\"],[\"i\",\"8\"],[\"i\",\"-3\"],[\"i\",\"14\"]]]",
+  "input_text": "[8, -3, 14]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[16, 16, 16, 8, -3, 14]",
+  "pid": "cruxeval-P/sample_106",
+  "program": "def f(v0):\n    v1 = len(v0)\n    for v2 in range(0, v1):\n        v0.insert(v2, v0[v2] * 2)\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"d\",[]]",
+  "input_text": "{}",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "{}",
+  "pid": "cruxeval-P/sample_578",
+  "program": "def f(v0):\n    for v1, v2 in v0.items():\n        if v2 >= 0:\n            v0[v1] = -v2\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"d\",[[[\"s\",\"aafcife\"],[\"i\",\"13\"]],[[\"s\",\"ede\"],[\"i\",\"-2\"]],[[\"s\",\"eibc\"],[\"i\",\"7\"]],[[\"s\",\"iebbcsifdd\"],[\"i\",\"18\"]],[[\"s\",\"rffd\"],[\"i\",\"0\"]]]]",
+  "input_text": "{'aafcife': 13, 'ede': -2, 'eibc': 7, 'iebbcsifdd': 18}, {'rffd': 0}",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "{'aafcife': 13, 'ede': -2, 'eibc': 7, 'iebbcsifdd': 18, 'rffd': 0}",
+  "pid": "cruxeval-P/sample_683",
+  "program": "def f(v0, v1):\n    v2 = v0.copy()\n    v2.update([(v3, v1[v3]) for v3 in v1])\n    return v2\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"cdba e \"]",
+  "input_text": "{'cdba': 'd', 'e': 'accc'}",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'cdba e '",
+  "pid": "cruxeval-P/sample_664",
+  "program": "def f(v0):\n    v1 = ''\n    for v2 in v0:\n        v1 += v2 + ' '\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"d\",[]]",
+  "input_text": "{}",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "{}",
+  "pid": "cruxeval-P/sample_467",
+  "program": "def f(v0):\n    v1 = v0.copy()\n    v2 = dict()\n    for v3 in v1:\n        v2[v3] = len(v1[v3])\n    return v2\n"
+ },
+ {
+  "gold_canon": "[\"i\",\"9\"]",
+  "input_text": "[-3, 4, 19, 2, 9], 4",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "9",
+  "pid": "cruxeval-P/sample_773",
+  "program": "def f(v0, v1):\n    return v0.pop(v1)\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"11\"]]]",
+  "input_text": "[11, 13]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[11]",
+  "pid": "cruxeval-P/sample_423",
+  "program": "def f(v0):\n    v1 = len(v0)\n    for v2 in range(v1 - 1, -1, -1):\n        if v0[v2] == v0[0]:\n            v0.remove(v0[v1 - 1])\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"b\",false]",
+  "input_text": "'tslbba', 'dff'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "False",
+  "pid": "cruxeval-P/sample_476",
+  "program": "def f(v0, v1):\n    v2 = v0.split()\n    v0 = []\n    for v3 in v2:\n        for v4 in v3:\n            v0.append(v4)\n    if v1 in v0:\n        return True\n    else:\n        return False\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"uucdekbcsb\"]",
+  "input_text": "'uucdekbcsb', ''",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'uucdekbcsb'",
+  "pid": "cruxeval-P/sample_3",
+  "program": "def f(v0, v1):\n    v2 = list(v0)\n    v2.append(v1)\n    return ''.join(v2)\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"8\"]]]",
+  "input_text": "'d0c1aeab', ''",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[8]",
+  "pid": "cruxeval-P/sample_724",
+  "program": "def f(v0, v1):\n    v2 = [len(v0[v0.index(v1) + len(v1):])]\n    for v3 in v0:\n        if v3 == v1:\n            v2.append(len(v0[v0.index(v1) + len(v1):]))\n    return v2\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"s\",\"d8a\"],[\"s\",\"\"],[\"s\",\"\"],[\"s\",\"\"]]]",
+  "input_text": "['', '', '', 'd8a'], ''",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "['d8a', '', '', '']",
+  "pid": "cruxeval-P/sample_596",
+  "program": "def f(v0, v1):\n    v0 = sorted(v0)\n    if v0.index(v1) % 2 == 0:\n        return v0[::-1]\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"b\",false]",
+  "input_text": "'dncoc ob', 'bfe'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "False",
+  "pid": "cruxeval-P/sample_713",
+  "program": "def f(v0, v1):\n    if v1 in v0:\n        v0 = [v2.strip() for v2 in v0.split(v1) if v2]\n        if len(v0) > 1:\n            return True\n    return False\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"  \"]",
+  "input_text": "'', 'ee'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'  '",
+  "pid": "cruxeval-P/sample_244",
+  "program": "def f(v0, v1):\n    v2 = 0\n    if v1:\n        for v3 in v1:\n            v2 += 1\n        v0 = v0 * v2\n    return v0.rjust(len(v0) + v2 * 2)[:-2]\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"d\"]",
+  "input_text": "'d', 15",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'d'",
+  "pid": "cruxeval-P/sample_661",
+  "program": "def f(v0, v1):\n    return ''.join(v0.split()[-v1:])\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"52\"],[\"i\",\"32\"],[\"i\",\"36\"],[\"i\",\"31\"],[\"i\",\"5\"],[\"i\",\"84\"],[\"i\",\"2\"]]]",
+  "input_text": "[52, 32, 36, 31, 5, 84], 16, 2",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[52, 32, 36, 31, 5, 84, 2]",
+  "pid": "cruxeval-P/sample_74",
+  "program": "def f(v0, v1, v2):\n    v0.insert(v1, v2)\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"0000000000108\"]",
+  "input_text": "108, 12",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'0000000000108'",
+  "pid": "cruxeval-P/sample_791",
+  "program": "def f(v0, v1):\n    v2 = 1\n    v3 = str(v0)\n    while v2 + len(v3) < v1:\n        v2 += len(v3)\n    return v3.zfill(v2 + len(v3))\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"\"]",
+  "input_text": "''",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "''",
+  "pid": "cruxeval-P/sample_547",
+  "program": "def f(v0):\n    v1 = v0.strip('., !?*')\n    return '....'.join(v1.split(' '))\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"n\"]",
+  "input_text": "'n'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'n'",
+  "pid": "cruxeval-P/sample_733",
+  "program": "def f(v0):\n    v1 = len(v0) // 2\n    v2 = v0[:v1]\n    v3 = v0[v1:][::-1]\n    return v2 + v3\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"-1\"],[\"i\",\"5\"],[\"i\",\"19\"],[\"i\",\"5\"]]]",
+  "input_text": "[-1, 5, 19], 5, 12",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[-1, 5, 19, 5]",
+  "pid": "cruxeval-P/sample_426",
+  "program": "def f(v0, v1, v2):\n    v0.insert(v2, v1)\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"b\",true]",
+  "input_text": "'ff1ed'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "True",
+  "pid": "cruxeval-P/sample_56",
+  "program": "def f(v0):\n    for v1 in v0:\n        if v1.isascii() is False:\n            return False\n        else:\n            continue\n    return True\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"-2\"]]]",
+  "input_text": "{-2: 'ba', 3: '', 9: 'ba'}",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[-2]",
+  "pid": "cruxeval-P/sample_487",
+  "program": "def f(v0):\n    v1 = []\n    for v2 in v0.keys():\n        if v2 % 2 == 0:\n            v1.append(v2)\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"ef,eI\"]",
+  "input_text": "'efaeI', 'dcad3c', 'pd,bfd'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'ef,eI'",
+  "pid": "cruxeval-P/sample_458",
+  "program": "def f(v0, v1, v2):\n    v3 = str.maketrans(v1, v2)\n    return v0.translate(v3)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"\"]",
+  "input_text": "'db'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "''",
+  "pid": "cruxeval-P/sample_10",
+  "program": "def f(v0):\n    v1 = ''\n    for v2 in v0.lower().strip():\n        if v2.isnumeric() or v2 in '\u00c4\u00e4\u00cf\u00ef\u00d6\u00f6\u00dc\u00fc':\n            v1 += v2\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"dp.aaeb\"]",
+  "input_text": "'dp.aaeb', 'effnfcbae'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'dp.aaeb'",
+  "pid": "cruxeval-P/sample_68",
+  "program": "def f(v0, v1):\n    if v0.startswith(v1):\n        v2 = len(v1)\n        v0 = '.'.join(v0[v2:].split('.')[1:] + v0[:v2].split('.')[:-1])\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"  aadcfda   \"]",
+  "input_text": "'aadcfda', 12",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'  aadcfda   '",
+  "pid": "cruxeval-P/sample_136",
+  "program": "def f(v0, v1):\n    v2 = [v3.center(v1) for v3 in v0.split('\\n')]\n    return '\\n'.join(v2)\n"
+ },
+ {
+  "gold_canon": "[\"b\",true]",
+  "input_text": "''",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "True",
+  "pid": "cruxeval-P/sample_96",
+  "program": "def f(v0):\n    return not any([v1.isupper() for v1 in v0])\n"
+ },
+ {
+  "gold_canon": "[\"d\",[]]",
+  "input_text": "['acef', 'e', 'a', 'defa', 'dd'], []",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "{}",
+  "pid": "cruxeval-P/sample_792",
+  "program": "def f(v0, v1):\n    if len(v0) != len(v1):\n        return {}\n    return dict.fromkeys(v0, v1)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"\"]",
+  "input_text": "'', ''",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "''",
+  "pid": "cruxeval-P/sample_77",
+  "program": "def f(v0, v1):\n    v2 = v0[v0.rfind(v1):]\n    return v2 * v0.count(v1)\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"1\"],[\"i\",\"10\"],[\"i\",\"16\"],[\"i\",\"10\"],[\"i\",\"7\"]]]",
+  "input_text": "[1, 10, 16, 10, 7], 5",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[1, 10, 16, 10, 7]",
+  "pid": "cruxeval-P/sample_644",
+  "program": "def f(v0, v1):\n    v2 = slice(None)\n    if v1 % 2:\n        v2 = slice(None, -1)\n    v0[v2].reverse()\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"\"]",
+  "input_text": "'el]i!!, _'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "''",
+  "pid": "cruxeval-P/sample_366",
+  "program": "def f(v0):\n    v1 = v0.lower()\n    for v2 in v0.lower():\n        if v2 in v1:\n            v1 = v1.replace(v2, '', 1)\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"fab:b\"]",
+  "input_text": "'fab:b'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'fab:b'",
+  "pid": "cruxeval-P/sample_193",
+  "program": "def f(v0):\n    v1 = v0.count(':')\n    return v0.replace(':', '', v1 - 1)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"Name unknown\"]",
+  "input_text": "{'aafff': 100, 'ba8paed': 66}, 'c'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'Name unknown'",
+  "pid": "cruxeval-P/sample_69",
+  "program": "def f(v0, v1):\n    if v1 in v0:\n        v2 = v0.pop(v1)\n        return v2\n    return 'Name unknown'\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"13\"],[\"i\",\"13\"],[\"i\",\"13\"],[\"i\",\"13\"],[\"i\",\"13\"],[\"i\",\"13\"],[\"i\",\"13\"],[\"i\",\"13\"],[\"i\",\"13\"],[\"i\",\"13\"],[\"i\",\"13\"],[\"i\",\"13\"],[\"i\",\"13\"],[\"i\",\"13\"],[\"i\",\"13\"],[\"i\",\"13\"]]]",
+  "input_text": "16, 13",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13]",
+  "pid": "cruxeval-P/sample_582",
+  "program": "def f(v0, v1):\n    v2 = []\n    for v3 in range(v0):\n        v2.append(v1)\n    return v2\n"
+ },
+ {
+  "gold_canon": "[\"i\",\"1\"]",
+  "input_text": "'b9bC'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "1",
+  "pid": "cruxeval-P/sample_536",
+  "program": "def f(v0):\n    v1 = 0\n    for v2 in v0:\n        if v2.isdigit():\n            v1 += 1\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"b\",true]",
+  "input_text": "[]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "True",
+  "pid": "cruxeval-P/sample_97",
+  "program": "def f(v0):\n    v0.clear()\n    for v1 in v0:\n        if v1 == 3:\n            return False\n    else:\n        return True\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"000000000000c99e\"]",
+  "input_text": "'c99e', 16",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'000000000000c99e'",
+  "pid": "cruxeval-P/sample_381",
+  "program": "def f(v0, v1):\n    v2 = max(1, v1)\n    return v0.zfill(v2)\n"
+ },
+ {
+  "gold_canon": "[\"b\",false]",
+  "input_text": "'', 'fbce'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "False",
+  "pid": "cruxeval-P/sample_243",
+  "program": "def f(v0, v1):\n    return v1.islower() and v0.islower()\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"oeectbobeec\"]",
+  "input_text": "'oeectbbobeec', 'ra'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'oeectbobeec'",
+  "pid": "cruxeval-P/sample_305",
+  "program": "def f(v0, v1):\n    v2 = len(v0)\n    v3 = -1\n    for v4 in range(v2):\n        if v0[v4] == v1:\n            v3 = v4\n    if v3 == -1:\n        v3 = v2 // 2\n    v5 = list(v0)\n    v5.pop(v3)\n    return ''.join(v5)\n"
+ },
+ {
+  "gold_canon": "[\"d\",[[[\"s\",\"brfc\"],[\"s\",\"aaf\"]]]]",
+  "input_text": "{'aaf': 'brfc'}",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "{'brfc': 'aaf'}",
+  "pid": "cruxeval-P/sample_95",
+  "program": "def f(v0):\n    return dict(((v2, v1) for v1, v2 in v0.items()))\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"edmmmw\"]",
+  "input_text": "'edm', 'mmw'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'edmmmw'",
+  "pid": "cruxeval-P/sample_778",
+  "program": "def f(v0, v1):\n    if v1.startswith(v0):\n        return v1\n    else:\n        return v0 + v1\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"\"]",
+  "input_text": "'', '', 15",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "''",
+  "pid": "cruxeval-P/sample_163",
+  "program": "def f(v0, v1, v2):\n    v3 = ''.join((v1 for v4 in range(v2 - len(v0))))\n    return v0 + v3\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"no\"]",
+  "input_text": "[6, 2, -1, 11, 2, 8], 5, 15",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'no'",
+  "pid": "cruxeval-P/sample_286",
+  "program": "def f(v0, v1, v2):\n    if v2 < -len(v0) or v2 > len(v0) - 1:\n        return 'no'\n    v3 = v0[v2]\n    v0[v2] = v1\n    return v0\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"bc5 f0e 92\"]",
+  "input_text": "'f0e 92,bc5'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'bc5 f0e 92'",
+  "pid": "cruxeval-P/sample_314",
+  "program": "def f(v0):\n    if ',' in v0:\n        v1, v2, v3 = v0.partition(',')\n        return v3 + ' ' + v1\n    return ',' + v0.partition(' ')[-1] + ' 0'\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"eif\"]",
+  "input_text": "'eif', 'adcdsc'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'eif'",
+  "pid": "cruxeval-P/sample_489",
+  "program": "def f(v0, v1):\n    return v0.removeprefix(v1.lower())\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"fc\"]",
+  "input_text": "'fc'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'fc'",
+  "pid": "cruxeval-P/sample_59",
+  "program": "def f(v0):\n    v1 = [v2 for v2 in v0 if v2 != ' ']\n    v3 = v1\n    for v4 in reversed(v1):\n        if v4 == ' ':\n            v3.pop()\n        else:\n            break\n    return ''.join(v3)\n"
+ },
+ {
+  "gold_canon": "[\"b\",false]",
+  "input_text": "[12, 15, 14, 10, 16, 15]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "False",
+  "pid": "cruxeval-P/sample_28",
+  "program": "def f(v0):\n    v1 = v0[:]\n    v1.reverse()\n    v0.sort(reverse=True)\n    return v0 == v1\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"\"]",
+  "input_text": "''",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "''",
+  "pid": "cruxeval-P/sample_162",
+  "program": "def f(v0):\n    v1 = ''\n    for v2 in v0:\n        if v2.isalnum():\n            v1 += v2.upper()\n    return v1\n"
+ },
+ {
+  "gold_canon": "[\"t\",[[\"s\",\"ebrfa\"],[\"s\",\"cr1\"]]]",
+  "input_text": "'cr1ebrfa'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "('ebrfa', 'cr1')",
+  "pid": "cruxeval-P/sample_495",
+  "program": "def f(v0):\n    if str.isascii(v0[-5:]):\n        return (v0[-5:], v0[0:][:3])\n    elif str.isascii(v0[:5]):\n        return (v0[:5], v0[-5:][3:])\n    else:\n        return v0\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"no\"]",
+  "input_text": "''",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'no'",
+  "pid": "cruxeval-P/sample_440",
+  "program": "def f(v0):\n    if v0.isdecimal():\n        return 'yes'\n    else:\n        return 'no'\n"
+ },
+ {
+  "gold_canon": "[\"i\",\"-1\"]",
+  "input_text": "'', 'f'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "-1",
+  "pid": "cruxeval-P/sample_471",
+  "program": "def f(v0, v1):\n    v2 = [v3 for v3 in range(len(v1)) if v1[v3] == v0]\n    if len(v2) == 0:\n        return -1\n    else:\n        return v2[0]\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"\"]",
+  "input_text": "'', 0, 'm'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "''",
+  "pid": "cruxeval-P/sample_672",
+  "program": "def f(v0, v1, v2):\n    v3 = len(v0)\n    v4 = v1 % (v3 + 2) - 1\n    if v4 >= v3 or v4 < 0:\n        return v0\n    v0[v4] = v2\n    return ''.join(v0)\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"FDsCuAE\"]",
+  "input_text": "'fdScUae'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'FDsCuAE'",
+  "pid": "cruxeval-P/sample_320",
+  "program": "def f(v0):\n    v1 = 1\n    while v1 < len(v0):\n        if v0[v1] != v0[v1 - 1]:\n            v1 += 1\n        else:\n            v2 = v0[:v1]\n            v3 = v0[v1:].swapcase()\n            return v2 + v3\n    return v0.swapcase()\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"i\",\"5\"],[\"i\",\"5\"],[\"i\",\"14\"],[\"i\",\"19\"],[\"i\",\"-3\"],[\"i\",\"4\"],[\"s\",\"\"]]]",
+  "input_text": "[5, 5, 14, 19, -3, 4]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "[5, 5, 14, 19, -3, 4, '']",
+  "pid": "cruxeval-P/sample_539",
+  "program": "def f(v0):\n    v1 = v0\n    v2 = v0\n    while True:\n        v1.append('_')\n        if v1 == v2:\n            v2[v1.index('_')] = ''\n            break\n    return v2\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"2526\"]",
+  "input_text": "'625b2cp'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'2526'",
+  "pid": "cruxeval-P/sample_201",
+  "program": "def f(v0):\n    v1 = []\n    for v2 in v0:\n        if v2.isdigit():\n            v1.append(v2)\n    return ''.join(v1[::-1])\n"
+ },
+ {
+  "gold_canon": "[\"s\",\"no\"]",
+  "input_text": "'adce'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "'no'",
+  "pid": "cruxeval-P/sample_642",
+  "program": "def f(v0):\n    v1 = 0\n    while v1 < len(v0) and v0[v1].isspace():\n        v1 += 1\n    if v1 == len(v0):\n        return 'space'\n    return 'no'\n"
+ },
+ {
+  "gold_canon": "[\"n\"]",
+  "input_text": "'seafsffe', 'babcccs'",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "None",
+  "pid": "cruxeval-P/sample_284",
+  "program": "def f(v0, v1):\n    v2 = 0\n    for v3 in v1:\n        if v0[v2] != v3:\n            return None\n        v2 += 1\n    return v0[v2:]\n"
+ },
+ {
+  "gold_canon": "[\"l\",[[\"s\",\"\"],[\"s\",\"b\"],[\"s\",\"\"]]]",
+  "input_text": "'c6ed 6b', [17, 6, 17]",
+  "kind": "cruxeval-P",
+  "meta": {},
+  "output_repr": "['', 'b', '']",
+  "pid": "cruxeval-P/sample_436",
+  "program": "def f(v0, v1):\n    return [v0[v2:v2 + 1] for v2 in v1]\n"
+ }
+]

@@ -1,0 +1,36 @@
+[project]
+name = "rsi-lab"
+version = "0.1.0"
+description = "Absolute-Zero-style self-play RSI experiment on Apple MLX (Qwen3.5 Base)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+dependencies = [
+    "mlx==0.32.5",
+    "mlx-lm==0.32.2",
+    "mlx-lm-lora==5.10.2",
+    "numpy",
+    "pyyaml",
+    "huggingface_hub",
+    "reasoning-gym==0.1.25",
+    "datasketch",
+]
+
+[project.scripts]
+rsi-lab = "rsi_lab.cli:main"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rsi_lab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "mlx: needs a converted MLX model; opt in with RSI_LAB_MLX=1",
+]
