@@ -8,8 +8,8 @@ Qwen3.5-4B-Base with 4-bit QLoRA. It proposes Python puzzles and solves them by:
 
 A hardened sandbox is the only grader. Training is on-policy REINFORCE with W-REINFORCE weighting.
 
-**Status:** v0 is built and tested end to end on Qwen3.5-0.8B-Base. The pre-registration is a **draft**;
-its sizes are filled from the 4B benchmark. The real 4B run starts only after sealing.
+**Status:** v0 is built and tested end to end on Qwen3.5-0.8B-Base. The pre-registration is **sealed** (2026-12-11);
+sizes come from the 4B benchmark and a round-0 power simulation. The main arm started 2026-12-11.
 
 ## How it works
 

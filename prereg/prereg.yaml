@@ -1,10 +1,10 @@
 # RSI Lab pre-registration (record style borrowed from DeepNeuron/open-recursion).
-# DRAFT: becomes binding when status is "sealed" and `rsi-lab prereg seal` records the protocol hash
+# SEALED 2026-12-11. Binding: status is "sealed" and `rsi-lab prereg seal` records the protocol hash
 # (this file + config + prompts + eval manifests + sandbox executor hash) in the run ledger.
 # Any change after sealing requires a `deviation` ledger record with a reason, and is reported.
 
 id: RSI-LAB-001
-status: draft
+status: sealed
 title: Does Absolute-Zero-style self-play on Python execution make a small base model better beyond sharpening?
 
 hypotheses:
