@@ -34,7 +34,7 @@ from mlx_lm_lora.recurrent_patch import enable_memory_safe_recurrences
 from mlx_lm_lora.trainer.online_rl_utils import build_shared_prompt_cache, fork_prompt_cache
 from mlx_lm_lora.trainer.sft_trainer import grad_checkpoint
 
-from rsi_lab.rsi.backend_api import Rollout, TrainRow
+from rsi_lab.rsi.backend_api import Rollout, TrainRow, plan_chunks
 
 _CHECKPOINTED: set[type] = set()
 
@@ -103,13 +103,11 @@ class MLXBackend:
         self.model.eval()
         ptoks = [self.tok.encode(p) for p in prompts]
         out: list[list[Rollout | None]] = [[None] * group_size for _ in prompts]
-        per_chunk = max(1, self.concurrency // max(1, group_size))
-        for start in range(0, len(prompts), per_chunk):
-            chunk = list(range(start, min(start + per_chunk, len(prompts))))
-            templates = {i: build_shared_prompt_cache(self.model, ptoks[i]) for i in chunk} if group_size > 1 else {}
+        for chunk in plan_chunks(len(prompts), group_size, self.concurrency):
+            templates = ({i: build_shared_prompt_cache(self.model, ptoks[i]) for i, lo, hi in chunk if hi - lo > 1})
             gen_prompts, histories, caches, owners = [], [], [], []
-            for i in chunk:
-                for j in range(group_size):
+            for i, lo, hi in chunk:
+                for j in range(lo, hi):
                     cache = fork_prompt_cache(self.model, templates.get(i))
                     if cache is None:
                         gen_prompts.append(ptoks[i])
@@ -137,6 +135,9 @@ class MLXBackend:
                 text_ids = ids[:-1] if ids and ids[-1] in self.eos else ids
                 out[i][j] = Rollout(prompt_index=i, text=self.tok.decode(text_ids), n_tokens=len(ids),
                                     finish_reason=finish[u] or "length", tokens=ids)
+            # Free each chunk's KV caches before the next: they otherwise accumulate across chunks.
+            del templates, caches, gen
+            mx.clear_cache()
         # Release generation caches before anything else runs: a 4B update right after a 64-way generation,
         # with ~11 GB of cached buffers still held, paged the GPU until macOS killed the command buffer
         # ("Impacting Interactivity"), measured 2026-12-10.

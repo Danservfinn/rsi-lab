@@ -52,7 +52,12 @@ class Ledger:
     def set_round(self, r: int) -> None:
         self.round = int(r)
 
+    RESERVED = frozenset({"seq", "ts", "round", "type", "prev_hash", "hash"})
+
     def append(self, type: str, **data) -> dict:
+        clash = self.RESERVED & data.keys()
+        if clash:  # a data field named "hash" was silently replaced by the record hash (found 2026-12-11)
+            raise ValueError(f"reserved ledger keys: {sorted(clash)}")
         self.seq += 1
         rec = {"seq": self.seq, "ts": time.time(), "round": self.round, "type": type, "prev_hash": self.last_hash}
         rec.update(data)

@@ -81,7 +81,7 @@ class Group:
 
 class SelfPlay:
     def __init__(self, cfg: Config, backend: Backend, executor: Executor, ledger: Ledger,
-                 eval_index: EvalIndex | None = None):
+                 eval_index: EvalIndex | None = None, seed_buffer: bool = True):
         self.cfg = cfg
         self.backend = backend
         self.ex = executor
@@ -92,7 +92,13 @@ class SelfPlay:
         self.secret = random.Random(secrets.randbits(64))  # probe inputs: never logged, never seeded
         self.rcfg = RewardConfig(lam=cfg.lam, alpha=cfg.alpha, diversity_beta=cfg.diversity_beta)
         self.buffer = TaskBuffer()
-        self._seed_buffer()
+        if seed_buffer:
+            self._seed_buffer()
+
+    def reseed(self, round_idx: int) -> None:
+        """Per-round RNG streams, so a round re-run after a crash draws what an uninterrupted run would."""
+        self.rng = random.Random(self.cfg.seed * 1_000_003 + round_idx)
+        self.control_rng = random.Random((self.cfg.seed + 7919) * 1_000_003 + round_idx)
 
     # ------------------------------------------------------------------ buffer
     def _buffer_add(self, task, acc) -> None:
@@ -390,7 +396,13 @@ class SelfPlay:
 
 
 def _accepted_buffer(ledger: Ledger, accepted: set[int]) -> TaskBuffer:
-    return TaskBuffer.from_records([r["op"] for r in ledger.records({"buffer"}) if r["round"] in accepted])
+    """Buffer ops from accepted rounds, skipping any attempt at a round that a crash abandoned."""
+    cutoff: dict[int, int] = {}
+    for r in ledger.records({"resume"}):
+        if r.get("abandoned_round") is not None:
+            cutoff[r["abandoned_round"]] = r["seq"]
+    return TaskBuffer.from_records([r["op"] for r in ledger.records({"buffer"})
+                                    if r["round"] in accepted and r["seq"] > cutoff.get(r["round"], 0)])
 
 
 class Orchestrator:
@@ -398,7 +410,7 @@ class Orchestrator:
 
     def __init__(self, cfg: Config, backend: Backend, executor: Executor, run_dir: Path | str,
                  evaluate: Callable[[Backend, str, int], dict], results_dir: Path | str,
-                 eval_index: EvalIndex | None = None, probe: Callable | None = None):
+                 eval_index: EvalIndex | None = None, probe: Callable | None = None, resume: bool = False):
         self.cfg = cfg
         self.backend = backend
         self.run_dir = Path(run_dir)
@@ -407,10 +419,40 @@ class Orchestrator:
         self.evaluate = evaluate
         self.probe = probe
         self.ledger = Ledger(self.run_dir)
-        self.ledger.set_round(0)
-        self.ledger.append("run_start", arm=cfg.arm, config=cfg.to_dict(), config_hash=cfg.hash(),
-                           executor_hash=executor.executor_hash)
-        self.selfplay = SelfPlay(cfg, backend, executor, self.ledger, eval_index)
+        started = next(self.ledger.records({"run_start"}), None) is not None
+        if started and not resume:
+            raise RuntimeError(f"{self.run_dir} already holds a run; resume it (--resume) or use a new run dir")
+        self.state: dict | None = None
+        if not started:
+            self.ledger.set_round(0)
+            self.ledger.append("run_start", arm=cfg.arm, config=cfg.to_dict(), config_hash=cfg.hash(),
+                               executor_hash=executor.executor_hash)
+            self.selfplay = SelfPlay(cfg, backend, executor, self.ledger, eval_index)
+        else:
+            self.selfplay = SelfPlay(cfg, backend, executor, self.ledger, eval_index, seed_buffer=False)
+            self.state = self._recover()
+
+    def _recover(self) -> dict:
+        """Rebuild loop state from the ledger after a crash: last completed round, weights, buffer."""
+        led = self.ledger
+        end = next(led.records({"run_end"}), None)
+        if end is not None:
+            return {"finished": {k: end[k] for k in ("accepted_rounds", "rejected_rounds", "active_checkpoint_round")}}
+        done = list(led.records({"round_done"}))
+        if not done:
+            st = {"next_round": 0, "accepted": [0]}
+        else:
+            last = done[-1]
+            st = {"next_round": last["round"] + 1, "accepted": last["accepted"], "rejected": last["rejected"],
+                  "last_ok": last["last_ok"], "streak": last["streak"], "step": last["step"],
+                  "prev": last["prev_counts"], "base": done[0]["prev_counts"], "active_hash": last["active_hash"],
+                  "stopped": last["stopped"]}
+            self.backend.load(self._ckpt(st["last_ok"]))
+        self.selfplay.buffer = _accepted_buffer(led, set(st["accepted"]))
+        abandoned = led.round if led.round >= st["next_round"] else None
+        led.append("resume", from_round=st["next_round"], abandoned_round=abandoned,
+                   active_checkpoint_round=st.get("last_ok"))
+        return st
 
     def _ckpt(self, r: int) -> str:
         return str(self.run_dir / "checkpoints" / f"round-{r:02d}")
@@ -424,38 +466,58 @@ class Orchestrator:
     def _summary(self, counts: dict) -> dict:
         return {f"pass@{k}": round(mean_pass_at_k(counts, k), 4) for k in self.cfg.gate_ks}
 
+    def _round_done(self, accepted, rejected, last_ok, streak, step, prev, active_hash, stopped) -> None:
+        self.ledger.append("round_done", accepted=accepted, rejected=rejected, last_ok=last_ok, streak=streak,
+                           step=step, prev_counts=prev, active_hash=active_hash, stopped=stopped)
+
+    def _finish(self, accepted, rejected, last_ok) -> dict:
+        summary = {"accepted_rounds": accepted[1:], "rejected_rounds": rejected, "active_checkpoint_round": last_ok}
+        self.ledger.append("run_end", **summary)
+        return summary
+
     def run(self) -> dict:
         cfg = self.cfg
         led = self.ledger
-        base = self.evaluate(self.backend, "routine", 0)
-        led.append("eval", kind="routine", counts=base)
-        extra0 = {}
-        if self._scheduled(0, cfg.milestone_rounds):
-            extra0["milestone"] = self.evaluate(self.backend, "milestone", 0)
-            led.append("eval", kind="milestone", counts=extra0["milestone"])
-        if self.probe is not None and self._scheduled(0, cfg.probe_rounds):
-            extra0["probe"] = self.probe(self.backend, 0)
-            led.append("probe", result=extra0["probe"])
-        h0 = self.backend.save(self._ckpt(0))
-        led.append("checkpoint", path=self._ckpt(0), hash=h0)
-        self._write(0, {"round": 0, "arm": cfg.arm, "accepted": True, "checkpoint": h0, "routine": self._summary(base)})
-        accepted, rejected = [0], []
-        prev, last_ok, streak, step = base, 0, 0, 0
-        for r in range(1, cfg.rounds + 1):
+        st = self.state or {"next_round": 0}
+        if "finished" in st:
+            return st["finished"]
+        if st["next_round"] == 0:
+            led.set_round(0)
+            h0 = self.backend.save(self._ckpt(0))
+            led.append("checkpoint", path=self._ckpt(0), ckpt_hash=h0)
+            base = self.evaluate(self.backend, "routine", 0, f"routine-r00-{h0[:12]}")
+            led.append("eval", kind="routine", counts=base)
+            if self._scheduled(0, cfg.milestone_rounds):
+                m0 = self.evaluate(self.backend, "milestone", 0, f"milestone-r00-{h0[:12]}")
+                led.append("eval", kind="milestone", counts=m0)
+            if self.probe is not None and self._scheduled(0, cfg.probe_rounds):
+                led.append("probe", result=self.probe(self.backend, 0))
+            self._write(0, {"round": 0, "arm": cfg.arm, "accepted": True, "checkpoint": h0,
+                            "routine": self._summary(base)})
+            self._round_done([0], [], 0, 0, 0, base, h0, False)
+            st = {"next_round": 1, "accepted": [0], "rejected": [], "last_ok": 0, "streak": 0, "step": 0,
+                  "prev": base, "base": base, "active_hash": h0, "stopped": False}
+        accepted, rejected = list(st["accepted"]), list(st["rejected"])
+        base, prev, last_ok, streak, step = st["base"], st["prev"], st["last_ok"], st["streak"], st["step"]
+        active_hash = st["active_hash"]
+        if st["stopped"]:
+            return self._finish(accepted, rejected, last_ok)
+        for r in range(st["next_round"], cfg.rounds + 1):
             led.set_round(r)
+            self.selfplay.reseed(r)
             step_metrics = []
             for _ in range(cfg.steps_per_round):
                 step += 1
                 step_metrics.append(self.selfplay.step(step))
             h = self.backend.save(self._ckpt(r))
-            led.append("checkpoint", path=self._ckpt(r), hash=h)
-            cur = self.evaluate(self.backend, "routine", r)
+            led.append("checkpoint", path=self._ckpt(r), ckpt_hash=h)
+            cur = self.evaluate(self.backend, "routine", r, f"routine-r{r:02d}-{h[:12]}")
             led.append("eval", kind="routine", counts=cur)
             decision = gate(prev, cur, base, ks=cfg.gate_ks, alpha=cfg.gate_alpha)
             led.append("gate", accept=decision.accept, reasons=decision.reasons, details=decision.details)
             if decision.accept:
                 accepted.append(r)
-                prev, last_ok, streak = cur, r, 0
+                prev, last_ok, streak, active_hash = cur, r, 0, h
             else:
                 rejected.append(r)
                 streak += 1
@@ -467,15 +529,17 @@ class Orchestrator:
                       "gate": {"accept": decision.accept, "reasons": decision.reasons, "details": decision.details},
                       "steps": step_metrics}
             if self._scheduled(r, cfg.milestone_rounds):
-                m = self.evaluate(self.backend, "milestone", r)
+                m = self.evaluate(self.backend, "milestone", r, f"milestone-r{r:02d}-{active_hash[:12]}")
                 led.append("eval", kind="milestone", counts=m)
                 record["milestone_evaluated_on_round"] = last_ok
             if self.probe is not None and self._scheduled(r, cfg.probe_rounds):
                 record["probe"] = self.probe(self.backend, r)
                 led.append("probe", result=record["probe"])
             self._write(r, record)
-            if streak >= 2:
+            stopped = streak >= 2
+            if stopped:
                 led.append("arm_stopped", reason="two consecutive gate rejections", carry_forward_round=last_ok)
+            self._round_done(accepted, rejected, last_ok, streak, step, prev, active_hash, stopped)
+            if stopped:
                 break
-        led.append("run_end", accepted_rounds=accepted[1:], rejected_rounds=rejected)
-        return {"accepted_rounds": accepted[1:], "rejected_rounds": rejected, "active_checkpoint_round": last_ok}
+        return self._finish(accepted, rejected, last_ok)

@@ -1,0 +1,13 @@
+{
+  "suite": "cruxeval_milestone",
+  "problems": 256,
+  "n": 64,
+  "pass@1": 0.2537,
+  "pass@2": 0.3634,
+  "pass@4": 0.4651,
+  "pass@8": 0.5514,
+  "pass@16": 0.6248,
+  "pass@32": 0.6877,
+  "pass@64": 0.7461,
+  "seconds": 13566.5
+}

@@ -1,0 +1,1026 @@
+{
+ "cruxeval-O/sample_585": [
+  1,
+  64
+ ],
+ "cruxeval-I/sample_418": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_667": [
+  28,
+  64
+ ],
+ "cruxeval-I/sample_380": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_480": [
+  40,
+  64
+ ],
+ "cruxeval-I/sample_474": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_592": [
+  47,
+  64
+ ],
+ "cruxeval-I/sample_593": [
+  1,
+  64
+ ],
+ "cruxeval-O/sample_620": [
+  1,
+  64
+ ],
+ "cruxeval-I/sample_514": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_184": [
+  38,
+  64
+ ],
+ "cruxeval-I/sample_389": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_554": [
+  36,
+  64
+ ],
+ "cruxeval-I/sample_777": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_53": [
+  2,
+  64
+ ],
+ "cruxeval-I/sample_606": [
+  20,
+  64
+ ],
+ "cruxeval-O/sample_457": [
+  40,
+  64
+ ],
+ "cruxeval-I/sample_694": [
+  2,
+  64
+ ],
+ "cruxeval-O/sample_367": [
+  44,
+  64
+ ],
+ "cruxeval-I/sample_332": [
+  4,
+  64
+ ],
+ "cruxeval-O/sample_447": [
+  21,
+  64
+ ],
+ "cruxeval-I/sample_274": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_128": [
+  4,
+  64
+ ],
+ "cruxeval-I/sample_72": [
+  36,
+  64
+ ],
+ "cruxeval-O/sample_220": [
+  0,
+  64
+ ],
+ "cruxeval-I/sample_147": [
+  11,
+  64
+ ],
+ "cruxeval-O/sample_548": [
+  12,
+  64
+ ],
+ "cruxeval-I/sample_686": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_144": [
+  57,
+  64
+ ],
+ "cruxeval-I/sample_242": [
+  1,
+  64
+ ],
+ "cruxeval-O/sample_280": [
+  0,
+  64
+ ],
+ "cruxeval-I/sample_788": [
+  2,
+  64
+ ],
+ "cruxeval-O/sample_549": [
+  43,
+  64
+ ],
+ "cruxeval-I/sample_121": [
+  6,
+  64
+ ],
+ "cruxeval-O/sample_149": [
+  0,
+  64
+ ],
+ "cruxeval-I/sample_8": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_782": [
+  49,
+  64
+ ],
+ "cruxeval-I/sample_695": [
+  18,
+  64
+ ],
+ "cruxeval-O/sample_23": [
+  1,
+  64
+ ],
+ "cruxeval-I/sample_641": [
+  28,
+  64
+ ],
+ "cruxeval-O/sample_287": [
+  6,
+  64
+ ],
+ "cruxeval-I/sample_225": [
+  41,
+  64
+ ],
+ "cruxeval-O/sample_793": [
+  39,
+  64
+ ],
+ "cruxeval-I/sample_170": [
+  8,
+  64
+ ],
+ "cruxeval-O/sample_639": [
+  4,
+  64
+ ],
+ "cruxeval-I/sample_370": [
+  37,
+  64
+ ],
+ "cruxeval-O/sample_479": [
+  40,
+  64
+ ],
+ "cruxeval-I/sample_518": [
+  39,
+  64
+ ],
+ "cruxeval-O/sample_659": [
+  11,
+  64
+ ],
+ "cruxeval-I/sample_159": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_506": [
+  6,
+  64
+ ],
+ "cruxeval-I/sample_146": [
+  40,
+  64
+ ],
+ "cruxeval-O/sample_323": [
+  56,
+  64
+ ],
+ "cruxeval-I/sample_209": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_122": [
+  44,
+  64
+ ],
+ "cruxeval-I/sample_797": [
+  41,
+  64
+ ],
+ "cruxeval-O/sample_491": [
+  1,
+  64
+ ],
+ "cruxeval-I/sample_309": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_273": [
+  9,
+  64
+ ],
+ "cruxeval-I/sample_113": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_477": [
+  25,
+  64
+ ],
+ "cruxeval-I/sample_439": [
+  1,
+  64
+ ],
+ "cruxeval-O/sample_79": [
+  46,
+  64
+ ],
+ "cruxeval-I/sample_535": [
+  11,
+  64
+ ],
+ "cruxeval-O/sample_433": [
+  0,
+  64
+ ],
+ "cruxeval-I/sample_645": [
+  5,
+  64
+ ],
+ "cruxeval-O/sample_665": [
+  1,
+  64
+ ],
+ "cruxeval-I/sample_403": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_62": [
+  29,
+  64
+ ],
+ "cruxeval-I/sample_749": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_728": [
+  22,
+  64
+ ],
+ "cruxeval-I/sample_795": [
+  1,
+  64
+ ],
+ "cruxeval-O/sample_257": [
+  6,
+  64
+ ],
+ "cruxeval-I/sample_789": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_577": [
+  13,
+  64
+ ],
+ "cruxeval-I/sample_545": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_176": [
+  17,
+  64
+ ],
+ "cruxeval-I/sample_574": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_45": [
+  15,
+  64
+ ],
+ "cruxeval-I/sample_124": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_371": [
+  40,
+  64
+ ],
+ "cruxeval-I/sample_49": [
+  8,
+  64
+ ],
+ "cruxeval-O/sample_107": [
+  35,
+  64
+ ],
+ "cruxeval-I/sample_200": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_655": [
+  15,
+  64
+ ],
+ "cruxeval-I/sample_228": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_631": [
+  2,
+  64
+ ],
+ "cruxeval-I/sample_603": [
+  20,
+  64
+ ],
+ "cruxeval-O/sample_100": [
+  25,
+  64
+ ],
+ "cruxeval-I/sample_344": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_73": [
+  33,
+  64
+ ],
+ "cruxeval-I/sample_296": [
+  20,
+  64
+ ],
+ "cruxeval-O/sample_267": [
+  53,
+  64
+ ],
+ "cruxeval-I/sample_78": [
+  4,
+  64
+ ],
+ "cruxeval-O/sample_454": [
+  40,
+  64
+ ],
+ "cruxeval-I/sample_669": [
+  5,
+  64
+ ],
+ "cruxeval-O/sample_326": [
+  47,
+  64
+ ],
+ "cruxeval-I/sample_34": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_11": [
+  55,
+  64
+ ],
+ "cruxeval-I/sample_612": [
+  23,
+  64
+ ],
+ "cruxeval-O/sample_393": [
+  0,
+  64
+ ],
+ "cruxeval-I/sample_636": [
+  2,
+  64
+ ],
+ "cruxeval-O/sample_747": [
+  38,
+  64
+ ],
+ "cruxeval-I/sample_470": [
+  17,
+  64
+ ],
+ "cruxeval-O/sample_189": [
+  21,
+  64
+ ],
+ "cruxeval-I/sample_237": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_134": [
+  33,
+  64
+ ],
+ "cruxeval-I/sample_312": [
+  44,
+  64
+ ],
+ "cruxeval-O/sample_142": [
+  54,
+  64
+ ],
+ "cruxeval-I/sample_308": [
+  17,
+  64
+ ],
+ "cruxeval-O/sample_563": [
+  35,
+  64
+ ],
+ "cruxeval-I/sample_285": [
+  4,
+  64
+ ],
+ "cruxeval-O/sample_66": [
+  5,
+  64
+ ],
+ "cruxeval-I/sample_321": [
+  2,
+  64
+ ],
+ "cruxeval-O/sample_191": [
+  50,
+  64
+ ],
+ "cruxeval-I/sample_369": [
+  8,
+  64
+ ],
+ "cruxeval-O/sample_182": [
+  28,
+  64
+ ],
+ "cruxeval-I/sample_519": [
+  24,
+  64
+ ],
+ "cruxeval-O/sample_756": [
+  51,
+  64
+ ],
+ "cruxeval-I/sample_525": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_589": [
+  41,
+  64
+ ],
+ "cruxeval-I/sample_306": [
+  18,
+  64
+ ],
+ "cruxeval-O/sample_172": [
+  54,
+  64
+ ],
+ "cruxeval-I/sample_202": [
+  1,
+  64
+ ],
+ "cruxeval-O/sample_517": [
+  7,
+  64
+ ],
+ "cruxeval-I/sample_88": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_534": [
+  23,
+  64
+ ],
+ "cruxeval-I/sample_622": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_241": [
+  32,
+  64
+ ],
+ "cruxeval-I/sample_650": [
+  1,
+  64
+ ],
+ "cruxeval-O/sample_485": [
+  3,
+  64
+ ],
+ "cruxeval-I/sample_753": [
+  3,
+  64
+ ],
+ "cruxeval-O/sample_315": [
+  36,
+  64
+ ],
+ "cruxeval-I/sample_486": [
+  25,
+  64
+ ],
+ "cruxeval-O/sample_530": [
+  37,
+  64
+ ],
+ "cruxeval-I/sample_488": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_598": [
+  40,
+  64
+ ],
+ "cruxeval-I/sample_604": [
+  10,
+  64
+ ],
+ "cruxeval-O/sample_628": [
+  50,
+  64
+ ],
+ "cruxeval-I/sample_775": [
+  18,
+  64
+ ],
+ "cruxeval-O/sample_340": [
+  0,
+  64
+ ],
+ "cruxeval-I/sample_754": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_52": [
+  19,
+  64
+ ],
+ "cruxeval-I/sample_70": [
+  1,
+  64
+ ],
+ "cruxeval-O/sample_1": [
+  9,
+  64
+ ],
+ "cruxeval-I/sample_2": [
+  6,
+  64
+ ],
+ "cruxeval-O/sample_185": [
+  3,
+  64
+ ],
+ "cruxeval-I/sample_282": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_329": [
+  7,
+  64
+ ],
+ "cruxeval-I/sample_586": [
+  8,
+  64
+ ],
+ "cruxeval-O/sample_39": [
+  57,
+  64
+ ],
+ "cruxeval-I/sample_468": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_614": [
+  20,
+  64
+ ],
+ "cruxeval-I/sample_768": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_798": [
+  34,
+  64
+ ],
+ "cruxeval-I/sample_334": [
+  1,
+  64
+ ],
+ "cruxeval-O/sample_541": [
+  24,
+  64
+ ],
+ "cruxeval-I/sample_139": [
+  5,
+  64
+ ],
+ "cruxeval-O/sample_584": [
+  8,
+  64
+ ],
+ "cruxeval-I/sample_697": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_50": [
+  34,
+  64
+ ],
+ "cruxeval-I/sample_424": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_569": [
+  6,
+  64
+ ],
+ "cruxeval-I/sample_721": [
+  6,
+  64
+ ],
+ "cruxeval-O/sample_155": [
+  0,
+  64
+ ],
+ "cruxeval-I/sample_561": [
+  3,
+  64
+ ],
+ "cruxeval-O/sample_302": [
+  11,
+  64
+ ],
+ "cruxeval-I/sample_428": [
+  17,
+  64
+ ],
+ "cruxeval-O/sample_419": [
+  19,
+  64
+ ],
+ "cruxeval-I/sample_400": [
+  2,
+  64
+ ],
+ "cruxeval-O/sample_335": [
+  18,
+  64
+ ],
+ "cruxeval-I/sample_359": [
+  5,
+  64
+ ],
+ "cruxeval-O/sample_660": [
+  12,
+  64
+ ],
+ "cruxeval-I/sample_224": [
+  1,
+  64
+ ],
+ "cruxeval-O/sample_130": [
+  1,
+  64
+ ],
+ "cruxeval-I/sample_456": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_627": [
+  23,
+  64
+ ],
+ "cruxeval-I/sample_684": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_135": [
+  45,
+  64
+ ],
+ "cruxeval-I/sample_355": [
+  2,
+  64
+ ],
+ "cruxeval-O/sample_288": [
+  0,
+  64
+ ],
+ "cruxeval-I/sample_588": [
+  1,
+  64
+ ],
+ "cruxeval-O/sample_566": [
+  40,
+  64
+ ],
+ "cruxeval-I/sample_32": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_300": [
+  49,
+  64
+ ],
+ "cruxeval-I/sample_46": [
+  1,
+  64
+ ],
+ "cruxeval-O/sample_691": [
+  1,
+  64
+ ],
+ "cruxeval-I/sample_307": [
+  1,
+  64
+ ],
+ "cruxeval-O/sample_106": [
+  0,
+  64
+ ],
+ "cruxeval-I/sample_578": [
+  10,
+  64
+ ],
+ "cruxeval-O/sample_683": [
+  35,
+  64
+ ],
+ "cruxeval-I/sample_664": [
+  12,
+  64
+ ],
+ "cruxeval-O/sample_467": [
+  56,
+  64
+ ],
+ "cruxeval-I/sample_773": [
+  6,
+  64
+ ],
+ "cruxeval-O/sample_633": [
+  54,
+  64
+ ],
+ "cruxeval-I/sample_423": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_476": [
+  42,
+  64
+ ],
+ "cruxeval-I/sample_3": [
+  1,
+  64
+ ],
+ "cruxeval-O/sample_724": [
+  2,
+  64
+ ],
+ "cruxeval-I/sample_596": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_713": [
+  39,
+  64
+ ],
+ "cruxeval-I/sample_244": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_661": [
+  3,
+  64
+ ],
+ "cruxeval-I/sample_74": [
+  1,
+  64
+ ],
+ "cruxeval-O/sample_791": [
+  32,
+  64
+ ],
+ "cruxeval-I/sample_547": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_733": [
+  36,
+  64
+ ],
+ "cruxeval-I/sample_426": [
+  5,
+  64
+ ],
+ "cruxeval-O/sample_56": [
+  54,
+  64
+ ],
+ "cruxeval-I/sample_487": [
+  20,
+  64
+ ],
+ "cruxeval-O/sample_458": [
+  0,
+  64
+ ],
+ "cruxeval-I/sample_10": [
+  22,
+  64
+ ],
+ "cruxeval-O/sample_68": [
+  8,
+  64
+ ],
+ "cruxeval-I/sample_136": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_96": [
+  45,
+  64
+ ],
+ "cruxeval-I/sample_792": [
+  14,
+  64
+ ],
+ "cruxeval-O/sample_77": [
+  16,
+  64
+ ],
+ "cruxeval-I/sample_644": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_366": [
+  6,
+  64
+ ],
+ "cruxeval-I/sample_193": [
+  8,
+  64
+ ],
+ "cruxeval-O/sample_133": [
+  36,
+  64
+ ],
+ "cruxeval-I/sample_69": [
+  4,
+  64
+ ],
+ "cruxeval-O/sample_582": [
+  51,
+  64
+ ],
+ "cruxeval-I/sample_536": [
+  34,
+  64
+ ],
+ "cruxeval-O/sample_97": [
+  55,
+  64
+ ],
+ "cruxeval-I/sample_720": [
+  1,
+  64
+ ],
+ "cruxeval-O/sample_381": [
+  44,
+  64
+ ],
+ "cruxeval-I/sample_243": [
+  6,
+  64
+ ],
+ "cruxeval-O/sample_305": [
+  0,
+  64
+ ],
+ "cruxeval-I/sample_95": [
+  17,
+  64
+ ],
+ "cruxeval-O/sample_778": [
+  25,
+  64
+ ],
+ "cruxeval-I/sample_163": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_286": [
+  24,
+  64
+ ],
+ "cruxeval-I/sample_314": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_489": [
+  18,
+  64
+ ],
+ "cruxeval-I/sample_59": [
+  8,
+  64
+ ],
+ "cruxeval-O/sample_28": [
+  55,
+  64
+ ],
+ "cruxeval-I/sample_626": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_162": [
+  2,
+  64
+ ],
+ "cruxeval-I/sample_522": [
+  24,
+  64
+ ],
+ "cruxeval-O/sample_210": [
+  55,
+  64
+ ],
+ "cruxeval-I/sample_495": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_440": [
+  58,
+  64
+ ],
+ "cruxeval-I/sample_501": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_471": [
+  49,
+  64
+ ],
+ "cruxeval-I/sample_672": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_320": [
+  11,
+  64
+ ],
+ "cruxeval-I/sample_539": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_148": [
+  0,
+  64
+ ],
+ "cruxeval-I/sample_201": [
+  8,
+  64
+ ],
+ "cruxeval-O/sample_168": [
+  0,
+  64
+ ],
+ "cruxeval-I/sample_63": [
+  0,
+  64
+ ],
+ "cruxeval-O/sample_642": [
+  57,
+  64
+ ],
+ "cruxeval-I/sample_284": [
+  2,
+  64
+ ],
+ "cruxeval-O/sample_283": [
+  21,
+  64
+ ],
+ "cruxeval-I/sample_436": [
+  0,
+  64
+ ]
+}

@@ -73,3 +73,11 @@ def test_seal_and_deviation_flow(tmp_path):
 def test_check_sealed_requires_a_seal(tmp_path):
     with pytest.raises(ProtocolMismatch):
         check_sealed(Ledger(tmp_path), "deadbeef")
+
+
+def test_append_refuses_reserved_keys(tmp_path):
+    led = Ledger(tmp_path)
+    for key in ("hash", "prev_hash", "seq", "ts", "round"):
+        with pytest.raises(ValueError, match=key):
+            led.append("checkpoint", **{key: "x"})
+    assert list(led.records()) == []

@@ -125,7 +125,7 @@ def _protocol_hash(config_path, ex) -> str:
     return protocol_hash(protocol_files(config_path), extra={"executor": ex.executor_hash})
 
 
-def make_evaluate(cfg, ex):
+def make_evaluate(cfg, ex, progress_dir: Path | None = None):
     from rsi_lab.evals.runner import evaluate_problems
     from rsi_lab.evals.suites.common import load_manifest
     routine = load_manifest("cruxeval_routine")[: cfg.routine_problems]
@@ -133,11 +133,19 @@ def make_evaluate(cfg, ex):
     cap = cfg.secondary_cap or None
     secondary = [p for name in ("cruxeval_p", "humanevalplus", "rgym") for p in load_manifest(name)[:cap]]
 
-    def evaluate(backend, kind, rnd):
+    def run_eval(backend, problems, n, block, tag):
+        # Progress files are keyed by the checkpoint hash in `tag`, so a crashed eval resumes on the same
+        # weights and never reuses samples from different ones.
+        path = progress_dir / f"{tag}.jsonl" if progress_dir is not None and tag else None
+        log = (lambda m: print(f"{tag} {m}", file=sys.stderr, flush=True)) if tag else None
+        return evaluate_problems(backend, ex, problems, n, cfg.eval_max_new, block=block,
+                                 progress_path=path, log=log)[0]
+
+    def evaluate(backend, kind, rnd, tag=None):
         if kind == "routine":
-            return evaluate_problems(backend, ex, routine, cfg.routine_n, cfg.eval_max_new)[0]
-        counts = evaluate_problems(backend, ex, milestone, cfg.milestone_n, cfg.eval_max_new)[0]
-        counts.update(evaluate_problems(backend, ex, secondary, cfg.routine_n, cfg.eval_max_new)[0])
+            return run_eval(backend, routine, cfg.routine_n, 32, tag)
+        counts = run_eval(backend, milestone, cfg.milestone_n, 16, tag and f"{tag}-milestone")
+        counts.update(run_eval(backend, secondary, cfg.routine_n, 32, tag and f"{tag}-secondary"))
         return counts
     return evaluate
 
@@ -181,8 +189,13 @@ def cmd_run(args) -> int:
             print(f"refusing to run: {e}\n(seal with `rsi-lab prereg seal`, or pass --dev for an unsealed dev run)")
             return 2
     backend = _backend(cfg)
-    orch = Orchestrator(cfg, backend, ex, run_dir, make_evaluate(cfg, ex), ROOT / "results" / run_dir.name,
-                        eval_index=make_eval_index(), probe=None if args.no_probe else make_probe(cfg, ex, run_dir))
+    try:
+        orch = Orchestrator(cfg, backend, ex, run_dir, make_evaluate(cfg, ex, run_dir / "eval-progress"),
+                            ROOT / "results" / run_dir.name, eval_index=make_eval_index(),
+                            probe=None if args.no_probe else make_probe(cfg, ex, run_dir), resume=args.resume)
+    except RuntimeError as e:
+        print(f"refusing to run: {e}")
+        return 2
     print(json.dumps(orch.run(), indent=2))
     return 0
 
@@ -199,7 +212,9 @@ def cmd_eval(args) -> int:
         backend.load(args.checkpoint)
     probs = load_manifest(args.suite)[: args.problems]
     t0 = time.time()
-    counts, _ = evaluate_problems(backend, ex, probs, args.n, cfg.eval_max_new)
+    progress = args.progress or (args.save_counts + ".progress.jsonl" if args.save_counts else None)
+    counts, _ = evaluate_problems(backend, ex, probs, args.n, cfg.eval_max_new, block=args.block,
+                                  progress_path=progress, log=lambda m: print(m, file=sys.stderr, flush=True))
     if args.save_counts:
         Path(args.save_counts).parent.mkdir(parents=True, exist_ok=True)
         Path(args.save_counts).write_text(json.dumps({k: list(v) for k, v in counts.items()}, indent=1))
@@ -362,6 +377,8 @@ def main(argv=None) -> int:
     r.add_argument("--run-dir", required=True)
     r.add_argument("--dev", action="store_true", help="allow an unsealed development run")
     r.add_argument("--no-probe", action="store_true")
+    r.add_argument("--resume", action="store_true",
+                   help="continue a crashed run from its last completed round (state rebuilt from the ledger)")
     r.set_defaults(fn=cmd_run)
     e = sub.add_parser("eval")
     e.add_argument("--config", default=str(ROOT / "configs" / "v0.yaml"))
@@ -371,6 +388,9 @@ def main(argv=None) -> int:
     e.add_argument("--problems", type=int, default=16)
     e.add_argument("--n", type=int, default=4)
     e.add_argument("--save-counts", default=None, help="write {problem: [correct, n]} JSON (input to `power`)")
+    e.add_argument("--block", type=int, default=16, help="problems generated and graded per block")
+    e.add_argument("--progress", default=None,
+                   help="resumable JSONL of finished problems (default: <save-counts>.progress.jsonl)")
     e.set_defaults(fn=cmd_eval)
     ps = sub.add_parser("prereg")
     ps.add_argument("action", choices=["seal"])

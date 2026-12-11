@@ -60,7 +60,7 @@ def test_orchestrator_gate_rejects_and_rolls_back(tmp_path, ex):
     backend = FakeBackend(seed=4)
     quality = {0: 0.5, 1: 0.5, 2: 0.1}
 
-    def evaluate(b, kind, rnd):
+    def evaluate(b, kind, rnd, tag=None):
         import random
         rng = random.Random(rnd * 100 + (kind == "milestone"))
         return {f"p{i}": (sum(rng.random() < quality[rnd] for _ in range(8)), 8) for i in range(120)}
@@ -105,3 +105,90 @@ def test_step_reports_proposer_diagnostics(tmp_path, ex):
     for key in ("proposer_valid_rate", "distinct_signatures", "fresh_solve_rate", "parse_fail_rate"):
         assert key in m, key
     assert 0.0 <= m["proposer_valid_rate"] <= 1.0
+
+
+# ----------------------------------------------------------------------------- resume after a crash
+
+class Crash(Exception):
+    pass
+
+
+def _quality_eval(crash_at=None, tags=None):
+    import random
+    state = {"crashed": False}
+
+    def evaluate(b, kind, rnd, tag=None):
+        if tags is not None:
+            tags.append((kind, rnd, tag))
+        if crash_at == (kind, rnd) and not state["crashed"]:
+            state["crashed"] = True
+            raise Crash("simulated OOM")
+        rng = random.Random(rnd * 100 + (kind == "milestone"))
+        return {f"p{i}": (sum(rng.random() < 0.5 for _ in range(8)), 8) for i in range(120)}
+    return evaluate
+
+
+def test_resume_after_a_crash_mid_round_finishes_the_run(tmp_path, ex):
+    cfg = Config(**{**SMALL, "rounds": 3, "steps_per_round": 1})
+    evaluate = _quality_eval(crash_at=("routine", 2))
+    with pytest.raises(Crash):
+        Orchestrator(cfg, FakeBackend(seed=7), ex, tmp_path / "run", evaluate, tmp_path / "results").run()
+    backend = FakeBackend(seed=8)
+    orch = Orchestrator(cfg, backend, ex, tmp_path / "run", evaluate, tmp_path / "results", resume=True)
+    summary = orch.run()
+    assert sorted(summary["accepted_rounds"] + summary["rejected_rounds"]) == [1, 2, 3]
+    led = Ledger(tmp_path / "run")
+    assert led.verify()[0]
+    types = Counter(r["type"] for r in led.records())
+    assert types["run_start"] == 1 and types["resume"] == 1 and types["run_end"] == 1
+    assert types["round_done"] == 4                       # rounds 0..3, round 2 once
+    resume = next(led.records({"resume"}))
+    assert resume["from_round"] == 2 and resume["abandoned_round"] == 2
+    # buffer: no seed duplicates, and nothing added by the abandoned attempt at round 2
+    seeds = [t for t in orch.selfplay.buffer.program_tasks() if t.source == "seed"]
+    assert len(seeds) == len({t.task_id for t in seeds}) >= 8
+    abandoned = {r["op"]["task"]["task_id"] for r in led.records({"buffer"})
+                 if r["round"] == 2 and r["seq"] < resume["seq"] and r["op"]["op"] == "add"}
+    redone = {r["op"]["task"]["task_id"] for r in led.records({"buffer"})
+              if r["round"] == 2 and r["seq"] > resume["seq"] and r["op"]["op"] == "add"}
+    assert abandoned and not ((abandoned - redone) & set(orch.selfplay.buffer.entries))
+    files = sorted((tmp_path / "results" / "main").glob("round-*.yaml"))
+    assert [f.name for f in files] == ["round-00.yaml", "round-01.yaml", "round-02.yaml", "round-03.yaml"]
+
+
+def test_resumed_backend_starts_from_the_last_accepted_checkpoint(tmp_path, ex):
+    cfg = Config(**{**SMALL, "rounds": 2, "steps_per_round": 1})
+    first = FakeBackend(seed=9)
+    with pytest.raises(Crash):
+        Orchestrator(cfg, first, ex, tmp_path / "run", _quality_eval(crash_at=("routine", 2)),
+                     tmp_path / "results").run()
+    fresh = FakeBackend(seed=10, skill=0.0)
+    Orchestrator(cfg, fresh, ex, tmp_path / "run", _quality_eval(), tmp_path / "results", resume=True)
+    assert fresh.skill > 0.0  # loaded from the round-1 checkpoint before any new step
+
+
+def test_existing_run_requires_resume(tmp_path, ex):
+    cfg = Config(**{**SMALL, "rounds": 1, "steps_per_round": 1})
+    Orchestrator(cfg, FakeBackend(seed=11), ex, tmp_path / "run", _quality_eval(), tmp_path / "results").run()
+    with pytest.raises(RuntimeError, match="resume"):
+        Orchestrator(cfg, FakeBackend(seed=11), ex, tmp_path / "run", _quality_eval(), tmp_path / "results")
+
+
+def test_resuming_a_finished_run_does_nothing(tmp_path, ex):
+    cfg = Config(**{**SMALL, "rounds": 1, "steps_per_round": 1})
+    s1 = Orchestrator(cfg, FakeBackend(seed=12), ex, tmp_path / "run", _quality_eval(), tmp_path / "results").run()
+    tags = []
+    s2 = Orchestrator(cfg, FakeBackend(seed=12), ex, tmp_path / "run", _quality_eval(tags=tags),
+                      tmp_path / "results", resume=True).run()
+    assert s2 == s1 and tags == []
+    assert Counter(r["type"] for r in Ledger(tmp_path / "run").records())["run_end"] == 1
+
+
+def test_eval_tags_name_the_checkpoint_evaluated(tmp_path, ex):
+    cfg = Config(**{**SMALL, "rounds": 1, "steps_per_round": 1})
+    tags = []
+    Orchestrator(cfg, FakeBackend(seed=13), ex, tmp_path / "run", _quality_eval(tags=tags),
+                 tmp_path / "results").run()
+    ckpts = {r["round"]: r["ckpt_hash"] for r in Ledger(tmp_path / "run").records({"checkpoint"})}
+    for kind, rnd, tag in tags:
+        assert tag.startswith(f"{kind}-r{rnd:02d}-") and tag.endswith(ckpts[rnd][:12])

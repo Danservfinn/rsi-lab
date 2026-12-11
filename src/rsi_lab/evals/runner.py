@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import difflib
 import json
+import time
+from pathlib import Path
 from types import SimpleNamespace
 
 from rsi_lab.evals.suites.common import EvalProblem, approx_equal
@@ -44,8 +46,44 @@ def _answer(text: str) -> str | None:
         return None
 
 
-def evaluate_problems(backend, ex: Executor | None, problems: list[EvalProblem], n: int, max_new: int):
-    """Returns ({pid: (correct, n)}, details) where details holds per-sample correctness."""
+def evaluate_problems(backend, ex: Executor | None, problems: list[EvalProblem], n: int, max_new: int,
+                      block: int | None = None, progress_path: str | Path | None = None, log=None):
+    """Returns ({pid: (correct, n)}, details) where details holds per-sample correctness.
+
+    Problems are generated and graded `block` at a time. With `progress_path`, each finished problem is
+    appended to a JSONL file and problems already there are skipped, so a crashed multi-hour eval resumes.
+    """
+    done: dict[str, list[bool]] = {}
+    if progress_path is not None:
+        progress_path = Path(progress_path)
+        if progress_path.exists():
+            for line in progress_path.read_text().splitlines():
+                rec = json.loads(line)
+                if rec["n"] != n:
+                    raise ValueError(f"{progress_path} holds results for n={rec['n']}, not n={n}")
+                done[rec["pid"]] = rec["correct"]
+    todo = [p for p in problems if p.pid not in done]
+    block = block or len(todo) or 1
+    t0 = time.time()
+    for s in range(0, len(todo), block):
+        part = todo[s:s + block]
+        _, got = _evaluate_block(backend, ex, part, n, max_new)
+        if progress_path is not None:
+            progress_path.parent.mkdir(parents=True, exist_ok=True)
+            with progress_path.open("a") as f:
+                for p in part:
+                    f.write(json.dumps({"pid": p.pid, "n": n, "correct": got[p.pid]}) + "\n")
+        done.update(got)
+        if log:
+            k = s + len(part)
+            el = time.time() - t0
+            log(f"[eval] {k}/{len(todo)} new problems ({len(problems) - len(todo)} resumed), "
+                f"{el / 60:.1f} min elapsed, ~{el / k * (len(todo) - k) / 60:.0f} min left")
+    correct = {p.pid: done[p.pid] for p in problems}
+    return {pid: (sum(v), len(v)) for pid, v in correct.items()}, correct
+
+
+def _evaluate_block(backend, ex: Executor | None, problems: list[EvalProblem], n: int, max_new: int):
     gens = backend.generate([prompt_for(p) for p in problems], n, max_new)
     correct: dict[str, list[bool]] = {p.pid: [False] * n for p in problems}
     jobs, owners = [], []

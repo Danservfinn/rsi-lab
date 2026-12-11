@@ -99,6 +99,13 @@ uv run rsi-lab bench --model models/qwen3.5-4b-base-4bit
    uv run rsi-lab run --config configs/v0.yaml      --run-dir runs/main
    uv run rsi-lab run --config configs/control.yaml --run-dir runs/control
    ```
+   For the real multi-day run, use `scripts/run_arm.sh configs/v0.yaml runs/main`. It keeps the Mac
+   awake for exactly as long as the run (`caffeinate -ims`; stay on AC power with the lid open) and
+   resumes automatically after a crash, up to 5 times.
+   If a run crashes (out of memory, reboot), rerun the same command with `--resume`. It continues from
+   the last completed round: weights come from that round's checkpoint and the task buffer is rebuilt
+   from the ledger. The interrupted round is redone from scratch and logged as abandoned. An interrupted
+   eval picks up from its progress file in `<run-dir>/eval-progress/`.
 4. Results go to `results/<run>/<arm>/round-NN.yaml`. Raw data is in the hash-chained ledger
    (`uv run rsi-lab ledger verify runs/main`).
 
