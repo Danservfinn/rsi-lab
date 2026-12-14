@@ -1,0 +1,8 @@
+# Example only (NOT sealed): v0 settings plus the SelfForge-derived options. See docs/v1-borrow.md.
+arm: main
+reward_mode: verified
+solver_objective: pairwise   # ablation vs w_reinforce
+guard_problems: 128
+guard_n: 8
+guard_ks: [1]
+optimize_groups: 2           # useful once the proposer writes heavier reference programs (v2)

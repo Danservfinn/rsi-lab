@@ -72,12 +72,26 @@ class Config:
     probe_seeds: tuple = (11, 22, 33)
     probe_eval_problems: int = 256
     probe_eval_n: int = 8
+    # v1 (borrowed from SelfForge-35B, 2026-12-14). Defaults keep every v0 behavior unchanged.
+    solver_objective: str = "w_reinforce"  # w_reinforce | pairwise (DPO-style: failures as paired negatives)
+    pair_beta: float = 1.0
+    guard_problems: int = 0                # >0: gate also tests a disjoint reasoning-gym guard suite
+    guard_n: int = 8
+    guard_ks: tuple = (1,)
+    optimize_groups: int = 0               # >0: per step, solver groups that must write a faster f
+    optimize_probes: int = 4               # secret probe inputs added to every optimize grading
+    optimize_min_speedup: float = 1.5
+    optimize_min_ref_cpu: float = 0.02
 
     def __post_init__(self):
         if max(self.gate_ks) > self.routine_n:
             raise ValueError(f"gate_ks {self.gate_ks} exceed routine_n={self.routine_n}")
         if self.reward_mode not in ("verified", "shuffled", "format"):
             raise ValueError(f"unknown reward_mode {self.reward_mode!r}")
+        if self.solver_objective not in ("w_reinforce", "pairwise"):
+            raise ValueError(f"unknown solver_objective {self.solver_objective!r}")
+        if self.guard_problems and max(self.guard_ks) > self.guard_n:
+            raise ValueError(f"guard_ks {self.guard_ks} exceed guard_n={self.guard_n}")
 
     @classmethod
     def load(cls, path: str | Path) -> "Config":

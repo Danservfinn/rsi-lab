@@ -82,3 +82,68 @@ def grade_induction_batch(ex: Executor, items: list[tuple[str, list[str], list[s
         ok = all(o.startswith("ok:") and o[3:] == g for o, g in zip(outs, gold))
         grades.append(Grade(ok, reason="" if ok else "wrong_output"))
     return grades
+
+
+# ----------------------------------------------------------------------------- optimize mode (v1)
+
+@dataclass
+class OptGrade:
+    correct: bool
+    invalidate_task: bool = False
+    reason: str = ""
+    speedup: float = 0.0
+    ref_cpu_s: float = 0.0
+    cand_cpu_s: float = 0.0
+
+
+def _median(xs: list[float]) -> float:
+    s = sorted(xs)
+    return s[len(s) // 2]
+
+
+def grade_optimization_batch(ex: Executor, items: list[tuple[str, str, list[str], list[str] | None]],
+                             per_call_cpu: float = 1.0, repeats: int = 3, min_speedup: float = 1.5,
+                             min_ref_cpu_s: float = 0.02) -> list[OptGrade]:
+    """items: (reference_program, candidate_program, input_texts, gold_canons or None).
+
+    Correct iff the candidate returns the reference's exact canonical outputs on EVERY input (the loop adds
+    secret probe inputs the solver never saw, so a lookup table of known inputs fails) and its median CPU
+    time over `repeats` runs, module execution included, is at least `min_speedup` x faster.
+
+    Timing jobs run ONE AT A TIME in fresh sandboxed processes, alternating reference and candidate, so
+    neither shares a process (no monkeypatching the other) and parallel jobs do not skew each other. A
+    reference faster than `min_ref_cpu_s` cannot be timed reliably: the task is excluded, not scored.
+    """
+    grades = []
+    for ref, cand, inputs, gold in items:
+        ref_runs, cand_runs = [], []
+        for _ in range(repeats):
+            ref_runs.append(ex.run(Job(program=ref, inputs=list(inputs), per_call_cpu=per_call_cpu, timing=True)))
+            cand_runs.append(ex.run(Job(program=cand, inputs=list(inputs), per_call_cpu=per_call_cpu,
+                                        timing=True)))
+        _check_infra(ref_runs + cand_runs)
+        ref_outs = {tuple(_outcome(c) for c in r.results) if r.status == "ok" else (r.status,) for r in ref_runs}
+        if len(ref_outs) != 1 or any(r.cpu_s is None for r in ref_runs):
+            grades.append(OptGrade(False, invalidate_task=True, reason="reference_unstable"))
+            continue
+        ref_out = next(iter(ref_outs))
+        if not all(o.startswith("ok:") for o in ref_out) or (gold is not None and
+                                                              list(ref_out[:len(gold)]) != ["ok:" + g for g in gold]):
+            grades.append(OptGrade(False, invalidate_task=True, reason="reference_unstable"))
+            continue
+        ref_cpu = _median([r.cpu_s for r in ref_runs])
+        if ref_cpu < min_ref_cpu_s:
+            grades.append(OptGrade(False, invalidate_task=True, reason="reference_too_fast", ref_cpu_s=ref_cpu))
+            continue
+        bad = next((r for r in cand_runs if r.status != "ok" or r.cpu_s is None
+                    or tuple(_outcome(c) for c in r.results) != ref_out), None)
+        if bad is not None:
+            reason = bad.status if bad.status != "ok" else "wrong_output"
+            grades.append(OptGrade(False, reason=reason, ref_cpu_s=ref_cpu))
+            continue
+        cand_cpu = _median([r.cpu_s for r in cand_runs])
+        speedup = ref_cpu / max(cand_cpu, 1e-4)
+        ok = speedup >= min_speedup
+        grades.append(OptGrade(ok, reason="" if ok else "not_faster", speedup=speedup, ref_cpu_s=ref_cpu,
+                               cand_cpu_s=cand_cpu))
+    return grades

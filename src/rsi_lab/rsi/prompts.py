@@ -100,3 +100,13 @@ def induction_prompt(task: InductionTask) -> str:
         f"{RULES}\nThink briefly inside <think></think>, then give the code inside <answer></answer>.\n\n"
         f"Example:\n{_IND_EXAMPLE}\n\nNow:\n{pairs}\nMessage: {task.message}\n<think>\n"
     )
+
+
+def optimize_prompt(task: ProgramTask | InductionTask) -> str:
+    """v1 optimize mode (idea from SelfForge-35B: reward = same outputs, measurably faster)."""
+    return (
+        "Rewrite the function below so it returns exactly the same value for every input but runs much faster. "
+        "Hidden tests compare the outputs on new inputs and time both versions, setup code included. "
+        f"{RULES}\nThink briefly inside <think></think>, then give the complete new code inside <answer></answer>.\n\n"
+        f"Now:\n{_block(task.program)}\n<think>\n"
+    )

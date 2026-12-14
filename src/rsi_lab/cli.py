@@ -102,6 +102,8 @@ def cmd_evals_build(args) -> int:
     hashes["humanevalplus"] = (save_manifest("humanevalplus", he), len(he))
     rg = rgym.build()
     hashes["rgym"] = (save_manifest("rgym", rg), len(rg))
+    guard = rgym.build_guard()
+    hashes["rgym_guard"] = (save_manifest("rgym_guard", guard), len(guard))
     for k, (h, n) in hashes.items():
         print(f"{k:22s} {n:4d} problems  sha256={h[:16]}")
     if skipped:
@@ -144,6 +146,8 @@ def make_evaluate(cfg, ex, progress_dir: Path | None = None):
     def evaluate(backend, kind, rnd, tag=None):
         if kind == "routine":
             return run_eval(backend, routine, cfg.routine_n, 32, tag)
+        if kind == "guard":  # v1 no-regression guard (disjoint reasoning-gym generators and seed)
+            return run_eval(backend, load_manifest("rgym_guard")[: cfg.guard_problems], cfg.guard_n, 32, tag)
         counts = run_eval(backend, milestone, cfg.milestone_n, 16, tag and f"{tag}-milestone")
         counts.update(run_eval(backend, secondary, cfg.routine_n, 32, tag and f"{tag}-secondary"))
         return counts

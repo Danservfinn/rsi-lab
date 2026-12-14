@@ -26,19 +26,21 @@ from rsi_lab.config import Config
 from rsi_lab.evals.passk import mean_pass_at_k
 from rsi_lab.evals.stats import gate
 from rsi_lab.ledger.ledger import Ledger
-from rsi_lab.rsi.advantages import group_normalize
+from rsi_lab.rsi.advantages import group_normalize, pairwise_advantages
 from rsi_lab.rsi.backend_api import Backend, Rollout, TrainRow
 from rsi_lab.rsi.buffer import TaskBuffer
 from rsi_lab.rsi.diversity import cluster_sizes
 from rsi_lab.rsi.parsing import (ParseError, extract_answer, parse_literal_answer, parse_prefilled_induction_proposal,
                                  parse_prefilled_program_proposal, parse_program_answer)
 from rsi_lab.rsi.prompts import (SEED_TASKS, abduction_prompt, deduction_prompt, induction_prompt,
-                                 induction_proposal_prompt, program_proposal_prompt)
+                                 induction_proposal_prompt, optimize_prompt, program_proposal_prompt)
 from rsi_lab.rsi.rewards import RewardConfig, permute_pool, proposer_reward, solver_rewards
 from rsi_lab.sandbox.executor import Executor
 from rsi_lab.tasks.contamination import EvalIndex
-from rsi_lab.tasks.grade import grade_abduction_batch, grade_deduction, grade_induction_batch
+from rsi_lab.tasks.grade import grade_abduction_batch, grade_deduction, grade_induction_batch, grade_optimization_batch
+from rsi_lab.tasks.literals import LiteralError, parse_args_text
 from rsi_lab.tasks.model import InductionTask, ProgramTask
+from rsi_lab.tasks.signatures import probe_inputs
 from rsi_lab.tasks.validate import validate_induction, validate_program_task
 
 
@@ -76,6 +78,7 @@ class Group:
     verified: list[bool] = field(default_factory=list)
     used: list[bool] = field(default_factory=list)
     rewards: list[float] = field(default_factory=list)
+    advantages: list[float] = field(default_factory=list)
     excluded: bool = False
 
 
@@ -219,7 +222,12 @@ class SelfPlay:
                 groups.append(Group(prop.task, "induction", "fresh"))
         for tid, mode in self.buffer.sample_replay(self.rng, self.cfg.replay_groups):
             groups.append(Group(self.buffer.entries[tid].task, mode, "replay"))
-        builders = {"deduction": deduction_prompt, "abduction": abduction_prompt, "induction": induction_prompt}
+        if self.cfg.optimize_groups:  # v1: tracked in the buffer like replay, under mode "optimize"
+            pool = [e.task for e in self.buffer.entries.values()]
+            for _ in range(self.cfg.optimize_groups if pool else 0):
+                groups.append(Group(self.rng.choice(pool), "optimize", "replay"))
+        builders = {"deduction": deduction_prompt, "abduction": abduction_prompt, "induction": induction_prompt,
+                    "optimize": optimize_prompt}
         kept = []
         for g in groups:
             g.prompt = builders[g.mode](g.task)
@@ -237,7 +245,7 @@ class SelfPlay:
         if not groups:
             return
         gens = self.backend.generate([g.prompt for g in groups], self.cfg.solver_attempts, self.cfg.max_new_solver)
-        abd_items, abd_where, ind_items, ind_where = [], [], [], []
+        abd_items, abd_where, ind_items, ind_where, opt_items, opt_where = [], [], [], [], [], []
         for gi, (g, rollouts) in enumerate(zip(groups, gens)):
             g.rollouts = rollouts
             g.verified = [False] * len(rollouts)
@@ -255,6 +263,11 @@ class SelfPlay:
                         g.parsed[j] = True
                         abd_items.append((g.task.program, lit, g.task.output_canon))
                         abd_where.append((gi, j))
+                    elif g.mode == "optimize":
+                        prog = parse_program_answer(ans)
+                        g.parsed[j] = True
+                        opt_items.append((g.task.program, prog, self._optimize_inputs(g.task), None))
+                        opt_where.append((gi, j))
                     else:
                         prog = parse_program_answer(ans)
                         g.parsed[j] = True
@@ -269,9 +282,27 @@ class SelfPlay:
                 groups[gi].excluded = True  # coin-flip task: whole task invalid
         for (gi, j), grade in zip(ind_where, grade_induction_batch(self.ex, ind_items, per_call_cpu=cpu)):
             groups[gi].verified[j] = grade.correct
+        if opt_items:
+            c = self.cfg
+            for (gi, j), grade in zip(opt_where, grade_optimization_batch(
+                    self.ex, opt_items, per_call_cpu=cpu, min_speedup=c.optimize_min_speedup,
+                    min_ref_cpu_s=c.optimize_min_ref_cpu)):
+                groups[gi].verified[j] = grade.correct
+                if grade.invalidate_task:
+                    groups[gi].excluded = True  # reference too fast to time: not a solver failure
+
+    def _optimize_inputs(self, task) -> list[str]:
+        """The task's own inputs plus fresh secret probes of the same types: a candidate that hard-codes
+        known outputs fails parity on inputs it has never seen."""
+        inputs = [task.input_text] if isinstance(task, ProgramTask) else list(task.inputs)
+        try:
+            probes = probe_inputs(parse_args_text(inputs[0]), self.secret, self.cfg.optimize_probes)
+        except LiteralError:
+            probes = []
+        return inputs + probes
 
     def _invalidate_coin_flips(self, proposals: list[Proposal], groups: list[Group]) -> None:
-        bad = {g.task.task_id for g in groups if g.excluded}
+        bad = {g.task.task_id for g in groups if g.excluded and g.mode != "optimize"}
         for g in groups:
             if g.task.task_id in bad:
                 g.excluded = True
@@ -284,7 +315,7 @@ class SelfPlay:
         for g in live:
             g.used = list(g.verified) if self.cfg.reward_mode != "format" else list(g.parsed)
         if self.cfg.reward_mode == "shuffled":
-            for mode in ("deduction", "abduction", "induction"):
+            for mode in ("deduction", "abduction", "induction", "optimize"):
                 pool = [(g, j) for g in live if g.mode == mode for j in range(len(g.used))]
                 vals = permute_pool([g.used[j] for g, j in pool], self.control_rng)
                 for (g, j), v in zip(pool, vals):
@@ -294,6 +325,8 @@ class SelfPlay:
         for g in groups:
             if not g.excluded:
                 g.rewards = solver_rewards(g.used, [r.n_tokens for r in g.rollouts], self.rcfg)
+                g.advantages = (pairwise_advantages(g.used, self.cfg.pair_beta)
+                                if self.cfg.solver_objective == "pairwise" else list(g.rewards))
 
     def _proposer_rewards(self, proposals: list[Proposal], groups: list[Group]) -> None:
         acc: dict[str, list[bool]] = {}
@@ -341,8 +374,9 @@ class SelfPlay:
         for g in groups:
             if g.excluded:
                 continue
-            for ro, r, cut in zip(g.rollouts, g.rewards, g.cuts):
-                rows.append(TrainRow(g.prompt, ro, r, "solver", cut))
+            for ro, a, cut in zip(g.rollouts, g.advantages, g.cuts):
+                if a != 0.0 or self.cfg.solver_objective == "w_reinforce":
+                    rows.append(TrainRow(g.prompt, ro, a, "solver", cut))
         # Truncated rows (hit max_tokens without an answer) keep their negative reward, so the model
         # learns to finish, but their weight is scaled down to a typical row's length so a few long
         # rambles cannot dominate the token-summed loss. (Masking them instead, as first planned, would
@@ -449,7 +483,8 @@ class Orchestrator:
             st = {"next_round": last["round"] + 1, "accepted": last["accepted"], "rejected": last["rejected"],
                   "last_ok": last["last_ok"], "streak": last["streak"], "step": last["step"],
                   "prev": last["prev_counts"], "base": done[0]["prev_counts"], "active_hash": last["active_hash"],
-                  "stopped": last["stopped"]}
+                  "stopped": last["stopped"], "guard_prev": last.get("guard_prev"),
+                  "guard_base": done[0].get("guard_prev")}
             self.backend.load(self._ckpt(st["last_ok"]))
         self.selfplay.buffer = _accepted_buffer(led, set(st["accepted"]))
         abandoned = led.round if led.round >= st["next_round"] else None
@@ -469,9 +504,19 @@ class Orchestrator:
     def _summary(self, counts: dict) -> dict:
         return {f"pass@{k}": round(mean_pass_at_k(counts, k), 4) for k in self.cfg.gate_ks}
 
-    def _round_done(self, accepted, rejected, last_ok, streak, step, prev, active_hash, stopped) -> None:
+    def _round_done(self, accepted, rejected, last_ok, streak, step, prev, active_hash, stopped,
+                    guard_prev=None) -> None:
+        extra = {"guard_prev": guard_prev} if guard_prev is not None else {}
         self.ledger.append("round_done", accepted=accepted, rejected=rejected, last_ok=last_ok, streak=streak,
-                           step=step, prev_counts=prev, active_hash=active_hash, stopped=stopped)
+                           step=step, prev_counts=prev, active_hash=active_hash, stopped=stopped, **extra)
+
+    def _guard_eval(self, r: int, h: str) -> dict | None:
+        """v1 no-regression guard: a disjoint suite of an unrelated skill, gated like the routine suite."""
+        if not self.cfg.guard_problems:
+            return None
+        counts = self.evaluate(self.backend, "guard", r, f"guard-r{r:02d}-{h[:12]}")
+        self.ledger.append("eval", kind="guard", counts=counts)
+        return counts
 
     def _finish(self, accepted, rejected, last_ok) -> dict:
         summary = {"accepted_rounds": accepted[1:], "rejected_rounds": rejected, "active_checkpoint_round": last_ok}
@@ -490,6 +535,7 @@ class Orchestrator:
             led.append("checkpoint", path=self._ckpt(0), ckpt_hash=h0)
             base = self.evaluate(self.backend, "routine", 0, f"routine-r00-{h0[:12]}")
             led.append("eval", kind="routine", counts=base)
+            g0 = self._guard_eval(0, h0)
             if self._scheduled(0, cfg.milestone_rounds):
                 m0 = self.evaluate(self.backend, "milestone", 0, f"milestone-r00-{h0[:12]}")
                 led.append("eval", kind="milestone", counts=m0)
@@ -497,12 +543,14 @@ class Orchestrator:
                 led.append("probe", result=self.probe(self.backend, 0))
             self._write(0, {"round": 0, "arm": cfg.arm, "accepted": True, "checkpoint": h0,
                             "routine": self._summary(base)})
-            self._round_done([0], [], 0, 0, 0, base, h0, False)
+            self._round_done([0], [], 0, 0, 0, base, h0, False, guard_prev=g0)
             st = {"next_round": 1, "accepted": [0], "rejected": [], "last_ok": 0, "streak": 0, "step": 0,
-                  "prev": base, "base": base, "active_hash": h0, "stopped": False}
+                  "prev": base, "base": base, "active_hash": h0, "stopped": False, "guard_prev": g0,
+                  "guard_base": g0}
         accepted, rejected = list(st["accepted"]), list(st["rejected"])
         base, prev, last_ok, streak, step = st["base"], st["prev"], st["last_ok"], st["streak"], st["step"]
         active_hash = st["active_hash"]
+        guard_prev, guard_base = st.get("guard_prev"), st.get("guard_base")
         if st["stopped"]:
             return self._finish(accepted, rejected, last_ok)
         for r in range(st["next_round"], cfg.rounds + 1):
@@ -516,11 +564,16 @@ class Orchestrator:
             led.append("checkpoint", path=self._ckpt(r), ckpt_hash=h)
             cur = self.evaluate(self.backend, "routine", r, f"routine-r{r:02d}-{h[:12]}")
             led.append("eval", kind="routine", counts=cur)
-            decision = gate(prev, cur, base, ks=cfg.gate_ks, alpha=cfg.gate_alpha)
+            gcur = self._guard_eval(r, h)
+            guard = (guard_prev, gcur, guard_base) if gcur is not None and guard_prev is not None else None
+            decision = gate(prev, cur, base, ks=cfg.gate_ks, alpha=cfg.gate_alpha, guard=guard,
+                            guard_ks=cfg.guard_ks)
             led.append("gate", accept=decision.accept, reasons=decision.reasons, details=decision.details)
             if decision.accept:
                 accepted.append(r)
                 prev, last_ok, streak, active_hash = cur, r, 0, h
+                if gcur is not None:
+                    guard_prev = gcur
             else:
                 rejected.append(r)
                 streak += 1
@@ -542,7 +595,8 @@ class Orchestrator:
             stopped = streak >= 2
             if stopped:
                 led.append("arm_stopped", reason="two consecutive gate rejections", carry_forward_round=last_ok)
-            self._round_done(accepted, rejected, last_ok, streak, step, prev, active_hash, stopped)
+            self._round_done(accepted, rejected, last_ok, streak, step, prev, active_hash, stopped,
+                             guard_prev=guard_prev)
             if stopped:
                 break
         return self._finish(accepted, rejected, last_ok)
