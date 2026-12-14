@@ -396,10 +396,13 @@ class SelfPlay:
 
 
 def _accepted_buffer(ledger: Ledger, accepted: set[int]) -> TaskBuffer:
-    """Buffer ops from accepted rounds, skipping any attempt at a round that a crash abandoned."""
+    """Buffer ops from accepted rounds, skipping any attempt at a round that a crash abandoned.
+
+    Round 0 is exempt: it runs no self-play steps, so its only buffer ops are the seed tasks, written once
+    at run start and never rewritten on resume (seed_buffer=False). Dropping them breaks later updates."""
     cutoff: dict[int, int] = {}
     for r in ledger.records({"resume"}):
-        if r.get("abandoned_round") is not None:
+        if r.get("abandoned_round"):  # None or 0: nothing to cut
             cutoff[r["abandoned_round"]] = r["seq"]
     return TaskBuffer.from_records([r["op"] for r in ledger.records({"buffer"})
                                     if r["round"] in accepted and r["seq"] > cutoff.get(r["round"], 0)])

@@ -156,6 +156,31 @@ def test_resume_after_a_crash_mid_round_finishes_the_run(tmp_path, ex):
     assert [f.name for f in files] == ["round-00.yaml", "round-01.yaml", "round-02.yaml", "round-03.yaml"]
 
 
+def test_rollback_after_a_resume_that_abandoned_round_zero_keeps_the_seed_tasks(tmp_path, ex):
+    # Real failure (main arm, 2026-12-12): a crash during round 0's evals made round 0 "abandoned"; the
+    # rollback at round 2 then rebuilt the buffer without the seed tasks and crashed on their later updates.
+    import random
+    cfg = Config(**{**SMALL, "rounds": 2, "steps_per_round": 1})
+    quality = {0: 0.5, 1: 0.5, 2: 0.1}
+    state = {"crashed": False}
+
+    def evaluate(b, kind, rnd, tag=None):
+        if (kind, rnd) == ("routine", 0) and not state["crashed"]:
+            state["crashed"] = True
+            raise Crash("simulated Metal error in round 0")
+        rng = random.Random(rnd * 100 + (kind == "milestone"))
+        return {f"p{i}": (sum(rng.random() < quality[rnd] for _ in range(8)), 8) for i in range(120)}
+
+    with pytest.raises(Crash):
+        Orchestrator(cfg, FakeBackend(seed=14), ex, tmp_path / "run", evaluate, tmp_path / "results").run()
+    orch = Orchestrator(cfg, FakeBackend(seed=15), ex, tmp_path / "run", evaluate, tmp_path / "results",
+                        resume=True)
+    live_seeds = {t.task_id for t in orch.selfplay.buffer.program_tasks() if t.source == "seed"}
+    summary = orch.run()
+    assert summary["rejected_rounds"] == [2]
+    assert live_seeds and live_seeds <= set(orch.selfplay.buffer.entries)
+
+
 def test_resumed_backend_starts_from_the_last_accepted_checkpoint(tmp_path, ex):
     cfg = Config(**{**SMALL, "rounds": 2, "steps_per_round": 1})
     first = FakeBackend(seed=9)
