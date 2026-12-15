@@ -46,13 +46,21 @@ class GateDecision:
 
 
 def gate(prev: dict, cur: dict, base: dict, ks=(1, 8), alpha: float = 0.05, n_boot: int = 5000,
-         seed: int = 0) -> GateDecision:
+         seed: int = 0, guard: tuple[dict, dict, dict] | None = None, guard_ks=(1,)) -> GateDecision:
     """Reject the new checkpoint if pass@k declined vs the last accepted checkpoint
-    or vs round 0 (one-sided, Holm-adjusted across all tests)."""
+    or vs round 0 (one-sided, Holm-adjusted across all tests).
+
+    `guard` = (guard_prev, guard_cur, guard_base): counts on a disjoint suite of an unrelated skill (v1,
+    from SelfForge-35B's no-regression check). Its tests join the same Holm family, so a round that
+    regresses the guard is rejected even if the routine suite improved."""
     tests, names = [], []
-    for ref_name, ref in (("prev", prev), ("round0", base)):
+    families = [("prev", prev, cur, ks), ("round0", base, cur, ks)]
+    if guard is not None:
+        g_prev, g_cur, g_base = guard
+        families += [("guard_prev", g_prev, g_cur, guard_ks), ("guard_round0", g_base, g_cur, guard_ks)]
+    for ref_name, ref, cur, fam_ks in families:
         ids = sorted(set(ref) & set(cur))
-        for k in ks:
+        for k in fam_ks:
             c = pass_at_k_vector(cur, k, ids)
             r = pass_at_k_vector(ref, k, ids)
             lo, hi, p_le0 = paired_bootstrap(r, c, n_boot=n_boot, seed=seed)  # ref - cur > 0 means decline

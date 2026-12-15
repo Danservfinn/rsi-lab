@@ -51,6 +51,7 @@ class Job:
     hash_seed: int | None = None
     entry: str = "f"
     max_input_chars: int = 500  # only honored for policy eval/trusted (dataset inputs)
+    timing: bool = False  # report CPU seconds for module execution + calls (optimize mode)
 
 
 @dataclass
@@ -70,6 +71,7 @@ class JobResult:
     seed: int | None = None
     wall_s: float = 0.0
     peak_mb: float = 0.0
+    cpu_s: float | None = None  # only for Job(timing=True); measured by the trusted runner
 
 
 def default_python() -> str:
@@ -189,7 +191,7 @@ class Executor:
         payload = json.dumps({
             "nonce": nonce, "program": job.program, "inputs": list(job.inputs), "policy": job.policy,
             "per_call_cpu": job.per_call_cpu, "cpu_cap_s": cpu_cap, "entry": job.entry,
-            "max_input_chars": job.max_input_chars,
+            "max_input_chars": job.max_input_chars, "timing": job.timing,
         }).encode()
         wall = self.wall_base_s + job.per_call_cpu * (n + 1) * self.wall_factor
         argv = [SANDBOX_EXEC, "-p", self.profile, self.python, "-S", "-P", "-B", "-c", RUNNER_SOURCE]
@@ -266,4 +268,6 @@ class Executor:
             err = r.get("error")
             results.append(CallResult(status=r["status"], repr=rep if isinstance(rep, str) else None,
                                       error=str(err)[:100] if err is not None else None))
-        return JobResult(status="ok", results=results, **base)
+        cpu = data.get("cpu_s")
+        cpu_s = float(cpu) if type(cpu) in (int, float) and math.isfinite(cpu) and cpu >= 0 else None
+        return JobResult(status="ok", results=results, cpu_s=cpu_s, **base)

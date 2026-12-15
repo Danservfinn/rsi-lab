@@ -54,6 +54,9 @@ class FakeBackend:
             return f"<think>guess</think>\n<answer>{r.randint(0, 12)}</answer>"
         if prompt.startswith("Find an input"):
             return f"<think>guess</think>\n<answer>{r.randint(0, 30)}</answer>"
+        if prompt.startswith("Rewrite the function below"):
+            m = _PROG.search(prompt)  # the fake "optimizes" by returning the same code: correct, not faster
+            return f"<answer>\n```python\n{m.group(1) if m else 'def f(n):\n    return n'}```\n</answer>"
         if prompt.startswith("Write a Python function f"):
             k = r.randint(1, 9)
             return f"<answer>\n```python\ndef f(n):\n    return (n * {k}) % 7\n```\n</answer>"

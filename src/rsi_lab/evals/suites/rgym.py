@@ -22,3 +22,14 @@ def build(names: list[str] | None = None, per_dataset: int = 16, seed: int = 202
             out.append(EvalProblem(pid=f"rgym/{name}/{i}", kind="rgym",
                                    meta={"question": entry["question"], "answer": str(entry["answer"])}))
     return out
+
+
+# Guard suite for the v1 no-regression gate: different generators AND seed from the secondary suite,
+# so gating on it never selects on a reported metric.
+# Only generators whose answers are unambiguous strings (exact match, no list or rounding formats).
+GUARD_DATASETS = ["basic_arithmetic", "chain_sum", "caesar_cipher", "string_insertion"]
+
+
+def build_guard(per_dataset: int = 32, seed: int = 20261214) -> list[EvalProblem]:
+    return [EvalProblem(pid="guard/" + p.pid.split("/", 1)[1], kind="rgym", meta=p.meta)
+            for p in build(GUARD_DATASETS, per_dataset=per_dataset, seed=seed)]

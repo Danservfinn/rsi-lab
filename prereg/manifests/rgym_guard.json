@@ -1,0 +1,1538 @@
+[
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "-1584",
+   "question": "Calculate -922 + -662."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/0",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "-42",
+   "question": "Calculate 7 * 1 * -5 + -7."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/1",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "2",
+   "question": "Calculate 8068 / 4034."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/2",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "-388",
+   "question": "Calculate ( 531 + -919 )."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/3",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "114",
+   "question": "Calculate -8 - 5 * 5 * -5 - 3."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/4",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "1442",
+   "question": "Calculate -( 269 + -580 - -27 + -64 - 148 ) + 946."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/5",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "12",
+   "question": "Calculate ( ( ( 8 + ( ( 6 + -6 ) ) ) - -5 ) + -1 ) / 1."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/6",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "-6",
+   "question": "Calculate ( -5 + -1 )."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/7",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "1082",
+   "question": "Calculate 33 - ( 70 + -12 * 99 + 69 )."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/8",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "31",
+   "question": "Calculate ( -4 * 1 + -8 + 6 * 7 ) + 1."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/9",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "17171",
+   "question": "Calculate ( -( -9876 + -7295 ) )."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/10",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "11",
+   "question": "Calculate ( 9 - -9 - 5 ) / 1 + -2."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/11",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "15",
+   "question": "Calculate 7 * 3 + -6."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/12",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "-6",
+   "question": "Calculate -2 - 4."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/13",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "-4916159",
+   "question": "Calculate -( -5443 + -1856 * -2655 - -2901 + -8979 )."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/14",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "395",
+   "question": "Calculate 354 / 354 + 394."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/15",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "81",
+   "question": "Calculate 82 - 41 + 40."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/16",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "4922532",
+   "question": "Calculate -81 * -( 756 - -968 * 62 )."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/17",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "151989706848",
+   "question": "Calculate -( ( -( -1061 + -108 + -6485 * -3885 ) ) ) * ( 583 + 5450 )."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/18",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "2",
+   "question": "Calculate 0 - -2."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/19",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "27",
+   "question": "Calculate 7 + -( -5 * 2 ) * -( -7 + 5 )."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/20",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "-17064709326",
+   "question": "Calculate 687 + 807 + 339 * ( ( ( -( -215 * -537 ) ) ) ) * 436."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/21",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "0",
+   "question": "Calculate ( 0 + -9 ) + 9."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/22",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "66210683",
+   "question": "Calculate -( ( ( 4287 + 4113 ) ) + 2659 ) - 9618 - 9360 * -7076."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/23",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "-57055215300",
+   "question": "Calculate -1500 + -9015 * -4057 * -1560."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/24",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "190748250",
+   "question": "Calculate 367 * 525 * 990."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/25",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "-576",
+   "question": "Calculate ( 707 - 678 + 335 ) / 1 + -940."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/26",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "-145",
+   "question": "Calculate -89 - 56."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/27",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "2703",
+   "question": "Calculate -( -4906 - -2203 )."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/28",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "9",
+   "question": "Calculate -( 33 - 42 )."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/29",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "649",
+   "question": "Calculate -( 15 - -43 - 47 ) * -59."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/30",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "689846",
+   "question": "Calculate 709 * 332 + -928 * -489 - -666."
+  },
+  "output_repr": "",
+  "pid": "guard/basic_arithmetic/31",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "624",
+   "question": "State the final answer to the following arithmetic problem: 450 + 174 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/0",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "19",
+   "question": "State the final answer to the following arithmetic problem: 7 - 4 + 8 + 8 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/1",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "-5287",
+   "question": "State the final answer to the following arithmetic problem: 4355 - 9642 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/2",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "348",
+   "question": "State the final answer to the following arithmetic problem: 502 - 154 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/3",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "-3",
+   "question": "State the final answer to the following arithmetic problem: 9 - 4 - 4 + 0 - 4 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/4",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "2107",
+   "question": "State the final answer to the following arithmetic problem: 981 + 708 + 827 + 639 - 623 - 425 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/5",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "23",
+   "question": "State the final answer to the following arithmetic problem: 8 + 1 - 4 + 6 + 8 + 4 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/6",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "15",
+   "question": "State the final answer to the following arithmetic problem: 7 + 8 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/7",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "207",
+   "question": "State the final answer to the following arithmetic problem: 21 + 76 - 37 + 71 + 76 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/8",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "1",
+   "question": "State the final answer to the following arithmetic problem: 8 - 1 + 1 - 1 + 2 - 8 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/9",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "-370",
+   "question": "State the final answer to the following arithmetic problem: 9088 - 9458 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/10",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "-1",
+   "question": "State the final answer to the following arithmetic problem: 4 - 2 - 4 + 2 - 1 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/11",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "10",
+   "question": "State the final answer to the following arithmetic problem: 6 - 4 + 8 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/12",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "14",
+   "question": "State the final answer to the following arithmetic problem: 9 + 5 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/13",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "34121",
+   "question": "State the final answer to the following arithmetic problem: 9479 - 2482 + 9012 + 9202 + 8910 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/14",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "1651",
+   "question": "State the final answer to the following arithmetic problem: 291 + 776 + 584 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/15",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "196",
+   "question": "State the final answer to the following arithmetic problem: 97 + 31 + 68 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/16",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "-812",
+   "question": "State the final answer to the following arithmetic problem: 838 - 981 - 780 + 111 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/17",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "-11195",
+   "question": "State the final answer to the following arithmetic problem: 7612 - 7478 - 8217 - 8896 - 2312 + 8096 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/18",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "15",
+   "question": "State the final answer to the following arithmetic problem: 8 + 7 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/19",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "-9",
+   "question": "State the final answer to the following arithmetic problem: 1 - 8 + 0 - 3 + 1 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/20",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "-104",
+   "question": "State the final answer to the following arithmetic problem: 373 - 516 - 567 + 943 - 186 - 151 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/21",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "7",
+   "question": "State the final answer to the following arithmetic problem: 7 + 2 - 2 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/22",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "24688",
+   "question": "State the final answer to the following arithmetic problem: 5564 + 5197 + 7016 - 5865 + 6548 + 6228 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/23",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "16974",
+   "question": "State the final answer to the following arithmetic problem: 7225 + 5668 + 5249 - 1168 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/24",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "-630",
+   "question": "State the final answer to the following arithmetic problem: 696 - 573 - 753 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/25",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "-999",
+   "question": "State the final answer to the following arithmetic problem: 411 - 943 - 302 + 662 - 827 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/26",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "99",
+   "question": "State the final answer to the following arithmetic problem: 82 + 17 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/27",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "14937",
+   "question": "State the final answer to the following arithmetic problem: 5476 + 9461 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/28",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "-39",
+   "question": "State the final answer to the following arithmetic problem: 47 - 86 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/29",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "-154",
+   "question": "State the final answer to the following arithmetic problem: 53 - 88 - 73 - 46 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/30",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "3286",
+   "question": "State the final answer to the following arithmetic problem: 493 + 453 + 696 + 954 + 690 ="
+  },
+  "output_repr": "",
+  "pid": "guard/chain_sum/31",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "ADDRESSING ONE OF THESE AUTHORS WHO WAS WAITING HIS MY DEAR SAID LAST STORY",
+   "question": "Decrypt this Caesar cipher text: KNNBOCCSXQ YXO YP DROCO KEDRYBC GRY GKC GKSDSXQ RSC WI NOKB CKSN VKCD CDYBI. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/0",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "THE OF WOULD BE ENORMOUS",
+   "question": "Decrypt this Caesar cipher text: XLI SJ ASYPH FI IRSVQSYW. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/1",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "SHE IS HER HEAD SUNK IN THE PILLOWS",
+   "question": "Decrypt this Caesar cipher text: HWT XH WTG WTPS HJCZ XC IWT EXAADLH. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/2",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "SHE IS PRONOUNCING A THE DELIGHTFUL VISION GAVE A HAPPIER TURN TO MR",
+   "question": "Decrypt this Caesar cipher text: LAX BL IKHGHNGVBGZ T MAX WXEBZAMYNE OBLBHG ZTOX T ATIIBXK MNKG MH FK. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/3",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "AND WITH THAT THE AUDIENCE WAS CLOSED",
+   "question": "Decrypt this Caesar cipher text: BOE XJUI UIBU UIF BVEJFODF XBT DMPTFE. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/4",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "IT EXISTS BECAUSE OF THE EFFORTS OF HUNDREDS OF VOLUNTEERS AND DONATIONS FROM PEOPLE IN ALL WALKS OF LIFE",
+   "question": "Decrypt this Caesar cipher text: UF QJUEFE NQOMGEQ AR FTQ QRRADFE AR TGZPDQPE AR HAXGZFQQDE MZP PAZMFUAZE RDAY BQABXQ UZ MXX IMXWE AR XURQ. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/5",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "PLEASE CHECK THE PROJECT GUTENBERG WEB PAGES FOR CURRENT DONATION METHODS AND ADDRESSES",
+   "question": "Decrypt this Caesar cipher text: SOHDVH FKHFN WKH SURMHFW JXWHQEHUJ ZHE SDJHV IRU FXUUHQW GRQDWLRQ PHWKRGV DQG DGGUHVVHV. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/6",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "SMITH HAS TO PERFORM",
+   "question": "Decrypt this Caesar cipher text: OIEPD DWO PK LANBKNI. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/7",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "DECLARES THE MAN TO BE DEAD",
+   "question": "Decrypt this Caesar cipher text: KLJSHYLZ AOL THU AV IL KLHK. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/8",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "COPYRIGHT LAWS IN MOST COUNTRIES ARE IN A CONSTANT STATE OF CHANGE",
+   "question": "Decrypt this Caesar cipher text: TFGPIZXYK CRNJ ZE DFJK TFLEKIZVJ RIV ZE R TFEJKREK JKRKV FW TYREXV. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/9",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "LET YOURSELF BE HYPNOTIZED",
+   "question": "Decrypt this Caesar cipher text: YRG LBHEFRYS OR ULCABGVMRQ. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/10",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "IT WAS QUITE DARK WHEN HE WAS AROUSED BY THE SOUND OF A DOOR OPENING",
+   "question": "Decrypt this Caesar cipher text: GR UYQ OSGRC BYPI UFCL FC UYQ YPMSQCB ZW RFC QMSLB MD Y BMMP MNCLGLE. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/11",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "TIME YOU DO NOT LAY THE BLAME ON THE SCIENCE OF OPTICS",
+   "question": "Decrypt this Caesar cipher text: ODHZ TJP YJ IJO GVT OCZ WGVHZ JI OCZ NXDZIXZ JA JKODXN. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/12",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "WHEN AN INCIDENT IS DESCRIBED THAT IS ALREADY PHOTOGRAPHS OF ITS MAIN FEATURES ARE TRANSMITTED WITH THE NARRATIVE",
+   "question": "Decrypt this Caesar cipher text: ZKHQ DQ LQFLGHQW LV GHVFULEHG WKDW LV DOUHDGB SKRWRJUDSKV RI LWV PDLQ IHDWXUHV DUH WUDQVPLWWHG ZLWK WKH QDUUDWLYH. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/13",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "THAT REQUIRES STUDY",
+   "question": "Decrypt this Caesar cipher text: GUNG ERDHVERF FGHQL. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/14",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "CAMPAIGN AGAINST THE ANNEXATION THAT HAS BEEN AN ACCOMPLISHED FACT FOR EXCLAIMED MR",
+   "question": "Decrypt this Caesar cipher text: OMYBMUSZ MSMUZEF FTQ MZZQJMFUAZ FTMF TME NQQZ MZ MOOAYBXUETQP RMOF RAD QJOXMUYQP YD. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/15",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "IN THE MAN ADDRESSED SIMPLY POINTED TO THE WHICH WAS OF A PURE BLUE",
+   "question": "Decrypt this Caesar cipher text: BG MAX FTG TWWKXLLXW LBFIER IHBGMXW MH MAX PABVA PTL HY T INKX UENX. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/16",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "IT IS DELIGHTFUL THUS TO TAKE BREAKFAST WITH ONE WHO IS MILES OR SO AWAY",
+   "question": "Decrypt this Caesar cipher text: RC RB MNURPQCODU CQDB CX CJTN KANJTOJBC FRCQ XWN FQX RB VRUNB XA BX JFJH. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/17",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "HUNDRED HE REPLIES",
+   "question": "Decrypt this Caesar cipher text: GTMCQDC GD QDOKHDR. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/18",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "RECKON UP THE NUMBER OF SCIENTISTS AND ARTISTS THAT HE OF INVENTORS THAT HE HAS UNDER HIS PAY",
+   "question": "Decrypt this Caesar cipher text: QDBJNM TO SGD MTLADQ NE RBHDMSHRSR ZMC ZQSHRSR SGZS GD NE HMUDMSNQR SGZS GD GZR TMCDQ GHR OZX. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/19",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "WILKINS WISHED TO DEPART",
+   "question": "Decrypt this Caesar cipher text: PBEDBGL PBLAXW MH WXITKM. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/20",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "SOME STATES DO NOT ALLOW DISCLAIMERS OF CERTAIN IMPLIED WARRANTIES OR THE EXCLUSION OR LIMITATION OF CERTAIN TYPES OF DAMAGES",
+   "question": "Decrypt this Caesar cipher text: EAYQ EFMFQE PA ZAF MXXAI PUEOXMUYQDE AR OQDFMUZ UYBXUQP IMDDMZFUQE AD FTQ QJOXGEUAZ AD XUYUFMFUAZ AR OQDFMUZ FKBQE AR PMYMSQE. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/21",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "I PRESUME YOU WILL NOT SAY THAT YOU LACK O THE TROUBLE HERE IS ADDED PEER",
+   "question": "Decrypt this Caesar cipher text: L SUHVXPH BRX ZLOO QRW VDB WKDW BRX ODFN R WKH WURXEOH KHUH LV DGGHG SHHU. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/22",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "TO SEND DONATIONS OR DETERMINE THE STATUS OF COMPLIANCE FOR ANY PARTICULAR STATE VISIT WWW",
+   "question": "Decrypt this Caesar cipher text: RM QCLB BMLYRGMLQ MP BCRCPKGLC RFC QRYRSQ MD AMKNJGYLAC DMP YLW NYPRGASJYP QRYRC TGQGR UUU. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/23",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "I PROPOSE TO DO SOMETHING BETTER STILL",
+   "question": "Decrypt this Caesar cipher text: E LNKLKOA PK ZK OKIAPDEJC XAPPAN OPEHH. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/24",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "NOTHING AT ALL REMAINS FOR SIGHED SIR DOWNCAST",
+   "question": "Decrypt this Caesar cipher text: XYDRSXQ KD KVV BOWKSXC PYB CSQRON CSB NYGXMKCD. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/25",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "ARE AM FEELING WELL",
+   "question": "Decrypt this Caesar cipher text: JAN JV ONNURWP FNUU. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/26",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "INCREDIBLE THOUGH IT IN ALL THE TEN YEARS SINCE THEIR THIS IS THE FIRST TIME THAT MRS",
+   "question": "Decrypt this Caesar cipher text: BGVKXWBUEX MAHNZA BM BG TEE MAX MXG RXTKL LBGVX MAXBK MABL BL MAX YBKLM MBFX MATM FKL. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/27",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "YOU HAVE TRIED IT NOT NOT MR",
+   "question": "Decrypt this Caesar cipher text: MCI VOJS HFWSR WH BCH BCH AF. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/28",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "THE ROUND OF JOURNALISTIC WORK WAS NOW BEGUN",
+   "question": "Decrypt this Caesar cipher text: OCZ MJPIY JA EJPMIVGDNODX RJMF RVN IJR WZBPI. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/29",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "THE OF WOULD BE ENORMOUS",
+   "question": "Decrypt this Caesar cipher text: OCZ JA RJPGY WZ ZIJMHJPN. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/30",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "SMITH SAW HIS SEATED ALONE AT THE LOOKING ANYTHING BUT PLEASED AT HER LONELINESS",
+   "question": "Decrypt this Caesar cipher text: EYUFT EMI TUE EQMFQP MXAZQ MF FTQ XAAWUZS MZKFTUZS NGF BXQMEQP MF TQD XAZQXUZQEE. Provide only the decrypted text as your final answer."
+  },
+  "output_repr": "",
+  "pid": "guard/caesar_cipher/31",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "CCAABBA",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: CCAABBA\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/0",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "ADCEECEBBAECAECA",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: ADCEECEBBAECAECA\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/1",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "DBEEDDB",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: DBEEDDB\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/2",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "ECDACDB",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: ECDACDB\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/3",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "AECCACDDBCDDDBEAB",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: AECCACDDBCDDDBEAB\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/4",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "EEECEBEBBCDBDDEE",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: EEECEBEBBCDBDDEE\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/5",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "EACDECB",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: EACDECB\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/6",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "ADEABDB",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: ADEABB\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/7",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "BAEBDEEBDABCEBDBAADA",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: BAEBDEEBDABCEBDBAADA\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/8",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "EAAABEC",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: EAAABEC\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/9",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "DDEECACE",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: DDEECACE\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/10",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "ACBCBACECADDDABEB",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: ACBCBACECADDDABEB\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/11",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "ADCEDABADE",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: ADCEDABADE\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/12",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "AECABCDAC",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: AECABCDC\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/13",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "DEEADEDDBBBBDBAACC",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: DEEADEDDBBBBDBAACC\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/14",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "CBDBEAAEDBEA",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: CBDBEAAEDBEA\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/15",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "EEBBDEBEABCE",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: EEBBDEBEABC\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/16",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "CADCAECBBAACC",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: CADCAECBBAACC\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/17",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "DEDDDADDEECDCACAACEA",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: DEDDDADDEECDCACAACEA\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/18",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "AEDAEC",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: AEDAEC\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/19",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "EAAEABADACBECCCBBEE",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: EAAEABADACBECCCBBEE\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/20",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "CDDAACCEACCCCEDD",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: CDDAACCEACCCCEDD\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/21",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "ADBBEBCAEA",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: ADBBEBCAEA\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/22",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "CECCCCCBADABDBDABDEB",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: CECCCCCBADABDBDABDEB\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/23",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "DDCCAABCABEAECEA",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: DDCCAABCABEAECEA\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/24",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "CEDDDADCDABC",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: CEDDDADCDABC\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/25",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "CCBECDADAAAADAAEC",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: CCBECDADAAAADAAEC\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/26",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "EBEAAEB",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: EBEAAEB\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/27",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "DCEABBBC",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: DCEABBBC\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/28",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "EBCEEEE",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: EBCEEEE\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/29",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "BCEDCCEDDBBCECCB",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: BCEDCCEDDBBCECCB\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/30",
+  "program": ""
+ },
+ {
+  "gold_canon": "",
+  "input_text": "",
+  "kind": "rgym",
+  "meta": {
+   "answer": "CDCEEBAEBBCBDEBDAA",
+   "question": "Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:\n1. If there is a substring ABCD in the string, insert the character A after the substring.\n2. If there is a substring BCDE in the string, insert the character B after the substring.\n3. If there is a substring CDEA in the string, insert the character C after the substring.\n4. If there is a substring DEAB in the string, insert the character D after the substring.\n5. If there is a substring EABC in the string, insert the character E after the substring.\n\nOnce you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.\n\nYour output should be a string that has been modified according to the pattern.\n\nGiven the following string, provide the answer after inserting the characters according to the pattern: CDCEEBAEBBCBDEBDAA\n"
+  },
+  "output_repr": "",
+  "pid": "guard/string_insertion/31",
+  "program": ""
+ }
+]

@@ -457,6 +457,10 @@ def handle(job):
 
     real_stdout = sys.stdout
     sys.stdout = io.StringIO()
+    # Optional timing (optimize mode): CPU seconds for module execution PLUS every call, so work moved to
+    # module scope ("precompute at import") is still counted. Measured here by trusted code; the program
+    # under test cannot read a clock (no time module) or the result line (stdout is replaced).
+    t_start = _cpu()
     try:
         _arm(per_call)
         try:
@@ -500,6 +504,8 @@ def handle(job):
                 out["results"].append({"status": "ok", "repr": check_value(value)})
             except Exception as e:
                 out["results"].append({"status": "bad_output", "error": str(e)[:100]})
+        if job.get("timing"):
+            out["cpu_s"] = _cpu() - t_start
     finally:
         _arm(0)
         sys.stdout = real_stdout
