@@ -1,0 +1,7 @@
+round: 0
+arm: main
+accepted: true
+checkpoint: fb025ac5322eec62ac3dc73946ad4574a836ad94ceae156f1a870fa14d4c62a3
+routine:
+  pass@1: 0.209
+  pass@8: 0.5312

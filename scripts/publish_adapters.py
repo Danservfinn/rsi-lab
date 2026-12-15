@@ -96,12 +96,38 @@ def stage(run_dir: Path, out: Path, info: dict) -> list[dict]:
     return rows
 
 
-def card(info: dict, rows: list[dict], commit: str) -> str:
+def verdict_text(a: dict) -> str:
+    """Summary of results/final/analysis.json (scripts/analyze_final.py) for the model card."""
+    h1, h2 = a["h1"], a["h2"]
+    c = h1["contrasts"]
+    d = a["descriptive_milestone"]
+    base = d["base"]["primary"]["pass@16"]
+    main = d[f"main_r{h1['main_round']}"]["primary"]["pass@16"]
+    return f"""
+
+## Result (pre-registered {a['prereg']})
+
+- **H1 {h1['outcome'].upper()}.** Held-out CRUXEval pass@16 (256 problems, n=64) at round {h1['main_round']}:
+  {main:.3f} vs base {base:.3f}. One-sided 95% lower bound: main − base {c['main_minus_base']['lo']:+.3f},
+  main − control {c['main_minus_control']['lo']:+.3f}. The shuffled-reward control was stopped by the gate
+  after two rejected rounds, so it carries its round-{h1['control_round']} checkpoint (the untrained base)
+  forward.
+- **H2 (teaching power) {h2['outcome']}** under the pre-registered rule (slope {h2['slope']:+.4f}/round), but
+  the probe's student barely moved in training, so it is read as uninformative rather than a measured decline.
+- One training seed per arm: intervals reflect eval noise only. Full write-up:
+  [results/RSI-LAB-001-results.md]({REPO_URL}/blob/main/results/RSI-LAB-001-results.md).
+"""
+
+
+def card(info: dict, rows: list[dict], commit: str, analysis: dict | None = None) -> str:
     base0 = info["routine"].get(0, {})
     table = "\n".join(f"| {r['round']} | {r.get('pass@1', '')} | {r.get('pass@8', '')} | `{r['ckpt_hash'][:12]}` | "
                       f"`{r['adapters_sha256'][:12]}` |" for r in rows)
     rejected = [r for r, g in sorted(info["gates"].items()) if not g["accept"]]
     status = "finished" if info["finished"] else "IN PROGRESS (more rounds may be added)"
+    verdict = verdict_text(analysis) if analysis else (
+        "**The pre-registered test (H1) is NOT decided yet:** it needs the shuffled-reward control arm, "
+        "which runs after this one. Do not read the numbers below as a result.")
     return f"""---
 license: apache-2.0
 base_model: {BASE}
@@ -115,8 +141,7 @@ Rank-8 LoRA adapters from [RSI Lab]({REPO_URL}), a pre-registered Absolute-Zero-
 experiment: one model proposes Python puzzles and solves them (deduction, abduction, induction), and a
 sandboxed Python interpreter is the only grader. No human labels, no stronger teacher model.
 
-**Arm status:** {status}. **The pre-registered test (H1) is NOT decided yet:** it needs the
-shuffled-reward control arm, which runs after this one. Do not read the numbers below as a result.
+**Arm status:** {status}. {verdict}
 
 ## Rounds (only gate-accepted rounds are published)
 
@@ -156,13 +181,15 @@ def main() -> int:
     ap.add_argument("--repo", help="Hugging Face repo id, e.g. user/rsi-lab-qwen3.5-4b-selfplay")
     ap.add_argument("--upload", action="store_true")
     ap.add_argument("--public", action="store_true", help="create the repo public (default private)")
+    ap.add_argument("--analysis", type=Path, help="results/final/analysis.json from scripts/analyze_final.py")
     args = ap.parse_args()
     info = collect(args.run_dir)
     rows = stage(args.run_dir, args.out, info)
     import subprocess
     commit = subprocess.run(["git", "-C", str(args.run_dir.resolve().parent.parent), "rev-parse", "--short", "HEAD"],
                             capture_output=True, text=True).stdout.strip() or "unknown"
-    (args.out / "README.md").write_text(card(info, rows, commit))
+    (args.out / "README.md").write_text(card(info, rows, commit,
+                                                json.loads(args.analysis.read_text()) if args.analysis else None))
     (args.out / "manifest.json").write_text(json.dumps({"arm": info["arm"], "rounds": rows,
                                                         "ledger_head": info["ledger_head"], "commit": commit}, indent=1))
     print(f"staged {len(rows)} rounds in {args.out}: {[r['round'] for r in rows]}")
