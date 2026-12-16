@@ -72,6 +72,11 @@ class Config:
     probe_seeds: tuple = (11, 22, 33)
     probe_eval_problems: int = 256
     probe_eval_n: int = 8
+    # probe v2 (RSI-LAB-001 post-mortem); defaults reproduce the sealed v0 probe
+    probe_objective: str = "w_reinforce"   # w_reinforce | pairwise (groups without a win and a loss train nothing)
+    probe_cut_answers: bool = False        # train only through the first </answer>, like the main loop
+    probe_lr: float = 0.0                  # student learning rate; 0 = use `lr`
+    probe_min_train_correct: float = 0.0   # instrument validity: min share of rewarded student attempts
     # v1 (borrowed from SelfForge-35B, 2026-12-14). Defaults keep every v0 behavior unchanged.
     solver_objective: str = "w_reinforce"  # w_reinforce | pairwise (DPO-style: failures as paired negatives)
     pair_beta: float = 1.0
@@ -90,6 +95,8 @@ class Config:
             raise ValueError(f"unknown reward_mode {self.reward_mode!r}")
         if self.solver_objective not in ("w_reinforce", "pairwise"):
             raise ValueError(f"unknown solver_objective {self.solver_objective!r}")
+        if self.probe_objective not in ("w_reinforce", "pairwise"):
+            raise ValueError(f"unknown probe_objective {self.probe_objective!r}")
         if self.guard_problems and max(self.guard_ks) > self.guard_n:
             raise ValueError(f"guard_ks {self.guard_ks} exceed guard_n={self.guard_n}")
 

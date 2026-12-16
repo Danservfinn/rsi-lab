@@ -1,0 +1,50 @@
+{
+ "base": {
+  "cruxeval-O": {
+   "samples": 512,
+   "hit_token_limit": 0.2871,
+   "answered": 0.6797,
+   "pass@1": 0.3652,
+   "pass@1_given_answered": 0.5374
+  },
+  "cruxeval-I": {
+   "samples": 512,
+   "hit_token_limit": 0.7402,
+   "answered": 0.2676,
+   "pass@1": 0.1094,
+   "pass@1_given_answered": 0.4088
+  }
+ },
+ "runs/main/checkpoints/round-04": {
+  "cruxeval-O": {
+   "samples": 512,
+   "hit_token_limit": 0.166,
+   "answered": 0.832,
+   "pass@1": 0.5703,
+   "pass@1_given_answered": 0.6854
+  },
+  "cruxeval-I": {
+   "samples": 512,
+   "hit_token_limit": 0.293,
+   "answered": 0.707,
+   "pass@1": 0.4668,
+   "pass@1_given_answered": 0.6602
+  }
+ },
+ "runs/main/checkpoints/round-05": {
+  "cruxeval-O": {
+   "samples": 512,
+   "hit_token_limit": 0.2227,
+   "answered": 0.7754,
+   "pass@1": 0.5957,
+   "pass@1_given_answered": 0.7683
+  },
+  "cruxeval-I": {
+   "samples": 512,
+   "hit_token_limit": 0.3574,
+   "answered": 0.6387,
+   "pass@1": 0.4648,
+   "pass@1_given_answered": 0.7278
+  }
+ }
+}

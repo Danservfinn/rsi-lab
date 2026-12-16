@@ -18,10 +18,10 @@ def _executor(cfg=None):
     return ex
 
 
-def _backend(cfg, model_path=None, seed=None):
+def _backend(cfg, model_path=None, seed=None, lr=None):
     from rsi_lab.rsi.backend import MLXBackend
     return MLXBackend(str(ROOT / (model_path or cfg.model_path)), lora_rank=cfg.lora_rank, lora_scale=cfg.lora_scale,
-                      lr=cfg.lr, grad_clip=cfg.grad_clip, microbatch_tokens=cfg.microbatch_tokens,
+                      lr=lr or cfg.lr, grad_clip=cfg.grad_clip, microbatch_tokens=cfg.microbatch_tokens,
                       norm_tokens=cfg.loss_norm_tokens, concurrency=cfg.concurrency, temperature=cfg.temperature,
                       seed=cfg.seed if seed is None else seed, w_proposer=cfg.w_proposer, w_solver=cfg.w_solver)
 
@@ -170,7 +170,7 @@ def make_probe(cfg, ex, run_dir: Path):
 
     def probe(backend, rnd):
         baselines = {int(k): v for k, v in json.loads(path.read_text()).items()} if path.exists() else {}
-        res = teaching_probe(backend, ex, cfg, lambda seed: _backend(cfg, cfg.probe_model_path, seed), eval_set,
+        res = teaching_probe(backend, ex, cfg, lambda seed: _backend(cfg, cfg.probe_model_path, seed, cfg.probe_lr or None), eval_set,
                              baselines)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(baselines))
