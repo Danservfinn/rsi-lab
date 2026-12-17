@@ -1,4 +1,4 @@
-# RSI-LAB-002: plan (draft, not sealed)
+# RSI-LAB-002: plan (sealed 2026-12-17; prereg/prereg.yaml)
 
 RSI-LAB-001 found a large gain: held-out CRUXEval pass@16 rose from 0.609 to 0.827, and H1 was supported.
 It left three questions open (`results/RSI-LAB-001-results.md`):
@@ -23,8 +23,8 @@ optimize mode) stay off. They are an exploratory RSI-LAB-003, so they don't mudd
 | 0b | **Probe fix.** Pairwise objective (groups without a win and a loss train nothing), answers cut at the first `</answer>`, per-seed diagnostics, and an instrument validity flag (`collapsed`, `train_correct_rate`). | 001's probe measured collapse. | **done**, tested, behind config (v0 defaults unchanged) |
 | 0c | **Probe student choice.** Untrained solve rates on probe-style tasks: 0.8B 4.7% deduction / 1.6% abduction; 2B 16.1% / 5.2%; 4B 47.9% / 9.4%. | The student needs mixed groups to learn at all: 0.8B 15% / 2%, 2B 35% / 17%. | **done: 2B** |
 | 0d | **Probe positive control.** Train the 2B on correct-by-construction spare tasks; it must show a gain with a lower bound > 0. This picks the learning rate and step count. | An instrument is only usable if it detects a known-good teacher. | **done: passes at lr 2e-5, 60 steps** (pairwise, cut, seed 11): probe pass@1 0.070 → 0.296, lower bound +0.188; pass@4 0.204 → 0.495, lower bound +0.244; train_correct_rate 0.245. At lr 1e-4 the 2B still collapses (pass@1 → 0.002, train_correct_rate 0.046), and the validity flag catches that case. |
-| 0e | **Power** from 001's per-problem counts, for the main vs format-control contrast at the SESOI from 0a. | Sets n and the problem counts. | to do |
-| 0f | **A/A check that measures noise:** evaluate the base twice with *different* sampling seeds. In 001 both evals used the same seed and were identical, so the check could not measure noise. | Gives a real noise floor. | to do (eval seed config) |
+| 0e | **Power** from 001's per-problem counts, for the main vs format-control contrast at the SESOI from 0a. | Sets n and the problem counts. | **done** (`results/phase0/power.json`). At n=64, H1 power is ≥0.98 for a gap of 3 pp or more. H1b at a 5 pp SESOI has power 0.54 / 0.90 / 1.00 at true gaps of 7 / 8 / 10 pp. n=64 is kept. |
+| 0f | **A/A check that measures noise:** evaluate the base twice with *different* sampling seeds. In 001 both evals used the same seed and were identical, so the check could not measure noise. | Gives a real noise floor. | **pinned in the prereg:** each arm's round-0 base eval uses a new sampling seed (2001, 2002) and is compared with 001's base eval (seed 1234). A separate eval was unnecessary; `rsi-lab eval --seed` is available for spot checks. |
 
 ### 0a result: about 60% of 001's pass@1 gain is the model learning to finish an answer
 
@@ -59,10 +59,15 @@ non-format share, and above 001's eval-noise scale.
 
 The shuffled control was dropped (Danny, 2026-12-15). 001 already showed it collapses and stays at base.
 
-**Rounds:** 5, since 001 peaked at round 4 and round 6 was rejected twice. H1 is again tested at round 4,
-with the milestone eval at rounds 0, 4 and final.
+**Rounds:** 10 (Danny, 2026-12-17). H1 is again tested at round 4, for comparability with 001. Milestone evals
+run at rounds 0, 4, 7 and final; probe rounds are 0, 2, 4, 7 and final, on the main arms only. 001 peaked at
+round 4–5, and its round 6 was rejected twice. Two consecutive rejections still stop an arm, so an arm may end
+well before round 10.
 
-**Total:** about 3.5 days of compute for three arms, plus the probe (≈1.6× the 0.8B cost per probe round with the 2B).
+**Total, if no arm stops early:** about 60 h per main arm and about 50 h for control-format, so about 7 days.
+That counts 3.5 h per round (001's measured rate), about 3.5 h per milestone eval and about 2.3 h per probe
+round. Configs: `configs/v2-main-s1.yaml`, `configs/v2-main-s2.yaml` and `configs/v2-control-format.yaml`.
+The draft prereg is `prereg/prereg.yaml`, and 001's sealed record is at `prereg/archive/RSI-LAB-001.yaml`.
 
 ## Hypotheses (to pre-register)
 
@@ -83,13 +88,14 @@ with the milestone eval at rounds 0, 4 and final.
   - `probe_lr: 2e-5` (the v0 lr) and `probe_steps: 60` from 0d (001 used 30);
   - `probe_min_train_correct: 0.10` (the passing control had 0.245; the collapsed run had 0.046);
   - a fixed task count (pad the cap so every round reaches the same N, or report the probe as capped).
-- Eval: a second, distinct sampling seed for the A/A base eval. Log parse and length status per sample, so
-  the format analysis comes from the ledger and not a re-run.
+- Eval: the A/A noise floor comes from Phase 0f, base at seed 4321 vs 001's seed 1234. Inside a run, the
+  repeated round-0 eval is a replay on the same seed. Answer rates and token-limit rates come from
+  `scripts/format_audit.py` on the saved checkpoints, not from the ledger.
 - Same CRUXEval partitions and manifests, so 001 and 002 are directly comparable.
 
 ## Decisions
 
 1. **Arms:** main-s1, main-s2 and control-format; control-shuffled dropped (Danny, 2026-12-15).
 2. **Probe student:** the 2B (Danny, 2026-12-15).
-3. **Still open:** the go-ahead for the 4B training runs, once Phase 0 (0e power, 0f A/A) is done and the
-   prereg is sealed.
+3. **Rounds:** 10 (Danny, 2026-12-17).
+4. **Sealed 2026-12-17.** Arms run in sequence via `scripts/run_002.sh`.

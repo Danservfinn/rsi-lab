@@ -1,70 +1,115 @@
 # RSI Lab pre-registration (record style borrowed from DeepNeuron/open-recursion).
-# SEALED 2026-12-11. Binding: status is "sealed" and `rsi-lab prereg seal` records the protocol hash
-# (this file + config + prompts + eval manifests + sandbox executor hash) in the run ledger.
+# SEALED 2026-12-17. RSI-LAB-001's sealed record is kept verbatim at prereg/archive/RSI-LAB-001.yaml
+# (sealed commit 9c1428a). Binding once status is "sealed" and `rsi-lab prereg seal` records the protocol hash
+# (this file + config + prompts + eval manifests + sandbox executor hash) in each arm's run ledger.
 # Any change after sealing requires a `deviation` ledger record with a reason, and is reported.
 
-id: RSI-LAB-001
+id: RSI-LAB-002
 status: sealed
-title: Does Absolute-Zero-style self-play on Python execution make a small base model better beyond sharpening?
+title: >
+  Does RSI-LAB-001's self-play gain replicate across training seeds, and does it exceed what a model gains from
+  learning the answer format alone?
+
+background: >
+  RSI-LAB-001 (results/RSI-LAB-001-results.md) supported H1: milestone pass@16 0.609 -> 0.827 at round 4. Its
+  shuffled control collapsed and stayed at base, so it could not separate format learning from correctness
+  learning. A format audit (Phase 0a, results/final/format_audit.json) attributes about 58% of the base->r4
+  pass@1 gain to the answer rate (finishing an answer within 384 tokens) and about 42% to accuracy among
+  answered attempts (selection-biased). 001's teaching probe was invalid (the 0.8B student collapsed).
 
 hypotheses:
   - id: H1
     statement: >
-      Self-play on self-proposed, sandbox-verified Python tasks (deduction, abduction, induction) raises
-      pass@16 on held-out CRUXEval (milestone set) above the base model by round 4, AND by more than an
-      otherwise identical control arm whose rewards are shuffled (correctness decoupled from answers).
-    primary_metric: milestone CRUXEval pass@16 (n=64 samples per problem, unbiased estimator)
+      Replication. For EACH main training seed, milestone pass@16 at round 4 exceeds the base model AND the
+      format control.
+    primary_metric: milestone CRUXEval pass@16 (cruxeval-I + cruxeval-O, 256 problems, n=64, unbiased estimator)
+  - id: H1b
+    statement: >
+      Beyond format. For EACH main seed, main - control-format milestone pass@16 at round 4 is at least the SESOI
+      of 5 percentage points.
+    tested_only_if: H1 supported (fixed sequence H1 -> H1b -> H2)
   - id: H2
     statement: >
-      Teaching power increases across rounds: a fresh Qwen3.5-0.8B-Base student trained with a fixed budget
-      on tasks from the round-r proposer gains more on held-out CRUXEval (probe set) as r increases.
-    tested_only_if: H1 supported (fixed-sequence testing)
+      Teaching power increases across rounds: a fresh Qwen3.5-2B-Base student trained with a fixed budget on
+      tasks from the round-r proposer gains more on held-out CRUXEval (probe set) as r increases.
+    tested_only_if: H1b supported AND the probe is valid at every probe round of that arm
 
 arms:
-  main: {reward_mode: verified, config: configs/v0.yaml}
-  control-shuffled: {reward_mode: shuffled, config: configs/v0.yaml with arm/reward_mode overridden, rounds: same as main}
-  base: {description: Qwen3.5-4B-Base with no training; evaluated at round 0 twice (A/A noise check) and at the end}
+  main-s1: {reward_mode: verified, seed: 2001, config: configs/v2-main-s1.yaml}
+  main-s2: {reward_mode: verified, seed: 2002, config: configs/v2-main-s2.yaml}
+  control-format: {reward_mode: format, seed: 2001, config: configs/v2-control-format.yaml, probe: none (--no-probe),
+                   description: "solver +lambda for any parsed answer and -1 otherwise; proposer +0.5 for a parsed proposal, -1 for a parse failure; correctness never enters the reward"}
+  base: {description: "Qwen3.5-4B-Base, no training; each arm's round-0 milestone eval"}
+  dropped: control-shuffled (Danny, 2026-12-15; 001 showed it collapses to base)
+  order: main-s1, then control-format, then main-s2, one at a time on the same machine
 
 primary_analysis:
-  test: >
-    Intersection-union test on the last accepted checkpoint at round 4 (a stopped arm carries its last
-    accepted checkpoint forward). Two one-sided paired bootstraps over problems (10,000 resamples, alpha 0.05
-    each, no alpha split): main - base and main - control, on per-problem pass@16.
+  checkpoint: last accepted checkpoint at round 4 (a stopped arm carries its last accepted checkpoint forward)
+  h1_test: >
+    Intersection-union test over four one-sided paired bootstraps over problems (10,000 resamples, alpha 0.05
+    each, no alpha split): main-s1 - base, main-s1 - control-format, main-s2 - base, main-s2 - control-format,
+    on per-problem pass@16. Base = each main arm's own round-0 milestone counts.
   outcomes:
-    supported: both one-sided 95% lower bounds > 0
-    falsified: either one-sided 95% upper bound < SESOI (2 percentage points)
+    supported: all four one-sided 95% lower bounds > 0
+    falsified: any one-sided 95% upper bound < 2 pp
     inconclusive: otherwise
-  h2_test: one-sided least-squares slope of teaching power over rounds 0, 2, 4, final; bootstrap over problems x 3 student seeds
-  secondary: [CRUXEval-P (perturbed, contamination-robust), HumanEval+ (158 of 164; 6 non-literal tests excluded), reasoning-gym algorithmic (exact match)]
-  secondary_correction: Holm across secondary metrics
-  caveat: one training seed per arm, so intervals reflect evaluation noise only, not training-seed variance
+  h1b_test: >
+    Supported if, for both main seeds, the one-sided 95% lower bound of main - control-format pass@16 is > 0.05.
+    Falsified if either upper bound is < 0.05. Inconclusive otherwise. Also reported (descriptively) among
+    parsed answers only.
+  h2_test: >
+    Per main arm: one-sided least-squares slope of teaching power over probe rounds 0, 2, 4, 7, final; bootstrap
+    over problems x 3 student seeds. Supported if both main arms' lower bounds > 0 (Holm across the two arms
+    reported as well).
+  secondary: [CRUXEval-P (perturbed), HumanEval+ (158 of 164), reasoning-gym algorithmic (exact match)]
+  secondary_correction: Holm across secondary metrics, main-s1 round 4 vs base and vs control-format, pass@8
+  descriptive: >
+    Milestone pass@1/4/16/64 at rounds 0, 4, 7 and final for every arm; routine pass@1/8 every round; answer
+    rate and token-limit rate per kind (scripts/format_audit.py) at round 4 and final for every arm; seed-to-seed
+    difference between main-s1 and main-s2.
+  caveat: >
+    Two training seeds give a first look at training-seed variance; intervals are still eval noise only.
+
+probe_validity:
+  per_round: valid only if no student seed collapsed (post-training mean 0 while the baseline was > 0) and every seed's train_correct_rate >= 0.10
+  positive_control: >
+    Phase 0d (2026-12-15): the 2B student trained on correct-by-construction CRUXEval spare tasks (pairwise,
+    answers cut, lr 2e-5, 60 steps, seed 11) gained pass@1 0.070 -> 0.296 on 128 probe problems (one-sided
+    lower bound +0.188); at lr 1e-4 it collapsed (train_correct_rate 0.046), which the validity rule flags.
 
 falsification:
-  - H1 falsified if (main - base) or (main - control) pass@16 upper bound < 2 pp at round 4
+  - H1 falsified if any of the four contrasts has a pass@16 upper bound < 2 pp at round 4
+  - H1b falsified if either main seed's main - control-format upper bound < 5 pp
   - "gains not sustained: two consecutive gate rejections before round 4 stop the arm"
-  - H2 falsified if the slope's one-sided upper bound <= 0
+  - H2 falsified if the slope's one-sided upper bound <= 0 in either main arm
 
 gate:
   set: CRUXEval routine set (disjoint from the H1 milestone set)
   rule: >
-    Reject the new checkpoint if pass@1 or pass@8 declines versus the last accepted checkpoint or versus
-    round 0 (one-sided paired bootstrap, Holm-adjusted across the 4 tests, alpha 0.05). On rejection,
-    roll back adapters, optimizer state and the task buffer (rebuilt from the ledger). Two consecutive
-    rejections stop the arm.
+    Unchanged from 001. Reject the new checkpoint if pass@1 or pass@8 declines versus the last accepted
+    checkpoint or versus round 0 (one-sided paired bootstrap, Holm-adjusted across the 4 tests, alpha 0.05).
+    On rejection, roll back adapters, optimizer state and the task buffer. Two consecutive rejections stop the arm.
 
 sizes:
-  rounds: 6
-  steps_per_round: 10       # bench 2026-12-10: ~12 min/step on the 4B -> ~2 h training per round
+  rounds: 10                # Danny, 2026-12-17
+  steps_per_round: 10
   routine: {problems: 128, n: 8}
-  milestone: {problems: 256, n: 64, rounds: [0, 4, final]}
+  milestone: {problems: 256, n: 64, rounds: [0, 4, 7, final]}
+  probe: {student: Qwen3.5-2B-Base (4-bit), seeds: [11, 22, 33], valid_tasks: 128, steps: 60, lr: 2e-5,
+          objective: pairwise, cut_answers: true, eval_problems: 256, eval_n: 16, rounds: [0, 2, 4, 7, final]}
   sizing_evidence: >
-    Pre-seal exploratory base eval 2026-12-10 (results/round0-base-presealing/): 256 milestone problems,
-    n=64, 226 min. pass@1 0.254, pass@16 0.625, pass@64 0.746. `rsi-lab power` (200 sims, 256 problems,
-    uniform logit shift sized to a mean pass@1 gain) for the main-vs-base test at k=16:
-    n=64: power 0.64 / 0.94 / 1.00 at +2 / +3 / +5 pp; n=32: 0.40 / 0.65 / 0.94. n=64 chosen. The IUT
-    needs both tests, so joint power at +3 pp is roughly 0.85-0.9, and a uniform shift is optimistic for
-    pass@16. This eval is not part of either arm; each arm's own round-0 milestone evals form the A/A pair.
-  probe: {student: Qwen3.5-0.8B-Base, seeds: [11, 22, 33], valid_tasks: 128, steps: 30, eval_problems: 256}
+    Phase 0e (results/phase0/power.json, scripts/power_002.py): truth = 001 main round-4 per-problem rates;
+    control-format = truth shifted down on the logit scale by a pass@16 gap; 300 simulations, eval noise only.
+    n=64: H1 (all four contrasts) power 0.98 at a 3 pp gap and 1.00 above; H1b (SESOI 5 pp) power 0.11 / 0.54 /
+    0.90 / 1.00 at gaps of 6 / 7 / 8 / 10 pp. The expected non-format gap from Phase 0a is about 9 pp, so H1b is
+    adequately powered only if the format control captures no more than its share. n=32 would cut H1b power
+    to 0.55 at 8 pp, so n=64 is kept.
+  aa_noise: >
+    Phase 0f: A/A check with distinct sampling seeds. The untrained base's round-0 milestone counts in main-s1
+    (seed 2001) and main-s2 (seed 2002) are compared with 001's base eval (seed 1234); MLXBackend seeds MLX's
+    sampler from cfg.seed. Reported as main-s1 base - 001 base and main-s2 base - 001 base, pass@1 and pass@16,
+    with one-sided 95% bounds. Descriptive: it sets the eval noise floor and changes no test. (001's two
+    round-0 evals reused the same seed and samples, so they were identical.)
 
 decoding:
   temperature: 1.0
@@ -84,9 +129,10 @@ rules:
   - Replay groups are always re-rolled with the current policy.
   - "Crash recovery (`run --resume`): a round interrupted by an infrastructure failure is abandoned and re-run from the last completed round's checkpoint with the same per-round RNG seeds; the abandoned attempt stays in the ledger, is excluded from the task buffer and is listed in the report. Evals resume only on the same checkpoint hash."
   - "Proposer outputs are prefilled with the answer opening (PROGRAM_PREFILL / INDUCTION_PREFILL in prompts.py): without it the 4B base produced 0/32 valid proposals."
+  - Prompts, sandbox, graders, gate, eval manifests and the v0 training objective are unchanged from RSI-LAB-001. The v1 options (guard gate, pairwise solver objective, optimize mode) stay off.
 
 deviation_policy: >
-  After sealing, any change to this file, the config, prompts, eval manifests or the sandbox executor
+  After sealing, any change to this file, the configs, prompts, eval manifests or the sandbox executor
   requires a `deviation` ledger record with the reason and the new protocol hash before the next run or
   eval starts. Every deviation is listed in the final report.
 
@@ -96,5 +142,6 @@ reporting: >
 
 provenance:
   author: claude-code (claude-opus-5-5), for Danny
-  date: "2026-12-10"
+  date: "2026-12-17"
+  plan: docs/RSI-LAB-002-plan.md
   design_sources: docs/research-notes.md

@@ -95,3 +95,25 @@ def test_rgym_problems_are_seeded_and_exact_match():
 def test_memorization_similarity():
     assert memorization_similarity("abcdef", "abcdef") == 1.0
     assert memorization_similarity("abcdef", "uvwxyz") < 0.2
+
+
+def test_eval_cli_can_override_the_sampling_seed(monkeypatch, tmp_path):
+    """RSI-LAB-002 Phase 0f: the A/A base eval needs a sampling seed distinct from cfg.seed."""
+    import rsi_lab.evals.runner as runner
+    from rsi_lab import cli
+
+    seen = {}
+
+    def fake_backend(cfg, model_path=None, seed=None, lr=None):
+        seen["seed"] = seed
+        return object()
+
+    monkeypatch.setattr(cli, "_backend", fake_backend)
+    monkeypatch.setattr(cli, "_executor", lambda cfg=None: None)
+    monkeypatch.setattr(runner, "evaluate_problems", lambda *a, **k: ({"cruxeval-O/0": (1, 2)}, {}))
+    out = tmp_path / "c.json"
+    assert cli.main(["eval", "--suite", "cruxeval_routine", "--problems", "1", "--n", "2",
+                     "--seed", "4321", "--save-counts", str(out)]) == 0
+    assert seen["seed"] == 4321
+    cli.main(["eval", "--suite", "cruxeval_routine", "--problems", "1", "--n", "2"])
+    assert seen["seed"] is None  # default: the config seed, as in 001

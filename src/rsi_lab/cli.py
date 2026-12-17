@@ -211,7 +211,7 @@ def cmd_eval(args) -> int:
     from rsi_lab.evals.suites.common import load_manifest
     cfg = Config.load(args.config)
     ex = _executor(cfg)
-    backend = _backend(cfg, args.model)
+    backend = _backend(cfg, args.model, seed=args.seed)
     if args.checkpoint:
         backend.load(args.checkpoint)
     probs = load_manifest(args.suite)[: args.problems]
@@ -392,6 +392,8 @@ def main(argv=None) -> int:
     e.add_argument("--problems", type=int, default=16)
     e.add_argument("--n", type=int, default=4)
     e.add_argument("--save-counts", default=None, help="write {problem: [correct, n]} JSON (input to `power`)")
+    e.add_argument("--seed", type=int, default=None,
+                   help="sampling seed (default: the config seed); a distinct seed gives a real A/A noise check")
     e.add_argument("--block", type=int, default=16, help="problems generated and graded per block")
     e.add_argument("--progress", default=None,
                    help="resumable JSONL of finished problems (default: <save-counts>.progress.jsonl)")
